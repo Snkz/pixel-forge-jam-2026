@@ -1,10 +1,11 @@
-[gd_scene load_steps=12 format=3 uid="uid://drmd7uhajtg3d"]
+[gd_scene load_steps=13 format=3 uid="uid://drmd7uhajtg3d"]
 
 [ext_resource type="Texture2D" uid="uid://cq77iljsj6sgy" path="res://assets/icon.svg" id="1_0cbpb"]
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_wdrl1"]
 [ext_resource type="Script" path="res://scripts/character.gd" id="2_v7doi"]
 [ext_resource type="Texture2D" uid="uid://7k78d4kw1h1o" path="res://assets/small_icon.png" id="3_fl4ej"]
 [ext_resource type="PackedScene" uid="uid://b1pww1f03t3hx" path="res://scenes/temp_floor.tscn" id="3_h50f7"]
+[ext_resource type="PackedScene" uid="uid://bf46w7gyrra8i" path="res://scenes/background_primitive.tscn" id="4_hvslp"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ijsq6"]
 
@@ -67,6 +68,8 @@ material = SubResource("StandardMaterial3D_atylg")
 
 [node name="temp_floor" parent="Background/SubViewportContainer/SubViewport/Background3D" instance=ExtResource("3_h50f7")]
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
+
+[node name="background_primitive" parent="Background/SubViewportContainer/SubViewport/Background3D" instance=ExtResource("4_hvslp")]
 
 [node name="Character" type="CharacterBody2D" parent="."]
 position = Vector2(640, 640)
