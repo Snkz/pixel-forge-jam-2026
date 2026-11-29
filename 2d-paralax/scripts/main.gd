@@ -4,7 +4,7 @@ extends Node2D
 @onready var cam_3d: Camera3D = $Background/SubViewportContainer/SubViewport/Background3D/Camera3D
 
 @export var orbit_radius: float = 8.0
-@export var camera_height: float = 4.5
+@export var camera_height: float = 2
 @export var orbit_sensitivity: float = 0.25 # Higher value = faster 360 spin
 
 func _process(_delta: float) -> void:
