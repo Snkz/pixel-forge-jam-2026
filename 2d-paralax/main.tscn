@@ -1,18 +1,19 @@
-[gd_scene load_steps=21 format=3 uid="uid://drmd7uhajtg3d"]
+[gd_scene load_steps=22 format=3 uid="uid://drmd7uhajtg3d"]
 
 [ext_resource type="Texture2D" uid="uid://cq77iljsj6sgy" path="res://assets/icon.svg" id="1_0cbpb"]
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_wdrl1"]
 [ext_resource type="Script" path="res://scripts/character.gd" id="2_v7doi"]
-[ext_resource type="Texture2D" uid="uid://7k78d4kw1h1o" path="res://assets/small_icon.png" id="3_fl4ej"]
 [ext_resource type="PackedScene" path="res://scenes/temp_floor.tscn" id="3_h50f7"]
 [ext_resource type="PackedScene" path="res://scenes/projectile.tscn" id="4_hs4q7"]
 [ext_resource type="PackedScene" path="res://scenes/background_primitive.tscn" id="4_hvslp"]
 [ext_resource type="PackedScene" uid="uid://dma1kws4rvkqf" path="res://scenes/water_plane.tscn" id="4_tulul"]
 [ext_resource type="Script" path="res://scripts/boss.gd" id="6_0qwer"]
 [ext_resource type="Texture2D" uid="uid://dd4qent854p3j" path="res://assets/simple_run/char_run_test_1.png" id="7_sulax"]
+[ext_resource type="Texture2D" uid="uid://c6sdwbw26dtbt" path="res://assets/simple_run/char_stand_test_1.png" id="8_33q7g"]
 [ext_resource type="Texture2D" uid="uid://cpwrbtw7cit5a" path="res://assets/simple_run/char_run_test_2.png" id="8_vx1bk"]
 [ext_resource type="Texture2D" uid="uid://daufkwuebimoc" path="res://assets/simple_run/char_run_test_3.png" id="9_46in7"]
 [ext_resource type="Texture2D" uid="uid://i6nlo7jhnwwc" path="res://assets/simple_run/char_run_test_4.png" id="10_y68ue"]
+[ext_resource type="Texture2D" uid="uid://clmn4ndceqip5" path="res://assets/bigboss.png" id="13_y88nm"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ijsq6"]
 
@@ -32,7 +33,7 @@ uv1_scale = Vector3(25, 5, 1)
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("7_sulax")
+"texture": ExtResource("8_33q7g")
 }],
 "loop": true,
 "name": &"default",
@@ -110,7 +111,7 @@ transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
 
 [node name="Character" type="CharacterBody2D" parent="."]
-position = Vector2(640, 640)
+position = Vector2(640, 500)
 scale = Vector2(0.1, 0.1)
 script = ExtResource("2_v7doi")
 projectile_scene = ExtResource("4_hs4q7")
@@ -131,7 +132,8 @@ scale = Vector2(0.25, 0.25)
 script = ExtResource("6_0qwer")
 
 [node name="Sprite2D" type="Sprite2D" parent="Boss"]
-texture = ExtResource("3_fl4ej")
+scale = Vector2(10, 10)
+texture = ExtResource("13_y88nm")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Boss"]
 shape = SubResource("CapsuleShape2D_4iqet")
