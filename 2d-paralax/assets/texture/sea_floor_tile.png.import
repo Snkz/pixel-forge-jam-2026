@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ck1bdgjpjjegq"
-path="res://.godot/imported/sea foam tile.png-665f277823ee04c52a6ff2f037f70f24.ctex"
+uid="uid://2xm6ox8nanlv"
+path="res://.godot/imported/sea_floor_tile.png-a5003092ba78a6d3eb97567700a6ab45.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sea foam tile.png"
-dest_files=["res://.godot/imported/sea foam tile.png-665f277823ee04c52a6ff2f037f70f24.ctex"]
+source_file="res://assets/texture/sea_floor_tile.png"
+dest_files=["res://.godot/imported/sea_floor_tile.png-a5003092ba78a6d3eb97567700a6ab45.ctex"]
 
 [params]
 

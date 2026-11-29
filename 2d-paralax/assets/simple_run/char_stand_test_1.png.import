@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dvxec0s35kli5"
-path="res://.godot/imported/sea foam shadow tile.png-7a224d950e98b74987d6bd36df2e411a.ctex"
+uid="uid://c6sdwbw26dtbt"
+path="res://.godot/imported/char_stand_test_1.png-56b29b801a6657a982e9167ce22068bc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sea foam shadow tile.png"
-dest_files=["res://.godot/imported/sea foam shadow tile.png-7a224d950e98b74987d6bd36df2e411a.ctex"]
+source_file="res://assets/simple_run/char_stand_test_1.png"
+dest_files=["res://.godot/imported/char_stand_test_1.png-56b29b801a6657a982e9167ce22068bc.ctex"]
 
 [params]
 

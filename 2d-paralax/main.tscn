@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://drmd7uhajtg3d"]
+[gd_scene load_steps=21 format=3 uid="uid://drmd7uhajtg3d"]
 
 [ext_resource type="Texture2D" uid="uid://cq77iljsj6sgy" path="res://assets/icon.svg" id="1_0cbpb"]
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_wdrl1"]
@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://scenes/temp_floor.tscn" id="3_h50f7"]
 [ext_resource type="PackedScene" uid="uid://cah00hktxd7p2" path="res://scenes/projectile.tscn" id="4_hs4q7"]
 [ext_resource type="PackedScene" path="res://scenes/background_primitive.tscn" id="4_hvslp"]
+[ext_resource type="PackedScene" path="res://scenes/water_plane.tscn" id="4_tulul"]
 [ext_resource type="Script" path="res://scripts/boss.gd" id="6_0qwer"]
 [ext_resource type="Texture2D" uid="uid://dd4qent854p3j" path="res://assets/simple_run/char_run_test_1.png" id="7_sulax"]
 [ext_resource type="Texture2D" uid="uid://cpwrbtw7cit5a" path="res://assets/simple_run/char_run_test_2.png" id="8_vx1bk"]
@@ -104,6 +105,9 @@ material = SubResource("StandardMaterial3D_atylg")
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
 
 [node name="background_primitive" parent="Background/SubViewportContainer/SubViewport/Background3D" instance=ExtResource("4_hvslp")]
+
+[node name="water_plane" parent="Background/SubViewportContainer/SubViewport/Background3D" instance=ExtResource("4_tulul")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.495, 0)
 
 [node name="Character" type="CharacterBody2D" parent="."]
 position = Vector2(640, 640)
