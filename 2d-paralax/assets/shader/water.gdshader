@@ -39,6 +39,6 @@ void fragment() {
 
 		
 	ALBEDO = combined_albedo.rgb * tint;
-	ALPHA = mix(base_color.a, foam_albedo.a, foam_mask) * total_alpha_amount;
+	ALPHA = mix(base_color.a * total_alpha_amount, foam_albedo.a, foam_mask);
 }
 
