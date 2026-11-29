@@ -20,3 +20,11 @@ func _process(_delta: float) -> void:
 	cam_3d.position.z = cos(angle_rad) * orbit_radius
 	cam_3d.position.y = camera_height
 	cam_3d.look_at(Vector3(0, 0, 0), Vector3.UP)
+	
+func _unhandled_input(event):
+	if OS.get_name() == "Web":
+		return
+		
+	if event is InputEventKey:
+		if event.pressed and event.keycode == KEY_ESCAPE:
+			get_tree().quit()
