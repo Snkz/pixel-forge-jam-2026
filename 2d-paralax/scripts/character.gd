@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-@export var speed: float = 400.0
+@export var speed: float = 100.0
 @export var virtual_position = Vector2(0.0, 0.0)
 @export var projectile_scene: PackedScene
 @onready var spawn_point: Marker2D = $SpawnMarker
@@ -17,6 +17,17 @@ func _process(delta: float) -> void:
 
 	if Input.is_action_just_pressed("jump"):
 		return
+	
+	if (dir_x != 0.0):
+		$Sprite2D.play(&"run")
+		if (dir_x > 0):
+			$Sprite2D.flip_h = false
+		else:
+			$Sprite2D.flip_h = true
+				
+	else:
+		$Sprite2D.play(&"default")
+	
 		
 func _unhandled_input(event: InputEvent) -> void:
 	# Check if the left mouse button was just clicked
