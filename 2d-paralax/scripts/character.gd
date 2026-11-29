@@ -1,4 +1,4 @@
-extends Sprite2D
+extends CharacterBody2D
 
 @export var speed: float = 400.0
 @export var virtual_position = Vector2(0.0, 0.0)

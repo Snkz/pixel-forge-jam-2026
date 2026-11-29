@@ -1,6 +1,6 @@
 extends Node2D
 
-@onready var character: Sprite2D = $Character
+@onready var character: CharacterBody2D = $Character
 @onready var cam_3d: Camera3D = $Background/SubViewportContainer/SubViewport/Background3D/Camera3D
 
 @export var orbit_radius: float = 8.0
