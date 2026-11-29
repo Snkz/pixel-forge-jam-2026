@@ -1,18 +1,21 @@
 [gd_scene load_steps=5 format=3 uid="uid://dma1kws4rvkqf"]
 
 [ext_resource type="Shader" path="res://assets/shader/water.gdshader" id="1_eev1r"]
-[ext_resource type="Texture2D" uid="uid://ck1bdgjpjjegq" path="res://assets/texture/sea_foam_tile.png" id="2_yxhwt"]
+[ext_resource type="Texture2D" uid="uid://e4v8ww55odb7" path="res://assets/texture/sea_foam_tile.png" id="2_yxhwt"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_owm5x"]
 render_priority = 0
 shader = ExtResource("1_eev1r")
-shader_parameter/base_color = Color(0.141176, 1, 1, 1)
-shader_parameter/alpha_amount = 1.0
+shader_parameter/base_color = Color(0.219608, 1, 1, 1)
+shader_parameter/foam_color = Color(1, 1, 1, 1)
+shader_parameter/foam_alpha_threshold = 1.0
+shader_parameter/total_alpha_amount = 0.596
 shader_parameter/scroll_speed = 0.05
 shader_parameter/UV_scale = 2.0
 shader_parameter/wave_speed = 0.1
 shader_parameter/wave_height = 0.1
 shader_parameter/wave_scale = 0.5
+shader_parameter/wave_darkening = 0.5
 shader_parameter/foam_image = ExtResource("2_yxhwt")
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_a32n5"]
@@ -23,6 +26,6 @@ subdivide_depth = 5
 [node name="Node3D" type="Node3D"]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0488014, 0.033299, -0.0224731)
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, 0.000192881)
 material_override = SubResource("ShaderMaterial_owm5x")
 mesh = SubResource("PlaneMesh_a32n5")

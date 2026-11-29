@@ -1,8 +1,11 @@
 shader_type spatial;
+render_mode world_vertex_coords, cull_disabled;
 
-uniform vec3 base_color : source_color;
+uniform vec4 base_color : source_color = vec4(1.0f);
+uniform vec4 foam_color : source_color = vec4(1.0f);
 uniform sampler2D foam_image : source_color, repeat_enable, filter_nearest;
-uniform float alpha_amount : hint_range(0.0, 1.0) = 1.0;
+uniform float foam_alpha_threshold : hint_range(0.0, 1.0) = 0.5;
+uniform float total_alpha_amount : hint_range(0.0, 1.0) = 1.0;
 
 uniform float scroll_speed : hint_range(0.0f, 5.0f) = 0.5f;
 uniform float UV_scale = 1.0;
@@ -10,10 +13,14 @@ uniform float UV_scale = 1.0;
 uniform float wave_speed : hint_range(0.0f, 5.0f) = 0.1f;
 uniform float wave_height : hint_range(0.0f, 0.5f) = 0.1f;
 uniform float wave_scale : hint_range(0.0f, 10.0f) = 0.5f;
+uniform float wave_darkening : hint_range(0.0f, 1.0f) = 0.5f;
+
+varying float displacement;
+varying vec4 foam_alpha;
 
 void vertex() {
 	vec3 pos = VERTEX;
-    float displacement = sin((pos.x + pos.z) * wave_scale * TIME * 2.0f * PI * wave_speed) * wave_height;
+    displacement = sin((pos.x + pos.z) * wave_scale * TIME * 2.0f * PI * wave_speed) * wave_height;
 	
 	pos.y += displacement;
 	
@@ -22,8 +29,16 @@ void vertex() {
 
 void fragment() {
 	vec2 scroll_uv = UV + TIME * scroll_speed;
-	vec4 foam_texture = texture(foam_image, scroll_uv * UV_scale);
-	ALBEDO = base_color.rgb * foam_texture.rgb;
-	ALPHA = alpha_amount;
+	vec4 foam_albedo = texture(foam_image, scroll_uv * UV_scale) * foam_color;
+	
+	float tint = (displacement / wave_height + 1.0f) * 0.5f;
+    tint = mix(1.0f - wave_darkening, 1.0f, tint);
+	
+	float foam_mask = step(foam_alpha_threshold, foam_albedo.a);
+	vec3 combined_albedo = mix(base_color.rgb, foam_albedo.rgb, foam_mask);
+
+		
+	ALBEDO = combined_albedo.rgb * tint;
+	ALPHA = mix(base_color.a, foam_albedo.a, foam_mask) * total_alpha_amount;
 }
 
