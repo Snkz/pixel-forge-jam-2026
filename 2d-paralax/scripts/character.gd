@@ -9,3 +9,6 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	var dir_x := Input.get_axis("ui_left", "ui_right")
 	virtual_position.x += dir_x * speed * delta
+	position.x += dir_x * speed * delta;
+	position.x = min(position.x, 840)
+	position.x = max(position.x, 440)

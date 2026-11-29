@@ -1,6 +1,6 @@
 extends Node2D
 
-@onready var test_dwarf: Sprite2D = $TestCharacter
+@onready var character: Sprite2D = $Character
 @onready var cam_3d: Camera3D = $Background/SubViewportContainer/SubViewport/Background3D/Camera3D
 
 @export var orbit_radius: float = 8.0
@@ -9,7 +9,7 @@ extends Node2D
 
 func _process(_delta: float) -> void:
 	# 640.0 is the exact horizontal center of your 1280x720 screen
-	var dist_from_center: float = test_dwarf.virtual_position.x - 640.0
+	var dist_from_center: float = character.virtual_position.x - 640.0
 	
 	# Remove clamp() so the angle can spin infinitely past 360 degrees
 	var angle_deg: float = dist_from_center * orbit_sensitivity
