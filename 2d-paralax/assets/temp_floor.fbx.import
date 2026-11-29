@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://b0w3pljbly7n4"
-path="res://.godot/imported/Temp_Floor.fbx-3df407d9eef80b07e6792a4bd52a0375.scn"
+uid="uid://doysgapjvsfss"
+path="res://.godot/imported/temp_floor.fbx-60a450fb74c4a88325c82ed204549607.scn"
 
 [deps]
 
-source_file="res://scenes/Temp_Floor.fbx"
-dest_files=["res://.godot/imported/Temp_Floor.fbx-3df407d9eef80b07e6792a4bd52a0375.scn"]
+source_file="res://assets/temp_floor.fbx"
+dest_files=["res://.godot/imported/temp_floor.fbx-60a450fb74c4a88325c82ed204549607.scn"]
 
 [params]
 
