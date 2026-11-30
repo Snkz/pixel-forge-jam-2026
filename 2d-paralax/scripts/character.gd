@@ -11,13 +11,17 @@ extends CharacterBody2D
 @export var jump_force: float = 820.0
 @export var gravity: float = 2000.0
 @export var fall_multiplier: float = 1.4
+@onready var shadow = $Shadow
+@export var shadow_position = Vector2(0.0, 0.0)
 var z_height: float = 0.0
 var z_velocity: float = 0.0
 var is_grounded: bool = true
 
+
 func _ready() -> void:
 	virtual_position = position
 	center_position = position
+	shadow_position = shadow.position
 	animator.play(&"default")
 
 	
@@ -90,4 +94,5 @@ func handle_jump_input(delta: float) -> void:
 		is_grounded = true
 		
 	position.y = center_position.y - z_height
+	shadow.position.y = shadow_position.y + (((center_position.y - position.y) + z_height)/ shadow.scale.x)
 	

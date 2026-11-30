@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://drmd7uhajtg3d"]
+[gd_scene load_steps=23 format=3 uid="uid://drmd7uhajtg3d"]
 
 [ext_resource type="Texture2D" uid="uid://cq77iljsj6sgy" path="res://assets/icon.svg" id="1_0cbpb"]
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_wdrl1"]
@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://cpwrbtw7cit5a" path="res://assets/simple_run/char_run_test_2.png" id="8_vx1bk"]
 [ext_resource type="Texture2D" uid="uid://daufkwuebimoc" path="res://assets/simple_run/char_run_test_3.png" id="9_46in7"]
 [ext_resource type="Texture2D" uid="uid://i6nlo7jhnwwc" path="res://assets/simple_run/char_run_test_4.png" id="10_y68ue"]
+[ext_resource type="Texture2D" uid="uid://b1bxbjkonp6h1" path="res://assets/shadow.png" id="13_g8xhi"]
 [ext_resource type="Texture2D" uid="uid://clmn4ndceqip5" path="res://assets/bigboss.png" id="13_y88nm"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ijsq6"]
@@ -120,13 +121,19 @@ projectile_scene = ExtResource("4_hs4q7")
 scale = Vector2(40, 40)
 sprite_frames = SubResource("SpriteFrames_myjvr")
 animation = &"run"
-frame_progress = 0.633741
+frame_progress = 0.823758
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Character"]
 shape = SubResource("CapsuleShape2D_fkfav")
 
 [node name="SpawnMarker" type="Marker2D" parent="Character"]
 position = Vector2(0, -700)
+
+[node name="Shadow" type="Sprite2D" parent="Character"]
+z_index = -1
+position = Vector2(30, 710)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("13_g8xhi")
 
 [node name="Boss" type="CharacterBody2D" parent="."]
 position = Vector2(640, 240)
