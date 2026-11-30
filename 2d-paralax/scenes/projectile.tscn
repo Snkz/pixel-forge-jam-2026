@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://cah00hktxd7p2"]
+[gd_scene load_steps=6 format=3 uid="uid://cah00hktxd7p2"]
 
 [ext_resource type="Script" path="res://scripts/projectile.gd" id="1_psx66"]
 [ext_resource type="Texture2D" uid="uid://cyfjr73locd8a" path="res://assets/fireball.png" id="1_qtj1a"]
@@ -7,10 +7,6 @@
 radius = 148.0
 height = 296.0
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_6nolg"]
-atlas = ExtResource("1_qtj1a")
-region = Rect2(40, 50, 310, 300)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_yl5c2"]
 atlas = ExtResource("1_qtj1a")
 region = Rect2(350, 50, 310, 300)
@@ -18,9 +14,6 @@ region = Rect2(350, 50, 310, 300)
 [sub_resource type="SpriteFrames" id="SpriteFrames_jxfqo"]
 animations = [{
 "frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_6nolg")
-}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_yl5c2")
 }],

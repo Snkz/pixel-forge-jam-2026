@@ -5,12 +5,14 @@ extends CharacterBody2D
 @export var projectile_scene: PackedScene
 @export var center_position = Vector2(0.0, 0.0)
 @export var max_distance_from_center: float = 200.0
-@onready var spawn_point: Marker2D = $SpawnMarker
+@onready var spawn_point: Marker2D = $ProjectileMarker
 @onready var animator: AnimatedSprite2D = $Sprite2D
 
 @export var jump_force: float = 820.0
 @export var gravity: float = 2000.0
 @export var fall_multiplier: float = 1.4
+@onready var shadow = $Shadow
+@export var shadow_position = Vector2(0.0, 0.0)
 var z_height: float = 0.0
 var z_velocity: float = 0.0
 var is_grounded: bool = true
@@ -18,7 +20,10 @@ var is_grounded: bool = true
 func _ready() -> void:
 	virtual_position = position
 	center_position = position
+	shadow_position = shadow.position
 	animator.play(&"default")
+	add_to_group("player")
+
 
 	
 func handle_movement_input(delta: float) -> void:
@@ -49,12 +54,11 @@ func fire_at_mouse() -> void:
 	var projectile := projectile_scene.instantiate()
 	get_parent().add_child(projectile)
 
-	projectile.global_position = global_position
+	projectile.global_position = spawn_point.global_position
 
 	var mouse_pos := get_global_mouse_position()
 	projectile.direction = global_position.direction_to(mouse_pos)
 	projectile.rotation = projectile.direction.angle()
-
 
 func _physics_process(delta: float) -> void:
 	handle_movement_input(delta)
@@ -83,11 +87,10 @@ func handle_jump_input(delta: float) -> void:
 	z_velocity -= current_gravity * delta
 	z_height += z_velocity * delta
 
-	# Land back at exact starting height (0.0)
 	if z_height <= 0.0:
 		z_height = 0.0
 		z_velocity = 0.0
 		is_grounded = true
 		
 	position.y = center_position.y - z_height
-	
+	shadow.position.y = shadow_position.y + (((center_position.y - position.y) + z_height)/ shadow.scale.x)
