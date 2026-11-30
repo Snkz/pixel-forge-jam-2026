@@ -21,6 +21,9 @@ uniform float wave_height : hint_range(0.0, 0.5) = 0.1;
 uniform float wave_scale : hint_range(0.0, 10.0) = 0.5;
 uniform float wave_darkening : hint_range(0.0, 1.0) = 0.5;
 
+uniform sampler2D screen_texture : hint_screen_texture;
+uniform sampler2D depth_texture : hint_depth_texture;
+
 varying float displacement;
 varying vec4 foam_alpha;
 
