@@ -6,42 +6,46 @@ extends CharacterBody2D
 @export var center_position = Vector2(0.0, 0.0)
 @export var max_distance_from_center: float = 200.0
 @onready var spawn_point: Marker2D = $SpawnMarker
+@onready var animator: AnimatedSprite2D = $Sprite2D
+
+@export var jump_force: float = 820.0
+@export var gravity: float = 2000.0
+@export var fall_multiplier: float = 1.4
+var z_height: float = 0.0
+var z_velocity: float = 0.0
+var is_grounded: bool = true
 
 func _ready() -> void:
 	virtual_position = position
 	center_position = position
-	$Sprite2D.play(&"default")
+	animator.play(&"default")
 
 	
-	
-# This uses the ui button thing, it wont work long term
-func _process(delta: float) -> void:
+func handle_movement_input(delta: float) -> void:
 	var movement_axis := Input.get_axis("left", "right")
 	virtual_position.x += movement_axis * speed * delta
 	position.x += movement_axis * speed * delta;
 	position.x = min(position.x, center_position.x + max_distance_from_center)
 	position.x = max(position.x, center_position.x - max_distance_from_center)
 
-	if Input.is_action_just_pressed("jump"):
-		return
-	
 	if (movement_axis != 0.0):
-		$Sprite2D.play(&"run")
-		$Sprite2D.flip_h = (movement_axis < 0.0)
-	elif $Sprite2D.is_playing() and $Sprite2D.animation == &"run":
-		$Sprite2D.play(&"default")
+		animator.play(&"run")
+		animator.flip_h = (movement_axis < 0.0)
+	elif animator.is_playing() and animator.animation == &"run":
+		animator.play(&"default")
 	
-		
-func _unhandled_input(event: InputEvent) -> void:
-	# Check if the left mouse button was just clicked
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+func _process(delta: float) -> void:
+	# Should this be blocked while jumping
+	handle_shoot_input(delta)
+	
+func handle_shoot_input(delta: float) -> void:
+	if Input.is_action_just_pressed("shoot"):
 		fire_at_mouse()
 
 func fire_at_mouse() -> void:
 	if not projectile_scene:
 		return
 
-	# 1. Spawn the projectile into the main scene
 	var projectile := projectile_scene.instantiate()
 	get_parent().add_child(projectile)
 
@@ -50,3 +54,40 @@ func fire_at_mouse() -> void:
 	var mouse_pos := get_global_mouse_position()
 	projectile.direction = global_position.direction_to(mouse_pos)
 	projectile.rotation = projectile.direction.angle()
+
+
+func _physics_process(delta: float) -> void:
+	handle_movement_input(delta)
+	handle_jump_input(delta)
+	
+	move_and_slide()
+
+func handle_jump_input(delta: float) -> void:
+	if Input.is_action_just_pressed("jump") and is_grounded:
+		z_velocity = jump_force
+		is_grounded = false
+
+	if Input.is_action_just_released("jump") and z_velocity > 0.0:
+		z_velocity *= 0.5
+	
+	if not is_grounded and animator.is_playing() and animator.animation == &"run":
+		animator.play(&"default")
+
+	if is_grounded:
+		return
+
+	var current_gravity = gravity
+	if z_velocity < 0.0:
+		current_gravity *= fall_multiplier
+
+	z_velocity -= current_gravity * delta
+	z_height += z_velocity * delta
+
+	# Land back at exact starting height (0.0)
+	if z_height <= 0.0:
+		z_height = 0.0
+		z_velocity = 0.0
+		is_grounded = true
+		
+	position.y = center_position.y - z_height
+	

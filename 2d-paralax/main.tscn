@@ -120,7 +120,7 @@ projectile_scene = ExtResource("4_hs4q7")
 scale = Vector2(40, 40)
 sprite_frames = SubResource("SpriteFrames_myjvr")
 animation = &"run"
-frame_progress = 0.224797
+frame_progress = 0.633741
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Character"]
 shape = SubResource("CapsuleShape2D_fkfav")
