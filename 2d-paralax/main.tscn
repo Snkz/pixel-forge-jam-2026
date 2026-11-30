@@ -1,13 +1,14 @@
-[gd_scene load_steps=24 format=3 uid="uid://drmd7uhajtg3d"]
+[gd_scene load_steps=25 format=3 uid="uid://drmd7uhajtg3d"]
 
-[ext_resource type="Texture2D" uid="uid://cq77iljsj6sgy" path="res://assets/icon.svg" id="1_0cbpb"]
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_wdrl1"]
+[ext_resource type="Texture2D" uid="uid://2xm6ox8nanlv" path="res://assets/texture/sea_floor_tile.png" id="2_0f4qm"]
 [ext_resource type="Script" path="res://scripts/character.gd" id="2_v7doi"]
-[ext_resource type="PackedScene" path="res://scenes/temp_floor.tscn" id="3_h50f7"]
 [ext_resource type="PackedScene" uid="uid://cah00hktxd7p2" path="res://scenes/projectile.tscn" id="4_hs4q7"]
 [ext_resource type="PackedScene" path="res://scenes/background_primitive.tscn" id="4_hvslp"]
 [ext_resource type="PackedScene" uid="uid://dma1kws4rvkqf" path="res://scenes/water_plane.tscn" id="4_tulul"]
 [ext_resource type="Script" path="res://scripts/boss.gd" id="6_0qwer"]
+[ext_resource type="PackedScene" path="res://scenes/level_blockout.tscn" id="6_fcqka"]
+[ext_resource type="PackedScene" path="res://scenes/boardwalk_primitive.tscn" id="6_jhxiu"]
 [ext_resource type="Texture2D" uid="uid://dd4qent854p3j" path="res://assets/simple_run/char_run_test_1.png" id="7_sulax"]
 [ext_resource type="Texture2D" uid="uid://cu5cm80pa7gja" path="res://assets/simple_run/char_stand_test_idle.png" id="8_3y2hs"]
 [ext_resource type="Texture2D" uid="uid://cpwrbtw7cit5a" path="res://assets/simple_run/char_run_test_2.png" id="8_vx1bk"]
@@ -28,8 +29,8 @@ sky = SubResource("Sky_kmjb7")
 ambient_light_color = Color(0.444314, 0.621122, 1, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_atylg"]
-albedo_texture = ExtResource("1_0cbpb")
-uv1_scale = Vector3(25, 5, 1)
+albedo_texture = ExtResource("2_0f4qm")
+uv1_scale = Vector3(50, 25, 2)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_myjvr"]
 animations = [{
@@ -104,13 +105,14 @@ transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0
 size = Vector3(50, 0.2, 100)
 material = SubResource("StandardMaterial3D_atylg")
 
-[node name="temp_floor" parent="Background/SubViewportContainer/SubViewport/Background3D" instance=ExtResource("3_h50f7")]
-transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
-
 [node name="background_primitive" parent="Background/SubViewportContainer/SubViewport/Background3D" instance=ExtResource("4_hvslp")]
 
 [node name="water_plane" parent="Background/SubViewportContainer/SubViewport/Background3D" instance=ExtResource("4_tulul")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.495, 0)
+
+[node name="level_blockout" parent="Background/SubViewportContainer/SubViewport/Background3D" instance=ExtResource("6_fcqka")]
+
+[node name="boardwalk_primitive" parent="Background/SubViewportContainer/SubViewport/Background3D" instance=ExtResource("6_jhxiu")]
 
 [node name="Character" type="CharacterBody2D" parent="."]
 position = Vector2(640, 640)
@@ -150,10 +152,10 @@ texture = ExtResource("13_y88nm")
 shape = SubResource("CapsuleShape2D_4iqet")
 
 [node name="SpawnMarkerA" type="Marker2D" parent="Boss"]
-position = Vector2(-320, 0)
+position = Vector2(-320, -150)
 
 [node name="SpawnMarkerB" type="Marker2D" parent="Boss"]
-position = Vector2(320, 0)
+position = Vector2(320, -150)
 
 [node name="SpawnMarkerAA" type="Marker2D" parent="Boss"]
 position = Vector2(-4000, 1650)

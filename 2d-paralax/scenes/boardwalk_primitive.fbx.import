@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://doysgapjvsfss"
-path="res://.godot/imported/temp_floor.fbx-60a450fb74c4a88325c82ed204549607.scn"
+uid="uid://cvcioev5bqsfq"
+path="res://.godot/imported/boardwalk_primitive.fbx-e30b086f2571921dd6d40247b2f1d865.scn"
 
 [deps]
 
-source_file="res://assets/temp_floor.fbx"
-dest_files=["res://.godot/imported/temp_floor.fbx-60a450fb74c4a88325c82ed204549607.scn"]
+source_file="res://scenes/boardwalk_primitive.fbx"
+dest_files=["res://.godot/imported/boardwalk_primitive.fbx-e30b086f2571921dd6d40247b2f1d865.scn"]
 
 [params]
 
