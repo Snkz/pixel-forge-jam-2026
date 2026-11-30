@@ -10,6 +10,9 @@ extends CharacterBody2D
 func _ready() -> void:
 	virtual_position = position
 	center_position = position
+	$Sprite2D.play(&"default")
+
+	
 	
 # This uses the ui button thing, it wont work long term
 func _process(delta: float) -> void:
@@ -25,7 +28,7 @@ func _process(delta: float) -> void:
 	if (movement_axis != 0.0):
 		$Sprite2D.play(&"run")
 		$Sprite2D.flip_h = (movement_axis < 0.0)
-	else:
+	elif $Sprite2D.is_playing() and $Sprite2D.animation == &"run":
 		$Sprite2D.play(&"default")
 	
 		

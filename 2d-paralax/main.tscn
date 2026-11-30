@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://dma1kws4rvkqf" path="res://scenes/water_plane.tscn" id="4_tulul"]
 [ext_resource type="Script" path="res://scripts/boss.gd" id="6_0qwer"]
 [ext_resource type="Texture2D" uid="uid://dd4qent854p3j" path="res://assets/simple_run/char_run_test_1.png" id="7_sulax"]
-[ext_resource type="Texture2D" uid="uid://c6sdwbw26dtbt" path="res://assets/simple_run/char_stand_test_1.png" id="8_33q7g"]
+[ext_resource type="Texture2D" uid="uid://cu5cm80pa7gja" path="res://assets/simple_run/char_stand_test_idle.png" id="8_3y2hs"]
 [ext_resource type="Texture2D" uid="uid://cpwrbtw7cit5a" path="res://assets/simple_run/char_run_test_2.png" id="8_vx1bk"]
 [ext_resource type="Texture2D" uid="uid://daufkwuebimoc" path="res://assets/simple_run/char_run_test_3.png" id="9_46in7"]
 [ext_resource type="Texture2D" uid="uid://i6nlo7jhnwwc" path="res://assets/simple_run/char_run_test_4.png" id="10_y68ue"]
@@ -33,7 +33,7 @@ uv1_scale = Vector3(25, 5, 1)
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("8_33q7g")
+"texture": ExtResource("8_3y2hs")
 }],
 "loop": true,
 "name": &"default",
@@ -119,6 +119,8 @@ projectile_scene = ExtResource("4_hs4q7")
 [node name="Sprite2D" type="AnimatedSprite2D" parent="Character"]
 scale = Vector2(40, 40)
 sprite_frames = SubResource("SpriteFrames_myjvr")
+animation = &"run"
+frame_progress = 0.224797
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Character"]
 shape = SubResource("CapsuleShape2D_fkfav")
