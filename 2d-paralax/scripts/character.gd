@@ -3,28 +3,28 @@ extends CharacterBody2D
 @export var speed: float = 100.0
 @export var virtual_position = Vector2(0.0, 0.0)
 @export var projectile_scene: PackedScene
+@export var center_position = Vector2(0.0, 0.0)
+@export var max_distance_from_center: float = 200.0
 @onready var spawn_point: Marker2D = $SpawnMarker
 
 func _ready() -> void:
 	virtual_position = position
+	center_position = position
+	
 # This uses the ui button thing, it wont work long term
 func _process(delta: float) -> void:
-	var dir_x := Input.get_axis("ui_left", "ui_right")
-	virtual_position.x += dir_x * speed * delta
-	position.x += dir_x * speed * delta;
-	position.x = min(position.x, 840)
-	position.x = max(position.x, 440)
+	var movement_axis := Input.get_axis("left", "right")
+	virtual_position.x += movement_axis * speed * delta
+	position.x += movement_axis * speed * delta;
+	position.x = min(position.x, center_position.x + max_distance_from_center)
+	position.x = max(position.x, center_position.x - max_distance_from_center)
 
 	if Input.is_action_just_pressed("jump"):
 		return
 	
-	if (dir_x != 0.0):
+	if (movement_axis != 0.0):
 		$Sprite2D.play(&"run")
-		if (dir_x > 0):
-			$Sprite2D.flip_h = false
-		else:
-			$Sprite2D.flip_h = true
-				
+		$Sprite2D.flip_h = (movement_axis < 0.0)
 	else:
 		$Sprite2D.play(&"default")
 	

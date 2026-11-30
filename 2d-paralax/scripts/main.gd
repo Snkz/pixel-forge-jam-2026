@@ -5,17 +5,13 @@ extends Node2D
 
 @export var orbit_radius: float = 8.0
 @export var camera_height: float = 2
-@export var orbit_sensitivity: float = 0.25 # Higher value = faster 360 spin
+@export var orbit_sensitivity: float = 0.25
 
 func _process(_delta: float) -> void:
-	# 640.0 is the exact horizontal center of your 1280x720 screen
-	var dist_from_center: float = character.virtual_position.x - 640.0
-	
-	# Remove clamp() so the angle can spin infinitely past 360 degrees
+	var dist_from_center: float = character.virtual_position.x - character.center_position.x
 	var angle_deg: float = dist_from_center * orbit_sensitivity
 	var angle_rad: float = deg_to_rad(angle_deg)
 
-	# Orbit Camera3D around (0, 0, 0)
 	cam_3d.position.x = sin(angle_rad) * orbit_radius
 	cam_3d.position.z = cos(angle_rad) * orbit_radius
 	cam_3d.position.y = camera_height
