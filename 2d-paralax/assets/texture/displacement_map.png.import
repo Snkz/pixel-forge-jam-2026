@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bv22nhi4gsaof"
-path.s3tc="res://.godot/imported/water_displacement.png-b9376cc959355824be0a72fc34639e5f.s3tc.ctex"
+uid="uid://nfsallalx2ud"
+path.s3tc="res://.godot/imported/displacement_map.png-1ffe95c11368cb3cc0139c9fe778e4ae.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/texture/water_displacement.png"
-dest_files=["res://.godot/imported/water_displacement.png-b9376cc959355824be0a72fc34639e5f.s3tc.ctex"]
+source_file="res://assets/texture/displacement_map.png"
+dest_files=["res://.godot/imported/displacement_map.png-1ffe95c11368cb3cc0139c9fe778e4ae.s3tc.ctex"]
 
 [params]
 

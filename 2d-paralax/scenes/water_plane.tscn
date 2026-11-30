@@ -1,7 +1,7 @@
 [gd_scene load_steps=6 format=3 uid="uid://dma1kws4rvkqf"]
 
 [ext_resource type="Shader" path="res://assets/shader/water.gdshader" id="1_eev1r"]
-[ext_resource type="Texture2D" uid="uid://bv22nhi4gsaof" path="res://assets/texture/water_displacement.png" id="2_p7y7l"]
+[ext_resource type="Texture2D" uid="uid://nfsallalx2ud" path="res://assets/texture/displacement_map.png" id="2_xs0db"]
 [ext_resource type="Texture2D" uid="uid://e4v8ww55odb7" path="res://assets/texture/sea_foam_tile.png" id="2_yxhwt"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_owm5x"]
@@ -23,7 +23,7 @@ shader_parameter/wave_height = 0.1
 shader_parameter/wave_scale = 0.5
 shader_parameter/wave_darkening = 0.5
 shader_parameter/foam_image = ExtResource("2_yxhwt")
-shader_parameter/displacement_image = ExtResource("2_p7y7l")
+shader_parameter/displacement_image = ExtResource("2_xs0db")
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_a32n5"]
 size = Vector2(5, 5)
@@ -32,8 +32,595 @@ subdivide_depth = 5
 
 [node name="water_plane" type="Node3D"]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+[node name="square" type="Node3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="square"]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, 0.000192881)
 material_override = SubResource("ShaderMaterial_owm5x")
 mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="square"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.92229, 0.0332994, 0.000192881)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="square"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10.0777, 0.0332994, 0.000192881)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="square"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10.0777, 0.0332994, 10.0002)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="square"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, 10.0002)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="square"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.92229, 0.0332994, 10.0002)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="square"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10.0777, 0.0332994, -9.99981)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="square"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, -9.99981)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="square"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.92229, 0.0332994, -9.99981)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="square2" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="square2"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, 0.000192881)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="square2"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.92229, 0.0332994, 0.000192881)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="square2"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10.0777, 0.0332994, 0.000192881)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="square2"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10.0777, 0.0332994, 10.0002)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="square2"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, 10.0002)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="square2"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.92229, 0.0332994, 10.0002)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="square2"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10.0777, 0.0332994, -9.99981)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="square2"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, -9.99981)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="square2"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.92229, 0.0332994, -9.99981)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="square3" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="square3"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, 0.000192881)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="square3"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.92229, 0.0332994, 0.000192881)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="square3"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10.0777, 0.0332994, 0.000192881)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="square3"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10.0777, 0.0332994, 10.0002)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="square3"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, 10.0002)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="square3"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.92229, 0.0332994, 10.0002)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="square3"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10.0777, 0.0332994, -9.99981)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="square3"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, -9.99981)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="square3"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.92229, 0.0332994, -9.99981)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="square4" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, 30)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="square4"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, 0.000192881)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="square4"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.92229, 0.0332994, 0.000192881)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="square4"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10.0777, 0.0332994, 0.000192881)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="square4"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10.0777, 0.0332994, 10.0002)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="square4"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, 10.0002)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="square4"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.92229, 0.0332994, 10.0002)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="square4"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10.0777, 0.0332994, -9.99981)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="square4"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, -9.99981)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="square4"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.92229, 0.0332994, -9.99981)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="square5" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 30)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="square5"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, 0.000192881)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="square5"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.92229, 0.0332994, 0.000192881)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="square5"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10.0777, 0.0332994, 0.000192881)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="square5"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10.0777, 0.0332994, 10.0002)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="square5"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, 10.0002)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="square5"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.92229, 0.0332994, 10.0002)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="square5"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10.0777, 0.0332994, -9.99981)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="square5"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, -9.99981)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="square5"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.92229, 0.0332994, -9.99981)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="square6" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, 30)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="square6"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, 0.000192881)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="square6"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.92229, 0.0332994, 0.000192881)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="square6"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10.0777, 0.0332994, 0.000192881)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="square6"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10.0777, 0.0332994, 10.0002)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="square6"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, 10.0002)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="square6"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.92229, 0.0332994, 10.0002)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="square6"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10.0777, 0.0332994, -9.99981)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="square6"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, -9.99981)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="square6"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.92229, 0.0332994, -9.99981)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="square7" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, -30)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="square7"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, 0.000192881)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="square7"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.92229, 0.0332994, 0.000192881)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="square7"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10.0777, 0.0332994, 0.000192881)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="square7"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10.0777, 0.0332994, 10.0002)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="square7"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, 10.0002)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="square7"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.92229, 0.0332994, 10.0002)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="square7"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10.0777, 0.0332994, -9.99981)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="square7"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, -9.99981)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="square7"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.92229, 0.0332994, -9.99981)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="square8" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -30)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="square8"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, 0.000192881)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="square8"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.92229, 0.0332994, 0.000192881)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="square8"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10.0777, 0.0332994, 0.000192881)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="square8"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10.0777, 0.0332994, 10.0002)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="square8"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, 10.0002)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="square8"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.92229, 0.0332994, 10.0002)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="square8"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10.0777, 0.0332994, -9.99981)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="square8"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, -9.99981)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="square8"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.92229, 0.0332994, -9.99981)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="square9" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, -30)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="square9"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, 0.000192881)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="square9"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.92229, 0.0332994, 0.000192881)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="square9"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10.0777, 0.0332994, 0.000192881)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="square9"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10.0777, 0.0332994, 10.0002)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="square9"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, 10.0002)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="square9"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.92229, 0.0332994, 10.0002)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="square9"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10.0777, 0.0332994, -9.99981)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="square9"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, -9.99981)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="square9"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.92229, 0.0332994, -9.99981)
+material_override = SubResource("ShaderMaterial_owm5x")
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
 metadata/_edit_group_ = true
