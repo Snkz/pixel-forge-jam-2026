@@ -16,7 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://i6nlo7jhnwwc" path="res://assets/simple_run/char_run_test_4.png" id="10_y68ue"]
 [ext_resource type="Texture2D" uid="uid://b1bxbjkonp6h1" path="res://assets/shadow.png" id="13_g8xhi"]
 [ext_resource type="Texture2D" uid="uid://clmn4ndceqip5" path="res://assets/bigboss.png" id="13_y88nm"]
-[ext_resource type="PackedScene" uid="uid://jkdsemkjdubb" path="res://scenes/spawn.tscn" id="15_07rq7"]
+[ext_resource type="PackedScene" path="res://scenes/spawn.tscn" id="15_07rq7"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ijsq6"]
 
