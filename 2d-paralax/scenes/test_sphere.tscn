@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://dstw005omtwgf"]
+
+[ext_resource type="Material" uid="uid://dji1rt4siuhug" path="res://assets/materials/blockout_rock.material" id="1_gjmyp"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_qmyqu"]
+
+[node name="test_sphere" type="MeshInstance3D"]
+material_override = ExtResource("1_gjmyp")
+mesh = SubResource("SphereMesh_qmyqu")
