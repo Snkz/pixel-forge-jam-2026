@@ -1,6 +1,7 @@
-[gd_scene load_steps=5 format=3 uid="uid://dma1kws4rvkqf"]
+[gd_scene load_steps=6 format=3 uid="uid://dma1kws4rvkqf"]
 
 [ext_resource type="Shader" path="res://assets/shader/water.gdshader" id="1_eev1r"]
+[ext_resource type="Texture2D" uid="uid://bv22nhi4gsaof" path="res://assets/texture/water_displacement.png" id="2_p7y7l"]
 [ext_resource type="Texture2D" uid="uid://e4v8ww55odb7" path="res://assets/texture/sea_foam_tile.png" id="2_yxhwt"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_owm5x"]
@@ -8,17 +9,21 @@ render_priority = 0
 shader = ExtResource("1_eev1r")
 shader_parameter/base_color = Color(0.219608, 1, 1, 1)
 shader_parameter/foam_color = Color(1, 1, 1, 1)
-shader_parameter/foam_shadow_color = Color(0.456282, 0.602982, 0.768082, 1)
+shader_parameter/foam_shadow_color = Color(0.121821, 0.728764, 0.781237, 1)
 shader_parameter/foam_alpha_threshold = 1.0
 shader_parameter/total_alpha_amount = 0.6
 shader_parameter/foam_scroll_speed = 0.05
 shader_parameter/foam_shadow_UV_offset = 0.04
-shader_parameter/UV_scale = 2.0
+shader_parameter/foam_uv_scale = 2.0
+shader_parameter/shadow_uv_scale = 1.0
+shader_parameter/displacement_uv_scale = 2.0
+shader_parameter/displacement_uv_speed = 0.15
 shader_parameter/wave_speed = 0.1
 shader_parameter/wave_height = 0.1
 shader_parameter/wave_scale = 0.5
 shader_parameter/wave_darkening = 0.5
 shader_parameter/foam_image = ExtResource("2_yxhwt")
+shader_parameter/displacement_image = ExtResource("2_p7y7l")
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_a32n5"]
 size = Vector2(5, 5)
@@ -31,3 +36,4 @@ subdivide_depth = 5
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, 0.000192881)
 material_override = SubResource("ShaderMaterial_owm5x")
 mesh = SubResource("PlaneMesh_a32n5")
+metadata/_edit_group_ = true
