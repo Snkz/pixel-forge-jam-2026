@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=3 uid="uid://drmd7uhajtg3d"]
+[gd_scene load_steps=30 format=3 uid="uid://drmd7uhajtg3d"]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_wdrl1"]
 [ext_resource type="Texture2D" uid="uid://2xm6ox8nanlv" path="res://assets/texture/sea_floor_tile.png" id="2_0f4qm"]
@@ -9,6 +9,7 @@
 [ext_resource type="Script" path="res://scripts/boss.gd" id="6_0qwer"]
 [ext_resource type="PackedScene" path="res://scenes/level_blockout.tscn" id="6_fcqka"]
 [ext_resource type="PackedScene" path="res://scenes/boardwalk_primitive.tscn" id="6_jhxiu"]
+[ext_resource type="PackedScene" uid="uid://812abq3xpyx1" path="res://scenes/test_sphere.tscn" id="9_le0b6"]
 [ext_resource type="Texture2D" uid="uid://cvsrjxq5rlqmy" path="res://assets/simple_run/char_idle_1.png" id="9_ua3ba"]
 [ext_resource type="Texture2D" uid="uid://weahpcw2se2a" path="res://assets/simple_run/char_run_1.png" id="10_bxha5"]
 [ext_resource type="Texture2D" uid="uid://cwu3wempuh4v5" path="res://assets/simple_run/char_run_2.png" id="11_nv5xs"]
@@ -135,6 +136,7 @@ position = Vector2(640, 640)
 scale = Vector2(0.1, 0.1)
 script = ExtResource("2_v7doi")
 projectile_scene = ExtResource("4_hs4q7")
+projectile_3d_scene = ExtResource("9_le0b6")
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="Character"]
 scale = Vector2(40, 40)
@@ -144,7 +146,7 @@ sprite_frames = SubResource("SpriteFrames_myjvr")
 shape = SubResource("CapsuleShape2D_fkfav")
 
 [node name="ProjectileMarker" type="Marker2D" parent="Character"]
-position = Vector2(0, -700)
+position = Vector2(0, -1000)
 
 [node name="Shadow" type="Sprite2D" parent="Character"]
 z_index = -1
