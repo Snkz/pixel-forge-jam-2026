@@ -1,10 +1,19 @@
-[gd_scene load_steps=7 format=3 uid="uid://cbiosbxo7t0vj"]
+[gd_scene load_steps=8 format=3 uid="uid://cbiosbxo7t0vj"]
 
 [ext_resource type="PackedScene" uid="uid://bf46w7gyrra8i" path="res://scenes/background_primitive.tscn" id="1_e4i3y"]
 [ext_resource type="PackedScene" uid="uid://dma1kws4rvkqf" path="res://scenes/water_plane.tscn" id="2_gd2ro"]
-[ext_resource type="Material" uid="uid://c238inva8v8u6" path="res://assets/materials/blockout_tree.material" id="3_fsub6"]
+[ext_resource type="Shader" path="res://assets/shader/shader_main.gdshader" id="3_mkyft"]
 [ext_resource type="Material" uid="uid://b8gdhbo1hx2re" path="res://assets/materials/blockout_Mountain.material" id="4_edr2g"]
 [ext_resource type="Material" uid="uid://dji1rt4siuhug" path="res://assets/materials/blockout_rock.material" id="5_5ll0d"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cabux"]
+render_priority = 0
+shader = ExtResource("3_mkyft")
+shader_parameter/base_color = Color(0.389858, 0.517955, 0.24825, 1)
+shader_parameter/shade_tweak = 2.0
+shader_parameter/light_tweak = 1.0
+shader_parameter/sharpness = 1.0
+shader_parameter/scale = 0.035
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_olouf"]
 radial_segments = 12
@@ -20,7 +29,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 [node name="blockout" type="Node3D" parent="."]
 
 [node name="Tree_Line" type="CSGCombiner3D" parent="blockout"]
-material_override = ExtResource("3_fsub6")
+material_override = SubResource("ShaderMaterial_cabux")
 
 [node name="CSGMesh3D" type="CSGMesh3D" parent="blockout/Tree_Line"]
 transform = Transform3D(30, 0, 0, 0, 30, 0, 0, 0, 30, 0, 14, -160)
