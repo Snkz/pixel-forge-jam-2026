@@ -1,9 +1,12 @@
 shader_type spatial;
-render_mode world_vertex_coords, cull_disabled;
+render_mode unshaded, depth_draw_never, world_vertex_coords, cull_disabled;
+
+uniform sampler2D depth_texture : hint_depth_texture, repeat_disable, filter_nearest;
 
 uniform vec4 base_color : source_color = vec4(1.0);
 uniform vec4 foam_color : source_color = vec4(1.0);
 uniform vec4 foam_shadow_color : source_color = vec4(1.0);
+uniform vec4 edge_color : source_color = vec4(1.0);
 uniform sampler2D foam_image : source_color, repeat_enable, filter_nearest;
 uniform sampler2D displacement_image : source_color, repeat_enable, filter_nearest;
 uniform float foam_alpha_threshold : hint_range(0.0, 1.0) = 0.5;
@@ -21,17 +24,9 @@ uniform float wave_height : hint_range(0.0, 0.5) = 0.1;
 uniform float wave_scale : hint_range(0.0, 10.0) = 0.5;
 uniform float wave_darkening : hint_range(0.0, 1.0) = 0.5;
 
-uniform vec3 edge_foam_color : source_color = vec3(1.0f);
-uniform float edge_foam_thickness : hint_range(0.0f, 1.0f) = 0.1f;
-uniform sampler2D edge_foam_random_texture : hint_default_black;
-uniform float edge_foam_random_strength : hint_range(0.0f, 1.0f) = 0.1f;
-uniform vec2 edge_foam_random_tiling = vec2(1.0f);
-uniform float edge_foam_random_flow : hint_range(0.0f, 1.0f) = 0.5f;
-
-uniform float absorption_strength : hint_range(0.0f, 20.0f) = 1.0f;
-
-uniform sampler2D screen_texture : hint_screen_texture;
-uniform sampler2D depth_texture : hint_depth_texture;
+//edge detection
+uniform float edge_spread = 0.4;
+uniform float edge_softness = 0.6;
 
 varying float displacement;
 varying vec4 foam_alpha;
@@ -61,27 +56,20 @@ void fragment() {
 	vec3 final_albedo = mix(combined_albedo.rgb, foam_shadow_albedo.rgb, shadow_mask);
 	//combined_albedo += shadow_mask;
 	
-	//depth checking and edge foam
-	float depth = texture(depth_texture, SCREEN_UV).r;
-	vec4 upos = INV_PROJECTION_MATRIX * vec4(SCREEN_UV * 2.0f - 1.0f, depth, 1.0f);
-	vec3 view_position = upos.xyz / upos.w;
-
-	float raw_depth_offset = abs(view_position.z - VERTEX.z);
-    
-	float edge_foam_texture_sample = texture(edge_foam_random_texture, UV * edge_foam_random_tiling + TIME * edge_foam_random_flow).r;
-	float edge_foam_depth_offset = raw_depth_offset - edge_foam_texture_sample * edge_foam_random_strength;
-	float edge_foam = 1.0f - smoothstep(edge_foam_thickness, edge_foam_thickness + 0.01f, edge_foam_depth_offset);
-	
-	vec3 screen_color = texture(screen_texture, SCREEN_UV).rgb;
-	float depth_fade = clamp(raw_depth_offset * absorption_strength, 0.0f, 1.0f);
-	final_albedo.rgb = mix(screen_color, final_albedo.rgb, depth_fade);
+	//edge detection
+	float scene_depth = texture(depth_texture, SCREEN_UV).r * 2.0 - 1.0;
+	vec4 scene_view = INV_PROJECTION_MATRIX * vec4(SCREEN_UV * 2.0 - 1.0, scene_depth, 1.0);
+	scene_view.xyz /= scene_view.w;
+	float gap = VERTEX.z - scene_view.z;
+	float line = 1.0 - smoothstep(edge_spread * (1.0 - edge_softness), edge_spread + 0.001, gap);
 	
 	float tint = (displacement / wave_height + 1.0f) * 0.5f;
     tint = mix(1.0f - wave_darkening, 1.0f, tint);
 	
 	final_albedo *= mix(1.0f - wave_darkening, 1.0f, tint);
+	float final_alpha = mix(base_color.a * total_alpha_amount, foam_albedo.a, foam_mask);
 		
-	ALBEDO = mix(final_albedo.rgb, edge_foam_color, edge_foam);
-	ALPHA = mix(base_color.a * total_alpha_amount, foam_albedo.a, foam_mask);
+	ALBEDO = mix(final_albedo.rgb, edge_color.rgb, line);
+	ALPHA = mix(final_alpha, edge_color.a, line);
 }
 
