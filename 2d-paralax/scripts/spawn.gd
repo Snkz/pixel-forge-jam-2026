@@ -1,8 +1,9 @@
 extends Area2D
 
 @onready var screen_notifier: VisibleOnScreenNotifier2D = $VisibleOnScreenNotifier2D
-@export var bg_run_speed: float = 300.0
-@export var charge_speed: float = 500.0
+@export var bg_run_speed: float = 500.0
+@export var charge_speed: float = 300.0
+@export var fall_speed: float = 15.0
 @export var bg_scale: Vector2 = Vector2(0.01, 0.01)
 @export var final_scale: Vector2 = Vector2(0.25, 0.25)
 
@@ -35,6 +36,8 @@ func _physics_process(delta: float) -> void:
 		position.x += run_direction * bg_run_speed * delta
 	else:
 		position.x += run_direction * charge_speed * delta
+		position.y += fall_speed * delta
+
 
 func _on_screen_exited() -> void:
 	if not entering_scene:

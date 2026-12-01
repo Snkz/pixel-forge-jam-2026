@@ -166,16 +166,16 @@ texture = ExtResource("13_y88nm")
 shape = SubResource("CapsuleShape2D_4iqet")
 
 [node name="SpawnMarkerA" type="Marker2D" parent="Boss"]
-position = Vector2(-320, -150)
+position = Vector2(-320, -200)
 
 [node name="SpawnMarkerB" type="Marker2D" parent="Boss"]
-position = Vector2(320, -150)
+position = Vector2(320, -200)
 
 [node name="SpawnMarkerAA" type="Marker2D" parent="Boss"]
-position = Vector2(-4000, 1650)
+position = Vector2(-5000, 1650)
 
 [node name="SpawnMarkerBB" type="Marker2D" parent="Boss"]
-position = Vector2(4000, 1650)
+position = Vector2(5000, 1650)
 
 [node name="SpawnTimer" type="Timer" parent="Boss"]
 autostart = true
