@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3 uid="uid://drmd7uhajtg3d"]
+[gd_scene load_steps=20 format=3 uid="uid://drmd7uhajtg3d"]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_wdrl1"]
 [ext_resource type="Texture2D" uid="uid://2xm6ox8nanlv" path="res://assets/texture/sea_floor_tile.png" id="2_0f4qm"]
@@ -9,11 +9,6 @@
 [ext_resource type="Script" path="res://scripts/boss.gd" id="6_0qwer"]
 [ext_resource type="PackedScene" uid="uid://cbiosbxo7t0vj" path="res://scenes/level_blockout.tscn" id="6_fcqka"]
 [ext_resource type="PackedScene" uid="uid://cven8hetlu0pi" path="res://scenes/boardwalk_primitive.tscn" id="6_jhxiu"]
-[ext_resource type="Texture2D" path="res://assets/simple_run/char_run_test_1.png" id="7_sulax"]
-[ext_resource type="Texture2D" path="res://assets/simple_run/char_stand_test_idle.png" id="8_3y2hs"]
-[ext_resource type="Texture2D" path="res://assets/simple_run/char_run_test_2.png" id="8_vx1bk"]
-[ext_resource type="Texture2D" path="res://assets/simple_run/char_run_test_3.png" id="9_46in7"]
-[ext_resource type="Texture2D" path="res://assets/simple_run/char_run_test_4.png" id="10_y68ue"]
 [ext_resource type="Texture2D" uid="uid://b1bxbjkonp6h1" path="res://assets/shadow.png" id="13_g8xhi"]
 [ext_resource type="Texture2D" uid="uid://clmn4ndceqip5" path="res://assets/bigboss.png" id="13_y88nm"]
 [ext_resource type="PackedScene" path="res://scenes/spawn.tscn" id="15_07rq7"]
@@ -36,7 +31,7 @@ uv1_scale = Vector3(50, 25, 2)
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("8_3y2hs")
+"texture": null
 }],
 "loop": true,
 "name": &"default",
@@ -44,16 +39,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("7_sulax")
+"texture": null
 }, {
 "duration": 1.0,
-"texture": ExtResource("8_vx1bk")
+"texture": null
 }, {
 "duration": 1.0,
-"texture": ExtResource("9_46in7")
+"texture": null
 }, {
 "duration": 1.0,
-"texture": ExtResource("10_y68ue")
+"texture": null
 }],
 "loop": true,
 "name": &"run",
