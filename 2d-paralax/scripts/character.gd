@@ -3,6 +3,9 @@ extends CharacterBody2D
 @export var speed: float = 100.0
 @export var virtual_position = Vector2(0.0, 0.0)
 @export var projectile_scene: PackedScene
+@export var projectile_3d_scene: PackedScene
+@onready var subviewport: SubViewport = $"../Background/SubViewportContainer/SubViewport"
+@onready var camera_3d: Camera3D = $"../Background/SubViewportContainer/SubViewport/Background3D/Camera3D"
 @export var center_position = Vector2(0.0, 0.0)
 @export var max_distance_from_center: float = 200.0
 @onready var spawn_point: Marker2D = $ProjectileMarker
@@ -24,8 +27,6 @@ func _ready() -> void:
 	animator.play(&"default")
 	add_to_group("player")
 
-
-	
 func handle_movement_input(delta: float) -> void:
 	var movement_axis := Input.get_axis("left", "right")
 	virtual_position.x += movement_axis * speed * delta
@@ -48,17 +49,19 @@ func handle_shoot_input(delta: float) -> void:
 		fire_at_mouse()
 
 func fire_at_mouse() -> void:
-	if not projectile_scene:
-		return
-
-	var projectile := projectile_scene.instantiate()
-	get_parent().add_child(projectile)
-
-	projectile.global_position = spawn_point.global_position
-
-	var mouse_pos := get_global_mouse_position()
-	projectile.direction = global_position.direction_to(mouse_pos)
+	var projectile = projectile_scene.instantiate()
+	var mouse_position = get_global_mouse_position()
+	var projectile_3d = projectile_3d_scene.instantiate()
+	
+	projectile.direction = global_position.direction_to(mouse_position)
 	projectile.rotation = projectile.direction.angle()
+	projectile.global_position = spawn_point.global_position
+	
+	subviewport.add_child(projectile_3d)
+	get_parent().add_child(projectile)
+	
+	assert(camera_3d)
+	projectile.setup(mouse_position, camera_3d, projectile_3d)
 
 func _physics_process(delta: float) -> void:
 	handle_movement_input(delta)
