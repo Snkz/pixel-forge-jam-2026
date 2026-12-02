@@ -5,3 +5,4 @@
 [node name="Node3D" type="Node3D"]
 
 [node name="boardwalk_primitive" parent="." instance=ExtResource("1_761tt")]
+visible = false

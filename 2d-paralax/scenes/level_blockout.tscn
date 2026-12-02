@@ -1,11 +1,11 @@
 [gd_scene load_steps=11 format=3 uid="uid://cbiosbxo7t0vj"]
 
-[ext_resource type="PackedScene" path="res://scenes/background_primitive.tscn" id="1_e4i3y"]
+[ext_resource type="PackedScene" uid="uid://bf46w7gyrra8i" path="res://scenes/background_primitive.tscn" id="1_e4i3y"]
 [ext_resource type="PackedScene" uid="uid://dma1kws4rvkqf" path="res://scenes/water_plane.tscn" id="2_gd2ro"]
 [ext_resource type="Shader" path="res://assets/shader/shader_main.gdshader" id="3_mkyft"]
 [ext_resource type="Material" uid="uid://b8gdhbo1hx2re" path="res://assets/materials/blockout_Mountain.material" id="4_edr2g"]
 [ext_resource type="Material" uid="uid://dji1rt4siuhug" path="res://assets/materials/blockout_rock.material" id="5_5ll0d"]
-[ext_resource type="PackedScene" path="res://scenes/boardwalk_primitive.tscn" id="6_pswd2"]
+[ext_resource type="PackedScene" uid="uid://cven8hetlu0pi" path="res://scenes/boardwalk_primitive.tscn" id="6_pswd2"]
 [ext_resource type="Material" uid="uid://nhm8aoy8e807" path="res://assets/materials/blockout_grass.material" id="6_vwk5q"]
 [ext_resource type="PackedScene" uid="uid://c45ujqv1pb0tv" path="res://scenes/boss_3d_space.tscn" id="8_yp0ac"]
 
