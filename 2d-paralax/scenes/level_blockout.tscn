@@ -1,7 +1,8 @@
-[gd_scene load_steps=9 format=3 uid="uid://cbiosbxo7t0vj"]
+[gd_scene load_steps=10 format=3 uid="uid://cbiosbxo7t0vj"]
 
 [ext_resource type="PackedScene" uid="uid://bf46w7gyrra8i" path="res://scenes/background_primitive.tscn" id="1_e4i3y"]
 [ext_resource type="PackedScene" uid="uid://dma1kws4rvkqf" path="res://scenes/water_plane.tscn" id="2_gd2ro"]
+[ext_resource type="Material" uid="uid://ng1u5xkunjys" path="res://assets/materials/blockout_green.material" id="3_3evbb"]
 [ext_resource type="Material" uid="uid://b8gdhbo1hx2re" path="res://assets/materials/blockout_Mountain.material" id="4_edr2g"]
 [ext_resource type="Material" uid="uid://dji1rt4siuhug" path="res://assets/materials/blockout_rock.material" id="5_5ll0d"]
 [ext_resource type="PackedScene" uid="uid://cven8hetlu0pi" path="res://scenes/boardwalk_primitive.tscn" id="6_pswd2"]
@@ -22,7 +23,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.629333, 0)
 [node name="blockout" type="Node3D" parent="."]
 
 [node name="Tree_Line" type="CSGCombiner3D" parent="blockout"]
-material_override = ExtResource("6_vwk5q")
+material_override = ExtResource("3_3evbb")
 
 [node name="CSGMesh3D" type="CSGMesh3D" parent="blockout/Tree_Line"]
 transform = Transform3D(30, 0, 0, 0, 30, 0, 0, 0, 30, 0, 14, -160)
