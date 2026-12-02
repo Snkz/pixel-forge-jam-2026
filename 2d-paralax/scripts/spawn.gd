@@ -21,7 +21,14 @@ func _ready() -> void:
 
 func _on_hit(target: Node) -> void:
 	if target.is_in_group("player"):
-		queue_free()
+		var death_anim_duration = 0.25
+		set_deferred("monitoring", false)
+		if target.has_method("apply_spawn_hit"):
+			target.apply_spawn_hit(death_anim_duration)
+
+		await get_tree().create_timer(death_anim_duration).timeout
+		if is_instance_valid(self):
+			queue_free()
 
 func setup_attack(spawn: Vector2, player: Node2D) -> void:
 	spawn_side = spawn
@@ -37,7 +44,6 @@ func _physics_process(delta: float) -> void:
 	else:
 		position.x += run_direction * charge_speed * delta
 		position.y += fall_speed * delta
-
 
 func _on_screen_exited() -> void:
 	if not entering_scene:
