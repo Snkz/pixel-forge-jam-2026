@@ -162,6 +162,7 @@ script = ExtResource("6_0qwer")
 threat_scene = ExtResource("15_07rq7")
 
 [node name="Sprite2D" type="Sprite2D" parent="Boss"]
+visible = false
 scale = Vector2(10, 10)
 texture = ExtResource("13_y88nm")
 
