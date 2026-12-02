@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://cven8hetlu0pi"]
 
-[ext_resource type="PackedScene" uid="uid://dkhnuy4t2b2s6" path="res://assets/boardwalk_primitive.fbx" id="1_761tt"]
+[ext_resource type="PackedScene" uid="uid://dkhnuy4t2b2s6" path="res://assets/models/boardwalk_primitive.fbx" id="1_761tt"]
 
 [node name="Node3D" type="Node3D"]
 

@@ -1,26 +1,35 @@
-[gd_scene load_steps=29 format=3 uid="uid://drmd7uhajtg3d"]
+[gd_scene load_steps=38 format=3 uid="uid://drmd7uhajtg3d"]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_wdrl1"]
 [ext_resource type="Texture2D" uid="uid://2xm6ox8nanlv" path="res://assets/texture/sea_floor_tile.png" id="2_0f4qm"]
 [ext_resource type="Script" path="res://scripts/character.gd" id="2_v7doi"]
 [ext_resource type="PackedScene" uid="uid://cah00hktxd7p2" path="res://scenes/projectile.tscn" id="4_hs4q7"]
-[ext_resource type="PackedScene" uid="uid://bf46w7gyrra8i" path="res://scenes/background_primitive.tscn" id="4_hvslp"]
+[ext_resource type="PackedScene" path="res://scenes/background_primitive.tscn" id="4_hvslp"]
 [ext_resource type="Script" path="res://scripts/boss.gd" id="6_0qwer"]
 [ext_resource type="PackedScene" uid="uid://cbiosbxo7t0vj" path="res://scenes/level_blockout.tscn" id="6_fcqka"]
-[ext_resource type="PackedScene" uid="uid://cven8hetlu0pi" path="res://scenes/boardwalk_primitive.tscn" id="6_jhxiu"]
+[ext_resource type="PackedScene" path="res://scenes/boardwalk_primitive.tscn" id="6_jhxiu"]
+[ext_resource type="Texture2D" uid="uid://dgptfhy63t3k1" path="res://assets/char_attack/char_attack_1.png" id="9_1j2u2"]
 [ext_resource type="PackedScene" uid="uid://dstw005omtwgf" path="res://scenes/test_sphere.tscn" id="9_le0b6"]
 [ext_resource type="Texture2D" uid="uid://cvsrjxq5rlqmy" path="res://assets/simple_run/char_idle_1.png" id="9_ua3ba"]
+[ext_resource type="Texture2D" uid="uid://djanf2km7ydgt" path="res://assets/char_attack/char_attack_2.png" id="10_3suw0"]
 [ext_resource type="Texture2D" uid="uid://weahpcw2se2a" path="res://assets/simple_run/char_run_1.png" id="10_bxha5"]
 [ext_resource type="Texture2D" uid="uid://cwu3wempuh4v5" path="res://assets/simple_run/char_run_2.png" id="11_nv5xs"]
+[ext_resource type="Texture2D" uid="uid://botn5gdvq3o62" path="res://assets/char_attack/char_attack_3.png" id="11_ugrcs"]
+[ext_resource type="Texture2D" uid="uid://ce1wwfhk5t2uv" path="res://assets/char_attack/char_attack_4.png" id="12_f4ca4"]
 [ext_resource type="Texture2D" uid="uid://lefdejr1qkkr" path="res://assets/simple_run/char_run_3.png" id="12_nqu1w"]
 [ext_resource type="Texture2D" uid="uid://b1bxbjkonp6h1" path="res://assets/shadow.png" id="13_g8xhi"]
+[ext_resource type="Texture2D" uid="uid://bwpfgule141ix" path="res://assets/char_attack/char_attack_5.png" id="13_i4s3j"]
 [ext_resource type="Texture2D" uid="uid://b3oajj7vconqa" path="res://assets/simple_run/char_run_4.png" id="13_mbpuj"]
 [ext_resource type="Texture2D" uid="uid://clmn4ndceqip5" path="res://assets/bigboss.png" id="13_y88nm"]
+[ext_resource type="Texture2D" uid="uid://ceborjc6qvop6" path="res://assets/char_attack/char_attack_6.png" id="14_d58nu"]
 [ext_resource type="Texture2D" uid="uid://cm7daho3kr6qx" path="res://assets/simple_run/char_run_5.png" id="14_yqr1x"]
-[ext_resource type="PackedScene" uid="uid://dj51vbcdn68yo" path="res://scenes/spawn.tscn" id="15_07rq7"]
+[ext_resource type="PackedScene" uid="uid://jkdsemkjdubb" path="res://scenes/spawn.tscn" id="15_07rq7"]
+[ext_resource type="Texture2D" uid="uid://4i1eudc3k0el" path="res://assets/char_attack/char_attack_7.png" id="15_n2d62"]
 [ext_resource type="Texture2D" uid="uid://bv1xjxrf6jgsc" path="res://assets/simple_run/char_run_6.png" id="15_u83sr"]
 [ext_resource type="Texture2D" uid="uid://cudqbijitbctt" path="res://assets/simple_run/char_run_7.png" id="16_gvd4x"]
+[ext_resource type="Texture2D" uid="uid://d0oqthe1doppi" path="res://assets/char_attack/char_attack_8.png" id="16_yated"]
 [ext_resource type="Texture2D" uid="uid://c5q68eo7437ir" path="res://assets/simple_run/char_run_8.png" id="17_potu6"]
+[ext_resource type="PackedScene" uid="uid://dwp1rlnoh8rxj" path="res://scenes/net.tscn" id="21_msiws"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ijsq6"]
 
@@ -40,11 +49,69 @@ uv1_scale = Vector3(50, 25, 2)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("9_1j2u2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_3suw0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_ugrcs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_f4ca4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_i4s3j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_d58nu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_n2d62")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_yated")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": ExtResource("9_ua3ba")
 }],
 "loop": true,
 "name": &"default",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_1j2u2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_3suw0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_ugrcs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_f4ca4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_i4s3j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_d58nu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_n2d62")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_yated")
+}],
+"loop": true,
+"name": &"hurt",
+"speed": 8.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -141,12 +208,13 @@ projectile_3d_scene = ExtResource("9_le0b6")
 texture_filter = 1
 scale = Vector2(40, 40)
 sprite_frames = SubResource("SpriteFrames_myjvr")
+animation = &"attack"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Character"]
 shape = SubResource("CapsuleShape2D_fkfav")
 
 [node name="ProjectileMarker" type="Marker2D" parent="Character"]
-position = Vector2(0, -1000)
+position = Vector2(0, -2000)
 
 [node name="Shadow" type="Sprite2D" parent="Character"]
 z_index = -1
@@ -159,9 +227,11 @@ texture_filter = 1
 position = Vector2(640, 250)
 scale = Vector2(0.25, 0.25)
 script = ExtResource("6_0qwer")
-threat_scene = ExtResource("15_07rq7")
+urchin_scene = ExtResource("15_07rq7")
+web_scene = ExtResource("21_msiws")
 
 [node name="Sprite2D" type="Sprite2D" parent="Boss"]
+visible = false
 scale = Vector2(10, 10)
 texture = ExtResource("13_y88nm")
 
@@ -183,6 +253,12 @@ position = Vector2(5000, 1650)
 
 [node name="SpawnTimer" type="Timer" parent="Boss"]
 autostart = true
+
+[node name="WebTimer" type="Timer" parent="Boss"]
+autostart = true
+
+[node name="WebMarker" type="Marker2D" parent="Boss"]
+position = Vector2(0, 300)
 
 [node name="Camera2D" type="Camera2D" parent="."]
 offset = Vector2(640, 360)

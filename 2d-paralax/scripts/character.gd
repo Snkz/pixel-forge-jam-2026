@@ -16,9 +16,10 @@ extends CharacterBody2D
 @export var fall_multiplier: float = 1.4
 @onready var shadow = $Shadow
 @export var shadow_position = Vector2(0.0, 0.0)
-var z_height: float = 0.0
-var z_velocity: float = 0.0
-var is_grounded: bool = true
+var z_height = 0.0
+var z_velocity = 0.0
+var is_grounded = true
+var is_trapped = false
 
 func _ready() -> void:
 	virtual_position = position
@@ -59,13 +60,27 @@ func fire_at_mouse() -> void:
 	
 	subviewport.add_child(projectile_3d)
 	get_parent().add_child(projectile)
-	
+	animator.play(&"attack")
 	assert(camera_3d)
 	projectile.setup(mouse_position, camera_3d, projectile_3d)
 
+func apply_net_trap(trap_duration):
+	animator.play(&"hurt")
+	is_trapped = true
+	await get_tree().create_timer(trap_duration).timeout
+	is_trapped = false
+
+func apply_spawn_hit(spawn_duration):
+	animator.play(&"hurt")
+	is_trapped = true
+	await get_tree().create_timer(spawn_duration).timeout
+	is_trapped = false
+
 func _physics_process(delta: float) -> void:
-	handle_movement_input(delta)
-	handle_jump_input(delta)
+	var is_shooting = animator.is_playing() and animator.animation == &"attack"
+	if (not is_trapped and not is_shooting):
+		handle_movement_input(delta)
+		handle_jump_input(delta)
 	
 	move_and_slide()
 

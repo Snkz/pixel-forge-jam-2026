@@ -1,13 +1,22 @@
-[gd_scene load_steps=10 format=3 uid="uid://cbiosbxo7t0vj"]
-
-[ext_resource type="PackedScene" uid="uid://bf46w7gyrra8i" path="res://scenes/background_primitive.tscn" id="1_e4i3y"]
+[gd_scene load_steps=11 format=3 uid="uid://cbiosbxo7t0vj"]
+[ext_resource type="PackedScene" path="res://scenes/background_primitive.tscn" id="1_e4i3y"]
 [ext_resource type="PackedScene" uid="uid://dma1kws4rvkqf" path="res://scenes/water_plane.tscn" id="2_gd2ro"]
 [ext_resource type="Material" uid="uid://ng1u5xkunjys" path="res://assets/materials/blockout_green.material" id="3_3evbb"]
+[ext_resource type="Shader" path="res://assets/shader/shader_main.gdshader" id="3_mkyft"]
 [ext_resource type="Material" uid="uid://b8gdhbo1hx2re" path="res://assets/materials/blockout_Mountain.material" id="4_edr2g"]
 [ext_resource type="Material" uid="uid://dji1rt4siuhug" path="res://assets/materials/blockout_rock.material" id="5_5ll0d"]
-[ext_resource type="PackedScene" uid="uid://cven8hetlu0pi" path="res://scenes/boardwalk_primitive.tscn" id="6_pswd2"]
+[ext_resource type="PackedScene" path="res://scenes/boardwalk_primitive.tscn" id="6_pswd2"]
 [ext_resource type="Material" uid="uid://nhm8aoy8e807" path="res://assets/materials/blockout_grass.material" id="6_vwk5q"]
 [ext_resource type="PackedScene" uid="uid://c45ujqv1pb0tv" path="res://scenes/boss_3d_space.tscn" id="8_yp0ac"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cabux"]
+render_priority = 0
+shader = ExtResource("3_mkyft")
+shader_parameter/base_color = Color(0.389858, 0.517955, 0.24825, 1)
+shader_parameter/shade_tweak = 2.0
+shader_parameter/light_tweak = 1.0
+shader_parameter/sharpness = 1.0
+shader_parameter/scale = 0.035
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_olouf"]
 radial_segments = 12
@@ -24,6 +33,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.629333, 0)
 
 [node name="Tree_Line" type="CSGCombiner3D" parent="blockout"]
 material_override = ExtResource("3_3evbb")
+material_override = SubResource("ShaderMaterial_cabux")
 
 [node name="CSGMesh3D" type="CSGMesh3D" parent="blockout/Tree_Line"]
 transform = Transform3D(30, 0, 0, 0, 30, 0, 0, 0, 30, 0, 14, -160)
@@ -292,6 +302,7 @@ transform = Transform3D(0.0920442, 0, 0.0379529, 0, 1.3526, 0, -0.0379529, 0, 0.
 transform = Transform3D(0.0924493, 0, 0.03812, 0, 1.15361, 0, -0.03812, 0, 0.0924493, -3.97219, -0.476143, 12.1666)
 
 [node name="boardwalk" parent="." instance=ExtResource("6_pswd2")]
+visible = false
 
 [node name="Boss_3DSpace" parent="." instance=ExtResource("8_yp0ac")]
 transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 1.2959, 0)

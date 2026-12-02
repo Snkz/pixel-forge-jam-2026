@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://bf46w7gyrra8i"]
 
-[ext_resource type="PackedScene" uid="uid://b4eawetihtlca" path="res://assets/background_primitive.fbx" id="1_uoasd"]
+[ext_resource type="PackedScene" uid="uid://b4eawetihtlca" path="res://assets/models/background_primitive.fbx" id="1_uoasd"]
 
 [node name="Node3D" type="Node3D"]
 
