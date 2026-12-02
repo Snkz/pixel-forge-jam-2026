@@ -1,12 +1,19 @@
-[gd_scene load_steps=3 format=3 uid="uid://c45ujqv1pb0tv"]
+[gd_scene load_steps=4 format=3 uid="uid://c45ujqv1pb0tv"]
 
-[ext_resource type="Material" uid="uid://bvuvnm8mmim7o" path="res://assets/materials/MAT_boss.material" id="1_ph0l4"]
+[ext_resource type="Texture2D" uid="uid://clmn4ndceqip5" path="res://assets/bigboss.png" id="1_3ail1"]
 
-[sub_resource type="QuadMesh" id="QuadMesh_xio1d"]
-lightmap_size_hint = Vector2i(7, 7)
-material = ExtResource("1_ph0l4")
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2auj0"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+shading_mode = 0
+albedo_texture = ExtResource("1_3ail1")
+texture_filter = 0
+billboard_mode = 1
+billboard_keep_scale = true
 
-[node name="Boss_3DSpace" type="Node3D"]
+[sub_resource type="QuadMesh" id="QuadMesh_wb3oa"]
+material = SubResource("StandardMaterial3D_2auj0")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-mesh = SubResource("QuadMesh_xio1d")
+[node name="Boss_3DSpace" type="MeshInstance3D"]
+mesh = SubResource("QuadMesh_wb3oa")

@@ -27,7 +27,7 @@ rings = 2
 [node name="background_primitive" parent="." instance=ExtResource("1_e4i3y")]
 
 [node name="water_plane" parent="." instance=ExtResource("2_gd2ro")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.629333, 0)
 
 [node name="blockout" type="Node3D" parent="."]
 
