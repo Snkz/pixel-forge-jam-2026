@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://dj51vbcdn68yo"]
+[gd_scene load_steps=5 format=3 uid="uid://jkdsemkjdubb"]
 
 [ext_resource type="Script" path="res://scripts/spawn.gd" id="1_wmicq"]
 [ext_resource type="Texture2D" uid="uid://crqhie47gfg6d" path="res://assets/sprites/pearl_test_red.png" id="2_0yrby"]
@@ -30,10 +30,8 @@ shape = SubResource("CapsuleShape2D_ry6f5")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 z_index = 3
 texture_filter = 1
-position = Vector2(20, -10)
 scale = Vector2(43.05, 43.05)
 sprite_frames = SubResource("SpriteFrames_jxfqo")
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
-position = Vector2(-1.52588e-05, 1.99998)
 scale = Vector2(50.4, 50.6)
