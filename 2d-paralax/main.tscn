@@ -81,8 +81,8 @@ radius = 380.0
 height = 1020.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4iqet"]
-radius = 488.0
-height = 976.0
+radius = 324.0
+height = 952.0
 
 [node name="Main" type="Node2D"]
 y_sort_enabled = true
@@ -156,16 +156,17 @@ texture = ExtResource("13_g8xhi")
 
 [node name="Boss" type="CharacterBody2D" parent="."]
 texture_filter = 1
-position = Vector2(640, 240)
+position = Vector2(640, 250)
 scale = Vector2(0.25, 0.25)
 script = ExtResource("6_0qwer")
 threat_scene = ExtResource("15_07rq7")
 
 [node name="Sprite2D" type="Sprite2D" parent="Boss"]
-scale = Vector2(1e-05, 1e-05)
+scale = Vector2(10, 10)
 texture = ExtResource("13_y88nm")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Boss"]
+rotation = 1.5708
 shape = SubResource("CapsuleShape2D_4iqet")
 
 [node name="SpawnMarkerA" type="Marker2D" parent="Boss"]
