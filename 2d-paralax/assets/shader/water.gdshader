@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode unshaded, depth_draw_never, world_vertex_coords, cull_disabled;
+render_mode depth_draw_never, world_vertex_coords, cull_disabled;
 
 uniform sampler2D depth_texture : hint_depth_texture, repeat_disable, filter_nearest;
 
