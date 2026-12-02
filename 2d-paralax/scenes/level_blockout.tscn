@@ -301,6 +301,7 @@ transform = Transform3D(0.0920442, 0, 0.0379529, 0, 1.3526, 0, -0.0379529, 0, 0.
 transform = Transform3D(0.0924493, 0, 0.03812, 0, 1.15361, 0, -0.03812, 0, 0.0924493, -3.97219, -0.476143, 12.1666)
 
 [node name="boardwalk" parent="." instance=ExtResource("6_pswd2")]
+visible = false
 
 [node name="Boss_3DSpace" parent="." instance=ExtResource("8_yp0ac")]
 transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 1.2959, 0)

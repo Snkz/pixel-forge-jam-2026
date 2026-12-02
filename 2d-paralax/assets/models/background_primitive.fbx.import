@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b4eawetihtlca"
-path="res://.godot/imported/background_primitive.fbx-0e317778015cf4462a4aa1b68de72b10.scn"
+path="res://.godot/imported/background_primitive.fbx-f47fadcfb34717fdc3939861af9bfaae.scn"
 
 [deps]
 
-source_file="res://assets/background_primitive.fbx"
-dest_files=["res://.godot/imported/background_primitive.fbx-0e317778015cf4462a4aa1b68de72b10.scn"]
+source_file="res://assets/models/background_primitive.fbx"
+dest_files=["res://.godot/imported/background_primitive.fbx-f47fadcfb34717fdc3939861af9bfaae.scn"]
 
 [params]
 
