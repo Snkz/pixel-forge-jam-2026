@@ -2,7 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
+<<<<<<< HEAD
 uid="uid://mnj4k342vvpf"
+=======
+uid="uid://dwg8hc7vx3gjj"
+>>>>>>> c0ced3ba87dc3907c40693037a61f4d79e3557e6
 path="res://.godot/imported/char_attack_7.png-a14d24fc1f07ba551591c38a06444891.ctex"
 metadata={
 "vram_texture": false

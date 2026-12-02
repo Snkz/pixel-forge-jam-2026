@@ -2,7 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
+<<<<<<< HEAD
 uid="uid://cvq8xtnyxhcuf"
+=======
+uid="uid://bhbfb4mln4xcu"
+>>>>>>> c0ced3ba87dc3907c40693037a61f4d79e3557e6
 path="res://.godot/imported/bigboss_happy.png-07773f211621cbfddaf0815e3eae6d6f.ctex"
 metadata={
 "vram_texture": false

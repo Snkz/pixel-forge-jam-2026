@@ -1,15 +1,14 @@
-[gd_scene load_steps=30 format=3 uid="uid://drmd7uhajtg3d"]
+[gd_scene load_steps=29 format=3 uid="uid://drmd7uhajtg3d"]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_wdrl1"]
 [ext_resource type="Texture2D" uid="uid://2xm6ox8nanlv" path="res://assets/texture/sea_floor_tile.png" id="2_0f4qm"]
 [ext_resource type="Script" path="res://scripts/character.gd" id="2_v7doi"]
 [ext_resource type="PackedScene" uid="uid://cah00hktxd7p2" path="res://scenes/projectile.tscn" id="4_hs4q7"]
-[ext_resource type="PackedScene" path="res://scenes/background_primitive.tscn" id="4_hvslp"]
-[ext_resource type="PackedScene" uid="uid://dma1kws4rvkqf" path="res://scenes/water_plane.tscn" id="4_tulul"]
+[ext_resource type="PackedScene" uid="uid://bf46w7gyrra8i" path="res://scenes/background_primitive.tscn" id="4_hvslp"]
 [ext_resource type="Script" path="res://scripts/boss.gd" id="6_0qwer"]
-[ext_resource type="PackedScene" path="res://scenes/level_blockout.tscn" id="6_fcqka"]
-[ext_resource type="PackedScene" path="res://scenes/boardwalk_primitive.tscn" id="6_jhxiu"]
-[ext_resource type="PackedScene" uid="uid://812abq3xpyx1" path="res://scenes/test_sphere.tscn" id="9_le0b6"]
+[ext_resource type="PackedScene" uid="uid://cbiosbxo7t0vj" path="res://scenes/level_blockout.tscn" id="6_fcqka"]
+[ext_resource type="PackedScene" uid="uid://cven8hetlu0pi" path="res://scenes/boardwalk_primitive.tscn" id="6_jhxiu"]
+[ext_resource type="PackedScene" uid="uid://dstw005omtwgf" path="res://scenes/test_sphere.tscn" id="9_le0b6"]
 [ext_resource type="Texture2D" uid="uid://cvsrjxq5rlqmy" path="res://assets/simple_run/char_idle_1.png" id="9_ua3ba"]
 [ext_resource type="Texture2D" uid="uid://weahpcw2se2a" path="res://assets/simple_run/char_run_1.png" id="10_bxha5"]
 [ext_resource type="Texture2D" uid="uid://cwu3wempuh4v5" path="res://assets/simple_run/char_run_2.png" id="11_nv5xs"]
@@ -18,7 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://b3oajj7vconqa" path="res://assets/simple_run/char_run_4.png" id="13_mbpuj"]
 [ext_resource type="Texture2D" uid="uid://clmn4ndceqip5" path="res://assets/bigboss.png" id="13_y88nm"]
 [ext_resource type="Texture2D" uid="uid://cm7daho3kr6qx" path="res://assets/simple_run/char_run_5.png" id="14_yqr1x"]
-[ext_resource type="PackedScene" uid="uid://jkdsemkjdubb" path="res://scenes/spawn.tscn" id="15_07rq7"]
+[ext_resource type="PackedScene" path="res://scenes/spawn.tscn" id="15_07rq7"]
 [ext_resource type="Texture2D" uid="uid://bv1xjxrf6jgsc" path="res://assets/simple_run/char_run_6.png" id="15_u83sr"]
 [ext_resource type="Texture2D" uid="uid://cudqbijitbctt" path="res://assets/simple_run/char_run_7.png" id="16_gvd4x"]
 [ext_resource type="Texture2D" uid="uid://c5q68eo7437ir" path="res://assets/simple_run/char_run_8.png" id="17_potu6"]
@@ -29,9 +28,9 @@
 sky_material = SubResource("ProceduralSkyMaterial_ijsq6")
 
 [sub_resource type="Environment" id="Environment_f740i"]
-background_mode = 2
+background_mode = 1
+background_color = Color(0.605654, 0.709577, 0.844887, 1)
 sky = SubResource("Sky_kmjb7")
-ambient_light_color = Color(0.444314, 0.621122, 1, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_atylg"]
 albedo_texture = ExtResource("2_0f4qm")
@@ -117,15 +116,15 @@ current = true
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="Background/SubViewportContainer/SubViewport/Background3D"]
 transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 100, 0)
+light_color = Color(0.899664, 0.864517, 0.949432, 1)
+light_energy = 0.515
+shadow_enabled = true
 
 [node name="TestFloor" type="CSGBox3D" parent="Background/SubViewportContainer/SubViewport/Background3D"]
 size = Vector3(50, 0.2, 100)
 material = SubResource("StandardMaterial3D_atylg")
 
 [node name="background_primitive" parent="Background/SubViewportContainer/SubViewport/Background3D" instance=ExtResource("4_hvslp")]
-
-[node name="water_plane" parent="Background/SubViewportContainer/SubViewport/Background3D" instance=ExtResource("4_tulul")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.495, 0)
 
 [node name="level_blockout" parent="Background/SubViewportContainer/SubViewport/Background3D" instance=ExtResource("6_fcqka")]
 
@@ -139,6 +138,7 @@ projectile_scene = ExtResource("4_hs4q7")
 projectile_3d_scene = ExtResource("9_le0b6")
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="Character"]
+texture_filter = 1
 scale = Vector2(40, 40)
 sprite_frames = SubResource("SpriteFrames_myjvr")
 
@@ -155,13 +155,14 @@ scale = Vector2(0.25, 0.25)
 texture = ExtResource("13_g8xhi")
 
 [node name="Boss" type="CharacterBody2D" parent="."]
+texture_filter = 1
 position = Vector2(640, 240)
 scale = Vector2(0.25, 0.25)
 script = ExtResource("6_0qwer")
 threat_scene = ExtResource("15_07rq7")
 
 [node name="Sprite2D" type="Sprite2D" parent="Boss"]
-scale = Vector2(10, 10)
+scale = Vector2(1e-05, 1e-05)
 texture = ExtResource("13_y88nm")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Boss"]
