@@ -17,7 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://b3oajj7vconqa" path="res://assets/simple_run/char_run_4.png" id="13_mbpuj"]
 [ext_resource type="Texture2D" uid="uid://clmn4ndceqip5" path="res://assets/bigboss.png" id="13_y88nm"]
 [ext_resource type="Texture2D" uid="uid://cm7daho3kr6qx" path="res://assets/simple_run/char_run_5.png" id="14_yqr1x"]
-[ext_resource type="PackedScene" path="res://scenes/spawn.tscn" id="15_07rq7"]
+[ext_resource type="PackedScene" uid="uid://dj51vbcdn68yo" path="res://scenes/spawn.tscn" id="15_07rq7"]
 [ext_resource type="Texture2D" uid="uid://bv1xjxrf6jgsc" path="res://assets/simple_run/char_run_6.png" id="15_u83sr"]
 [ext_resource type="Texture2D" uid="uid://cudqbijitbctt" path="res://assets/simple_run/char_run_7.png" id="16_gvd4x"]
 [ext_resource type="Texture2D" uid="uid://c5q68eo7437ir" path="res://assets/simple_run/char_run_8.png" id="17_potu6"]

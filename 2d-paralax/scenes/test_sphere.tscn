@@ -1,6 +1,7 @@
-[gd_scene load_steps=4 format=3 uid="uid://dstw005omtwgf"]
+[gd_scene load_steps=7 format=3 uid="uid://dstw005omtwgf"]
 
 [ext_resource type="Texture2D" uid="uid://dm5x882wp00km" path="res://assets/sprites/pearl_test.png" id="1_q8lxx"]
+[ext_resource type="Texture2D" uid="uid://bf1bp8eoovq0v" path="res://assets/sprites/glow_sprite.png" id="2_u1jcv"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1n6o7"]
 transparency = 2
@@ -15,6 +16,29 @@ billboard_keep_scale = true
 [sub_resource type="QuadMesh" id="QuadMesh_dgi8o"]
 material = SubResource("StandardMaterial3D_1n6o7")
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k0e71"]
+render_priority = -1
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.587717, 0.426355, 1, 0.27451)
+albedo_texture = ExtResource("2_u1jcv")
+texture_filter = 0
+billboard_mode = 1
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_e54mr"]
+material = SubResource("StandardMaterial3D_k0e71")
+
 [node name="test_sphere" type="MeshInstance3D"]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
 mesh = SubResource("QuadMesh_dgi8o")
+
+[node name="faked lighting" type="MeshInstance3D" parent="."]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
+mesh = SubResource("QuadMesh_e54mr")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+light_color = Color(0.686141, 0.289957, 1, 1)
+light_energy = 13.644
+light_indirect_energy = 14.39
+omni_range = 2.02365
