@@ -194,6 +194,7 @@ size = Vector3(50, 0.2, 100)
 material = SubResource("StandardMaterial3D_atylg")
 
 [node name="background_primitive" parent="Background/SubViewportContainer/SubViewport/Background3D" instance=ExtResource("4_hvslp")]
+visible = false
 
 [node name="level_blockout" parent="Background/SubViewportContainer/SubViewport/Background3D" instance=ExtResource("6_fcqka")]
 
