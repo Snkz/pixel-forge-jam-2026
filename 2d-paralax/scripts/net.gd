@@ -19,6 +19,7 @@ func _ready() -> void:
 	screen_notifier.screen_exited.connect(_on_screen_exited)
 	starting_scale = scale
 	scale = starting_scale * clamp(0, 0.75, 1.0)
+	$AnimatedSprite2D.play(&"default")
 
 func _on_screen_exited() -> void:
 	print("FREE")
@@ -68,7 +69,6 @@ func _on_body_entered(body: Node2D) -> void:
 	
 	if body.is_in_group("player"):
 		has_hit = true
-		is_moving = false
 		set_deferred("monitoring", false)
 		if body.has_method("apply_net_trap"):
 			body.apply_net_trap(trap_duration)
