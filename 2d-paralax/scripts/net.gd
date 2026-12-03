@@ -19,7 +19,7 @@ func _ready() -> void:
 	screen_notifier.screen_exited.connect(_on_screen_exited)
 	starting_scale = scale
 	scale = starting_scale * clamp(0, 0.75, 1.0)
-	$AnimatedSprite2D.play(&"default")
+	$AnimatedSprite2D.play(&"windup")
 
 func _on_screen_exited() -> void:
 	print("FREE")
@@ -39,6 +39,8 @@ func launch(start_pos: Vector2, target_pos: Vector2, player: Node2D) -> void:
 	
 	has_woundup = true
 	_start_lifetime_timer()
+	$AnimatedSprite2D.play(&"move")
+
 
 func _start_lifetime_timer() -> void:
 	await get_tree().create_timer(lifetime).timeout
@@ -62,6 +64,7 @@ func _physics_process(delta: float) -> void:
 		global_position = global_position.move_toward(target_position, speed * delta)
 		if global_position.is_equal_approx(target_position):
 			is_moving = false
+			$AnimatedSprite2D.play(&"idle")
 	
 func _on_body_entered(body: Node2D) -> void:
 	if has_hit:
