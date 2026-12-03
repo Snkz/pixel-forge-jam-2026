@@ -21,7 +21,7 @@ func _physics_process(delta: float) -> void:
 
 	if (lifetime < 0):
 		destroy_projectile()
-	
+
 	lifetime -= delta
 	
 func _process(delta: float) -> void:
@@ -29,8 +29,14 @@ func _process(delta: float) -> void:
 	
 func _on_hit(target: Node) -> void:
 	if target.is_in_group("enemy"):
-		print("Booyah!")
-		destroy_projectile()
+		var death_anim_duration = 0.2
+		set_deferred("monitoring", false)
+		if target.has_method("hit_boss"):
+			target.hit_boss(death_anim_duration)
+
+		await get_tree().create_timer(death_anim_duration).timeout
+		if is_instance_valid(self):
+			destroy_projectile()
 
 func setup(mouse_position, cam_3d, mesh_3d) -> void:
 	camera_3d = cam_3d
@@ -38,7 +44,7 @@ func setup(mouse_position, cam_3d, mesh_3d) -> void:
 
 	var target_world_position = get_canvas_transform().affine_inverse() * mouse_position
 	max_distance = global_position.distance_to(target_world_position)
-	update_3d_visual()
+	#update_3d_visual()
 
 func update_3d_visual() -> void:
 	var screen_position = get_canvas_transform() * global_position

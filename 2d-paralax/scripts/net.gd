@@ -21,11 +21,9 @@ func _ready() -> void:
 	scale = starting_scale * clamp(0, 0.75, 1.0)
 
 func _on_screen_exited() -> void:
-	print("FREE")
 	queue_free()
 
 func launch(start_pos: Vector2, target_pos: Vector2, player: Node2D) -> void:
-	
 	global_position = start_pos
 	target_position = target_pos
 	target_player = player

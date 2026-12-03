@@ -5,18 +5,22 @@ extends CharacterBody2D
 @onready var behind_boss_markerB: Marker2D = $SpawnMarkerB
 @onready var reentry_markerB: Marker2D = $SpawnMarkerBB
 @onready var web_marker: Marker2D = $WebMarker
+@onready var canon_marker: Marker2D = $CanonMarker
 
 @export var urchin_scene: PackedScene
 @export var web_scene: PackedScene
+@export var canon_scene: PackedScene
 
 var rng := RandomNumberGenerator.new()
+var is_trapped = false
+
 func _ready() -> void:
 	rng.seed = 4 # Don't keep this
 
 	add_to_group("enemy")
 	$SpawnTimer.timeout.connect(_on_urchin_timer_timeout)
 	$WebTimer.timeout.connect(_on_web_timer_timeout)
-
+	$CanonTimer.timeout.connect(_on_canon_timer_timeout)
 
 var urchin: Node2D = null
 func spawn_urchin(player: Node2D) -> void:
@@ -24,7 +28,6 @@ func spawn_urchin(player: Node2D) -> void:
 	get_parent().add_child(urchin)
 	
 	var rando = rng.randi() % 2 == 0
-
 	if (rando):
 		urchin.global_position = behind_boss_markerA.global_position
 		urchin.setup_attack(reentry_markerA.global_position, player)
@@ -33,9 +36,11 @@ func spawn_urchin(player: Node2D) -> void:
 		urchin.setup_attack(reentry_markerB.global_position, player)
 
 func _on_urchin_timer_timeout() -> void:
+	if is_trapped:
+		return
+
 	var player = get_parent().character
 	if (not urchin or not is_instance_valid(urchin)):
-		print("URCHIN")
 		spawn_urchin(player)
 		
 var web: Node2D = null
@@ -45,7 +50,28 @@ func spawn_web(player: Node2D) -> void:
 	web.launch(web_marker.global_position, player.global_position, player)
 
 func _on_web_timer_timeout() -> void:
+	if is_trapped:
+		return
+		
 	var player = get_parent().character
 	if (not web or not is_instance_valid(web)):
-		print("WEB")
 		spawn_web(player)
+
+var canon: Node2D = null
+enum ShotType { Normal, Fast, Hell }
+func spawn_canon(shot_type: ShotType, player: Node2D) -> void:
+	canon = canon_scene.instantiate()
+	get_parent().add_child(canon)
+	canon.launch(shot_type, canon_marker.global_position, player.global_position, player)
+
+func _on_canon_timer_timeout() -> void:
+	if is_trapped:
+		return
+		
+	var player = get_parent().character
+	spawn_canon(ShotType.Normal, player)
+	
+func hit_boss(trap_duration):
+	is_trapped = true
+	await get_tree().create_timer(trap_duration).timeout
+	is_trapped = false

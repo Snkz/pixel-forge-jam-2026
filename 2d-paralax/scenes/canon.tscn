@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3 uid="uid://bmau3r1rknc4e"]
+
+[ext_resource type="Script" path="res://scripts/canon.gd" id="1_6sxdf"]
+[ext_resource type="Texture2D" uid="uid://cfang5f6ykrbo" path="res://assets/sprites/pearl_test_black.png" id="2_x6jgr"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ry6f5"]
+radius = 470.0
+height = 1120.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jxfqo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_x6jgr")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="canon" type="Area2D"]
+scale = Vector2(0.1, 0.1)
+script = ExtResource("1_6sxdf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_ry6f5")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+z_index = 3
+texture_filter = 1
+scale = Vector2(43.05, 43.05)
+sprite_frames = SubResource("SpriteFrames_jxfqo")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+scale = Vector2(50.4, 50.6)

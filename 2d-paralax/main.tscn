@@ -1,4 +1,4 @@
-[gd_scene load_steps=39 format=3 uid="uid://drmd7uhajtg3d"]
+[gd_scene load_steps=40 format=3 uid="uid://drmd7uhajtg3d"]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_wdrl1"]
 [ext_resource type="Texture2D" uid="uid://2xm6ox8nanlv" path="res://assets/texture/sea_floor_tile.png" id="2_0f4qm"]
@@ -31,6 +31,7 @@
 [ext_resource type="Texture2D" uid="uid://d0oqthe1doppi" path="res://assets/char_attack/char_attack_8.png" id="16_yated"]
 [ext_resource type="Texture2D" uid="uid://c5q68eo7437ir" path="res://assets/simple_run/char_run_8.png" id="17_potu6"]
 [ext_resource type="PackedScene" uid="uid://dwp1rlnoh8rxj" path="res://scenes/net.tscn" id="21_msiws"]
+[ext_resource type="PackedScene" uid="uid://bmau3r1rknc4e" path="res://scenes/canon.tscn" id="31_nkru3"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ijsq6"]
 
@@ -258,6 +259,7 @@ scale = Vector2(0.25, 0.25)
 script = ExtResource("6_0qwer")
 urchin_scene = ExtResource("15_07rq7")
 web_scene = ExtResource("21_msiws")
+canon_scene = ExtResource("31_nkru3")
 
 [node name="Sprite2D" type="Sprite2D" parent="Boss"]
 visible = false
@@ -281,13 +283,21 @@ position = Vector2(-5000, 1650)
 position = Vector2(5000, 1650)
 
 [node name="SpawnTimer" type="Timer" parent="Boss"]
+wait_time = 4.0
 autostart = true
 
 [node name="WebTimer" type="Timer" parent="Boss"]
+wait_time = 2.5
 autostart = true
 
-[node name="WebMarker" type="Marker2D" parent="Boss"]
+[node name="CanonTimer" type="Timer" parent="Boss"]
+autostart = true
+
+[node name="CanonMarker" type="Marker2D" parent="Boss"]
 position = Vector2(0, 300)
+
+[node name="WebMarker" type="Marker2D" parent="Boss"]
+position = Vector2(264, 20)
 
 [node name="Camera2D" type="Camera2D" parent="."]
 offset = Vector2(640, 360)

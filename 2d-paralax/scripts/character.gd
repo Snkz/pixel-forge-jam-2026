@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 @export var speed: float = 100.0
 @export var virtual_position = Vector2(0.0, 0.0)
+@export var movement_axis = 0
 @export var projectile_scene: PackedScene
 @export var projectile_3d_scene: PackedScene
 @onready var subviewport: SubViewport = $"../Background/SubViewportContainer/SubViewport"
@@ -29,7 +30,7 @@ func _ready() -> void:
 	add_to_group("player")
 
 func handle_movement_input(delta: float) -> void:
-	var movement_axis := Input.get_axis("left", "right")
+	movement_axis = Input.get_axis("left", "right")
 	virtual_position.x += movement_axis * speed * delta
 	position.x += movement_axis * speed * delta;
 	position.x = min(position.x, center_position.x + max_distance_from_center)
@@ -44,9 +45,7 @@ func handle_movement_input(delta: float) -> void:
 func _process(delta: float) -> void:
 	# Should this be blocked while jumping
 	handle_shoot_input(delta)
-	
 
-	
 func handle_shoot_input(delta: float) -> void:
 	if Input.is_action_just_pressed("shoot"):
 		fire_at_mouse()
@@ -68,6 +67,12 @@ func fire_at_mouse() -> void:
 
 	assert(camera_3d)
 	projectile.setup(mouse_position, camera_3d, projectile_3d)
+
+func apply_canon(duration):
+	animator.play(&"hurt")
+	is_trapped = true
+	await get_tree().create_timer(duration).timeout
+	is_trapped = false
 
 func apply_net_trap(trap_duration):
 	animator.play(&"hurt")
