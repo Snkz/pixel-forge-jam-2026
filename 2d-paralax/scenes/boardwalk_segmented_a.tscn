@@ -1,7 +1,7 @@
 [gd_scene load_steps=2 format=3 uid="uid://c28cqgtaqncub"]
 
-[ext_resource type="PackedScene" uid="uid://b0py2jbtt2bqt" path="res://assets/models/boardwalk_segmented_a.glb" id="1_cejg4"]
+[ext_resource type="PackedScene" uid="uid://b0py2jbtt2bqt" path="res://assets/models/boardwalk_segmented_a.glb" id="1_7s3cy"]
 
 [node name="Node3D" type="Node3D"]
 
-[node name="boardwalk_segmented_a" parent="." instance=ExtResource("1_cejg4")]
+[node name="boardwalk_segmented_a" parent="." instance=ExtResource("1_7s3cy")]
