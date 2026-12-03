@@ -2,14 +2,13 @@
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_wdrl1"]
 [ext_resource type="Texture2D" uid="uid://2xm6ox8nanlv" path="res://assets/texture/sea_floor_tile.png" id="2_0f4qm"]
-[ext_resource type="Texture2D" uid="uid://ds2qeo5hw4edg" path="res://assets/skybox_texture.png" id="2_17gt6"]
 [ext_resource type="Script" path="res://scripts/character.gd" id="2_v7doi"]
 [ext_resource type="PackedScene" uid="uid://cah00hktxd7p2" path="res://scenes/projectile.tscn" id="4_hs4q7"]
-[ext_resource type="PackedScene" uid="uid://bf46w7gyrra8i" path="res://scenes/background_primitive.tscn" id="4_hvslp"]
+[ext_resource type="PackedScene" path="res://scenes/background_primitive.tscn" id="4_hvslp"]
 [ext_resource type="Script" path="res://scripts/boss.gd" id="6_0qwer"]
 [ext_resource type="PackedScene" uid="uid://cbiosbxo7t0vj" path="res://scenes/level_blockout.tscn" id="6_fcqka"]
 [ext_resource type="PackedScene" uid="uid://cven8hetlu0pi" path="res://scenes/boardwalk_primitive.tscn" id="6_jhxiu"]
-[ext_resource type="PackedScene" uid="uid://c28cqgtaqncub" path="res://scenes/boardwalk_segmented_a.tscn" id="6_uc116"]
+[ext_resource type="PackedScene" path="res://scenes/boardwalk_segmented_a.tscn" id="6_uc116"]
 [ext_resource type="Texture2D" uid="uid://dgptfhy63t3k1" path="res://assets/char_attack/char_attack_1.png" id="9_1j2u2"]
 [ext_resource type="PackedScene" uid="uid://dstw005omtwgf" path="res://scenes/test_sphere.tscn" id="9_le0b6"]
 [ext_resource type="Texture2D" uid="uid://cvsrjxq5rlqmy" path="res://assets/simple_run/char_idle_1.png" id="9_ua3ba"]
@@ -34,16 +33,15 @@
 [ext_resource type="PackedScene" uid="uid://dwp1rlnoh8rxj" path="res://scenes/net.tscn" id="21_msiws"]
 [ext_resource type="PackedScene" uid="uid://bmau3r1rknc4e" path="res://scenes/canon.tscn" id="31_nkru3"]
 
-[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_v0jxf"]
-panorama = ExtResource("2_17gt6")
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ijsq6"]
 
-[sub_resource type="Sky" id="Sky_kxjln"]
-sky_material = SubResource("PanoramaSkyMaterial_v0jxf")
+[sub_resource type="Sky" id="Sky_kmjb7"]
+sky_material = SubResource("ProceduralSkyMaterial_ijsq6")
 
 [sub_resource type="Environment" id="Environment_f740i"]
-background_mode = 2
+background_mode = 1
 background_color = Color(0.605654, 0.709577, 0.844887, 1)
-sky = SubResource("Sky_kxjln")
+sky = SubResource("Sky_kmjb7")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_atylg"]
 albedo_texture = ExtResource("2_0f4qm")
@@ -196,7 +194,6 @@ size = Vector3(50, 0.2, 100)
 material = SubResource("StandardMaterial3D_atylg")
 
 [node name="background_primitive" parent="Background/SubViewportContainer/SubViewport/Background3D" instance=ExtResource("4_hvslp")]
-visible = false
 
 [node name="level_blockout" parent="Background/SubViewportContainer/SubViewport/Background3D" instance=ExtResource("6_fcqka")]
 
