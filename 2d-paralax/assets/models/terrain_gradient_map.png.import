@@ -2,17 +2,10 @@
 
 importer="texture"
 type="CompressedTexture2D"
-<<<<<<< HEAD
-uid="uid://ds0f15dw65gph"
-=======
-uid="uid://byf75uuku56pp"
->>>>>>> 29f5237604ea150ae439288e79e0d3585d427cd8
+uid="uid://bxpfktsywyimu"
 path="res://.godot/imported/terrain_gradient_map.png-78050f6fefbfd981d27720ea02fbf3a5.ctex"
 metadata={
 "vram_texture": false
-}
-generator_parameters={
-"md5": "bbd3e9602220d33f3cbb2a11387caf90"
 }
 
 [deps]
@@ -28,7 +21,7 @@ compress/lossy_quality=0.7
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
