@@ -2,7 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
+<<<<<<< HEAD
 uid="uid://7fh5mt8twqtw"
+=======
+uid="uid://kc14dfn0mfgm"
+>>>>>>> 29f5237604ea150ae439288e79e0d3585d427cd8
 path="res://.godot/imported/skybox_skybox_texture.png-ba6f3833754ced8a556bd5ff4e112033.ctex"
 metadata={
 "vram_texture": false

@@ -2,7 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
+<<<<<<< HEAD
 uid="uid://da6hsi2h630kw"
+=======
+uid="uid://bivgtk58gd5jp"
+>>>>>>> 29f5237604ea150ae439288e79e0d3585d427cd8
 path="res://.godot/imported/tree_backdrop_gradient_map.png-d43322eca68b3eaa426b73cba8571417.ctex"
 metadata={
 "vram_texture": false

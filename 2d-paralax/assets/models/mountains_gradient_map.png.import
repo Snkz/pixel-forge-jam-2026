@@ -2,7 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
+<<<<<<< HEAD
 uid="uid://pwk8idbol3pm"
+=======
+uid="uid://diesg7o5skerd"
+>>>>>>> 29f5237604ea150ae439288e79e0d3585d427cd8
 path="res://.godot/imported/mountains_gradient_map.png-99b857b2a29c527d4d06ae2dc084af96.ctex"
 metadata={
 "vram_texture": false
