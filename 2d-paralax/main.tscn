@@ -1,4 +1,4 @@
-[gd_scene load_steps=41 format=3 uid="uid://drmd7uhajtg3d"]
+[gd_scene load_steps=42 format=3 uid="uid://drmd7uhajtg3d"]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_wdrl1"]
 [ext_resource type="Texture2D" uid="uid://2xm6ox8nanlv" path="res://assets/texture/sea_floor_tile.png" id="2_0f4qm"]
@@ -33,6 +33,7 @@
 [ext_resource type="Texture2D" uid="uid://c5q68eo7437ir" path="res://assets/simple_run/char_run_8.png" id="17_potu6"]
 [ext_resource type="PackedScene" uid="uid://dwp1rlnoh8rxj" path="res://scenes/net.tscn" id="21_msiws"]
 [ext_resource type="PackedScene" uid="uid://bmau3r1rknc4e" path="res://scenes/canon.tscn" id="31_nkru3"]
+[ext_resource type="PackedScene" uid="uid://d332nekns1lcg" path="res://scenes/ready.tscn" id="34_g6ceh"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ijsq6"]
 
@@ -157,6 +158,8 @@ height = 952.0
 [node name="Main" type="Node2D"]
 y_sort_enabled = true
 script = ExtResource("1_wdrl1")
+start_radius = 3.0
+start_height = 1.5
 
 [node name="Background" type="CanvasLayer" parent="."]
 layer = -1
@@ -306,3 +309,7 @@ position = Vector2(264, 20)
 
 [node name="Camera2D" type="Camera2D" parent="."]
 offset = Vector2(640, 360)
+
+[node name="Ready" parent="." instance=ExtResource("34_g6ceh")]
+position = Vector2(640, 540)
+scale = Vector2(0.2, 0.2)

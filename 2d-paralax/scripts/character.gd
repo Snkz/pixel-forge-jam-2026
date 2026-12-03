@@ -20,14 +20,20 @@ extends CharacterBody2D
 var y_height = 0.0
 var y_velocity = 0.0
 var is_grounded = true
-var is_trapped = false
+var is_trapped = true
 
 func _ready() -> void:
+	visible = false
 	virtual_position = position
 	center_position = position
 	shadow_position = shadow.position
 	animator.play(&"default")
-	add_to_group("player")
+	add_to_group("player")	
+	get_parent().get_node("Ready").connect("gamestart", _on_gamestart)
+
+func _on_gamestart():
+	is_trapped = false
+	visible = true
 
 func handle_movement_input(delta: float) -> void:
 	movement_axis = Input.get_axis("left", "right")
@@ -47,7 +53,7 @@ func _process(delta: float) -> void:
 	handle_shoot_input(delta)
 
 func handle_shoot_input(delta: float) -> void:
-	if Input.is_action_just_pressed("shoot"):
+	if Input.is_action_just_pressed("shoot") and not is_trapped:
 		fire_at_mouse()
 		animator.play(&"attack")
 		await animator.animation_finished
@@ -71,18 +77,21 @@ func fire_at_mouse() -> void:
 func apply_canon(duration):
 	animator.play(&"hurt")
 	is_trapped = true
+	get_parent().camera_shake.emit(0.025, 0.05)
 	await get_tree().create_timer(duration).timeout
 	is_trapped = false
 
 func apply_net_trap(trap_duration):
 	animator.play(&"hurt")
 	is_trapped = true
+	get_parent().camera_shake.emit(0.025, 0.05)
 	await get_tree().create_timer(trap_duration).timeout
 	is_trapped = false
 
 func apply_spawn_hit(spawn_duration):
 	animator.play(&"hurt")
 	is_trapped = true
+	get_parent().camera_shake.emit(0.025, 0.05)
 	await get_tree().create_timer(spawn_duration).timeout
 	is_trapped = false
 

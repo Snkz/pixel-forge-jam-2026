@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3 uid="uid://dh0mmj3lls5jp"]
+
+[ext_resource type="Texture2D" uid="uid://bi0vbkabytw6g" path="res://assets/texture/GO.png" id="1_wqygg"]
+
+[node name="Go" type="Sprite2D"]
+visible = false
+position = Vector2(400, 200)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_wqygg")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true

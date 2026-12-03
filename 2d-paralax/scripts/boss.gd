@@ -12,7 +12,8 @@ extends CharacterBody2D
 @export var canon_scene: PackedScene
 
 var rng := RandomNumberGenerator.new()
-var is_trapped = false
+var is_trapped = true
+
 
 func _ready() -> void:
 	rng.seed = 4 # Don't keep this
@@ -20,7 +21,11 @@ func _ready() -> void:
 	add_to_group("enemy")
 	$SpawnTimer.timeout.connect(_on_urchin_timer_timeout)
 	$WebTimer.timeout.connect(_on_web_timer_timeout)
-	$CanonTimer.timeout.connect(_on_canon_timer_timeout)
+	$CanonTimer.timeout.connect(_on_canon_timer_timeout)	
+	get_parent().get_node("Ready").connect("gamestart", _on_gamestart)
+
+func _on_gamestart():
+	is_trapped = false
 
 var urchin: Node2D = null
 func spawn_urchin(player: Node2D) -> void:
@@ -74,4 +79,5 @@ func _on_canon_timer_timeout() -> void:
 func hit_boss(trap_duration):
 	is_trapped = true
 	await get_tree().create_timer(trap_duration).timeout
+	get_parent().camera_shake.emit(0.015, 0.05)
 	is_trapped = false
