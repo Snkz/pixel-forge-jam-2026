@@ -5,7 +5,7 @@ extends Area2D
 @export var charge_speed: float = 300.0
 @export var fall_speed: float = 15.0
 @export var bg_scale: Vector2 = Vector2(0.01, 0.01)
-@export var final_scale: Vector2 = Vector2(0.25, 0.25)
+@export var final_scale: Vector2 = Vector2(0.1, 0.1)
 
 var direction: Vector2 = Vector2.RIGHT
 
@@ -18,6 +18,7 @@ func _ready() -> void:
 	body_entered.connect(_on_hit)
 	area_entered.connect(_on_hit)
 	screen_notifier.screen_exited.connect(_on_screen_exited)
+	$AnimatedSprite2D.play(&"idle")
 
 func _on_hit(target: Node) -> void:
 	if target.is_in_group("player"):

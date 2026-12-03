@@ -2,17 +2,10 @@
 
 importer="texture"
 type="CompressedTexture2D"
-<<<<<<< HEAD
-uid="uid://7fh5mt8twqtw"
-=======
-uid="uid://kc14dfn0mfgm"
->>>>>>> 29f5237604ea150ae439288e79e0d3585d427cd8
+uid="uid://hf607qfv2hcd"
 path="res://.godot/imported/skybox_skybox_texture.png-ba6f3833754ced8a556bd5ff4e112033.ctex"
 metadata={
 "vram_texture": false
-}
-generator_parameters={
-"md5": "c7e837355dc0d63bef8623fc2fc661dc"
 }
 
 [deps]
@@ -28,7 +21,7 @@ compress/lossy_quality=0.7
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
