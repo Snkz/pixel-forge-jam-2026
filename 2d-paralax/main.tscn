@@ -11,7 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://cven8hetlu0pi" path="res://scenes/boardwalk_primitive.tscn" id="6_jhxiu"]
 [ext_resource type="PackedScene" uid="uid://c28cqgtaqncub" path="res://scenes/boardwalk_segmented_a.tscn" id="6_uc116"]
 [ext_resource type="Texture2D" uid="uid://dgptfhy63t3k1" path="res://assets/char_attack/char_attack_1.png" id="9_1j2u2"]
-[ext_resource type="PackedScene" uid="uid://dstw005omtwgf" path="res://scenes/test_sphere.tscn" id="9_le0b6"]
+[ext_resource type="PackedScene" path="res://scenes/test_sphere.tscn" id="9_le0b6"]
 [ext_resource type="Texture2D" uid="uid://cvsrjxq5rlqmy" path="res://assets/simple_run/char_idle_1.png" id="9_ua3ba"]
 [ext_resource type="Texture2D" uid="uid://djanf2km7ydgt" path="res://assets/char_attack/char_attack_2.png" id="10_3suw0"]
 [ext_resource type="Texture2D" uid="uid://weahpcw2se2a" path="res://assets/simple_run/char_run_1.png" id="10_bxha5"]
@@ -25,7 +25,7 @@
 [ext_resource type="Texture2D" uid="uid://clmn4ndceqip5" path="res://assets/bigboss.png" id="13_y88nm"]
 [ext_resource type="Texture2D" uid="uid://ceborjc6qvop6" path="res://assets/char_attack/char_attack_6.png" id="14_d58nu"]
 [ext_resource type="Texture2D" uid="uid://cm7daho3kr6qx" path="res://assets/simple_run/char_run_5.png" id="14_yqr1x"]
-[ext_resource type="PackedScene" uid="uid://jkdsemkjdubb" path="res://scenes/spawn.tscn" id="15_07rq7"]
+[ext_resource type="PackedScene" path="res://scenes/spawn.tscn" id="15_07rq7"]
 [ext_resource type="Texture2D" uid="uid://4i1eudc3k0el" path="res://assets/char_attack/char_attack_7.png" id="15_n2d62"]
 [ext_resource type="Texture2D" uid="uid://bv1xjxrf6jgsc" path="res://assets/simple_run/char_run_6.png" id="15_u83sr"]
 [ext_resource type="Texture2D" uid="uid://cudqbijitbctt" path="res://assets/simple_run/char_run_7.png" id="16_gvd4x"]
@@ -77,7 +77,7 @@ animations = [{
 }],
 "loop": false,
 "name": &"attack",
-"speed": 8.0
+"speed": 24.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -85,7 +85,7 @@ animations = [{
 }],
 "loop": true,
 "name": &"default",
-"speed": 5.0
+"speed": 24.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -114,7 +114,7 @@ animations = [{
 }],
 "loop": true,
 "name": &"hurt",
-"speed": 8.0
+"speed": 24.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -143,7 +143,7 @@ animations = [{
 }],
 "loop": true,
 "name": &"run",
-"speed": 8.0
+"speed": 24.0
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fkfav"]

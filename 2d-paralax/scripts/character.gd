@@ -16,8 +16,8 @@ extends CharacterBody2D
 @export var fall_multiplier: float = 1.4
 @onready var shadow = $Shadow
 @export var shadow_position = Vector2(0.0, 0.0)
-var z_height = 0.0
-var z_velocity = 0.0
+var y_height = 0.0
+var y_velocity = 0.0
 var is_grounded = true
 var is_trapped = false
 
@@ -45,9 +45,14 @@ func _process(delta: float) -> void:
 	# Should this be blocked while jumping
 	handle_shoot_input(delta)
 	
+
+	
 func handle_shoot_input(delta: float) -> void:
 	if Input.is_action_just_pressed("shoot"):
 		fire_at_mouse()
+		animator.play(&"attack")
+		await animator.animation_finished
+		animator.play(&"default")
 
 func fire_at_mouse() -> void:
 	var projectile = projectile_scene.instantiate()
@@ -60,7 +65,7 @@ func fire_at_mouse() -> void:
 	
 	subviewport.add_child(projectile_3d)
 	get_parent().add_child(projectile)
-	animator.play(&"attack")
+
 	assert(camera_3d)
 	projectile.setup(mouse_position, camera_3d, projectile_3d)
 
@@ -86,11 +91,11 @@ func _physics_process(delta: float) -> void:
 
 func handle_jump_input(delta: float) -> void:
 	if Input.is_action_just_pressed("jump") and is_grounded:
-		z_velocity = jump_force
+		y_velocity = jump_force
 		is_grounded = false
 
-	if Input.is_action_just_released("jump") and z_velocity > 0.0:
-		z_velocity *= 0.5
+	if Input.is_action_just_released("jump") and y_velocity > 0.0:
+		y_velocity *= 0.5
 	
 	if not is_grounded and animator.is_playing() and animator.animation == &"run":
 		animator.play(&"default")
@@ -99,16 +104,16 @@ func handle_jump_input(delta: float) -> void:
 		return
 
 	var current_gravity = gravity
-	if z_velocity < 0.0:
+	if y_velocity < 0.0:
 		current_gravity *= fall_multiplier
 
-	z_velocity -= current_gravity * delta
-	z_height += z_velocity * delta
+	y_velocity -= current_gravity * delta
+	y_height += y_velocity * delta
 
-	if z_height <= 0.0:
-		z_height = 0.0
-		z_velocity = 0.0
+	if y_height <= 0.0:
+		y_height = 0.0
+		y_velocity = 0.0
 		is_grounded = true
 		
-	position.y = center_position.y - z_height
-	shadow.position.y = shadow_position.y + (((center_position.y - position.y) + z_height)/ shadow.scale.x)
+	position.y = center_position.y - y_height
+	shadow.position.y = shadow_position.y + (((center_position.y - position.y) + y_height)/ shadow.scale.x)
