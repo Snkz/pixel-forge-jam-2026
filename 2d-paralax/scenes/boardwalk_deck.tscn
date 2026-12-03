@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://bgqj1v6e5ylha"]
+
+[ext_resource type="PackedScene" uid="uid://c0snualt1g5er" path="res://assets/models/boardwalk_deck.glb" id="1_25ci3"]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="boardwalk_deck" parent="." instance=ExtResource("1_25ci3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.185863)

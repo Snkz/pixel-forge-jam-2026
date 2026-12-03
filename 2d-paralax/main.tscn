@@ -1,10 +1,11 @@
-[gd_scene load_steps=40 format=3 uid="uid://drmd7uhajtg3d"]
+[gd_scene load_steps=41 format=3 uid="uid://drmd7uhajtg3d"]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_wdrl1"]
 [ext_resource type="Texture2D" uid="uid://2xm6ox8nanlv" path="res://assets/texture/sea_floor_tile.png" id="2_0f4qm"]
 [ext_resource type="Script" path="res://scripts/character.gd" id="2_v7doi"]
 [ext_resource type="PackedScene" uid="uid://cah00hktxd7p2" path="res://scenes/projectile.tscn" id="4_hs4q7"]
 [ext_resource type="PackedScene" uid="uid://bf46w7gyrra8i" path="res://scenes/background_primitive.tscn" id="4_hvslp"]
+[ext_resource type="PackedScene" uid="uid://bgqj1v6e5ylha" path="res://scenes/boardwalk_deck.tscn" id="5_aj6tq"]
 [ext_resource type="Script" path="res://scripts/boss.gd" id="6_0qwer"]
 [ext_resource type="PackedScene" uid="uid://cbiosbxo7t0vj" path="res://scenes/level_blockout.tscn" id="6_fcqka"]
 [ext_resource type="PackedScene" uid="uid://cven8hetlu0pi" path="res://scenes/boardwalk_primitive.tscn" id="6_jhxiu"]
@@ -31,7 +32,7 @@
 [ext_resource type="Texture2D" uid="uid://d0oqthe1doppi" path="res://assets/char_attack/char_attack_8.png" id="16_yated"]
 [ext_resource type="Texture2D" uid="uid://c5q68eo7437ir" path="res://assets/simple_run/char_run_8.png" id="17_potu6"]
 [ext_resource type="PackedScene" uid="uid://dwp1rlnoh8rxj" path="res://scenes/net.tscn" id="21_msiws"]
-[ext_resource type="PackedScene" path="res://scenes/canon.tscn" id="31_nkru3"]
+[ext_resource type="PackedScene" uid="uid://bmau3r1rknc4e" path="res://scenes/canon.tscn" id="31_nkru3"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ijsq6"]
 
@@ -200,6 +201,9 @@ visible = false
 
 [node name="boardwalks" type="Node3D" parent="Background/SubViewportContainer/SubViewport/Background3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.525, 0, 0)
+
+[node name="boardwalk_deck" parent="Background/SubViewportContainer/SubViewport/Background3D/boardwalks" instance=ExtResource("5_aj6tq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.705, 0, 0)
 
 [node name="boardwalk_segmented_a1" parent="Background/SubViewportContainer/SubViewport/Background3D/boardwalks" instance=ExtResource("6_uc116")]
 transform = Transform3D(0.913545, 0, -0.406737, 0, 1, 0, 0.406737, 0, 0.913545, -0.67, 0, 2.425)
