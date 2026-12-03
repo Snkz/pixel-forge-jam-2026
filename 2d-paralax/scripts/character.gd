@@ -37,10 +37,16 @@ func _ready() -> void:
 	is_fishing = false
 	get_parent().get_node("Ready").connect("gamestart", _on_gamestart)
 	get_parent().get_node("Ready").connect("fishstart", _on_fishstart)
+	get_parent().get_node("Ready").connect("gameover", _on_gameover)
+
 	playable_position = position
 	target_position = fish_position
 	position = fish_position
 
+func _on_gameover():
+	is_trapped = true
+	visible = false
+	
 func _on_fishstart(wait):
 	is_fishing = true
 	visible = true
@@ -55,7 +61,6 @@ func _on_gamestart():
 	is_trapped = false
 	visible = true
 	is_fishing = false
-
 
 func handle_movement_input(delta: float) -> void:
 	movement_axis = Input.get_axis("left", "right")
