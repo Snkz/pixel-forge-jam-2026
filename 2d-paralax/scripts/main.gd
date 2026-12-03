@@ -66,8 +66,9 @@ func _on_fishstart(wait):
 	camera_shake.emit(0.025, 0.15)
 
 func _process(delta: float) -> void:
-	current_orbit = lerp(current_orbit, target_orbit, 5 * delta)
-	current_height = lerp(current_height, target_height, 5 * delta)
+	var decay_speed = 5
+	current_orbit = lerp(current_orbit, target_orbit, 1.0 - exp(-decay_speed * delta))
+	current_height = lerp(current_height, target_height, 1.0 - exp(-decay_speed * delta))
 
 	var dist_from_center: float = character.virtual_position.x - character.center_position.x
 	var angle_deg: float = dist_from_center * orbit_sensitivity

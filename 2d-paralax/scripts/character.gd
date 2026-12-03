@@ -73,9 +73,10 @@ func handle_movement_input(delta: float) -> void:
 func _process(delta: float) -> void:
 	# Should this be blocked while jumping
 	handle_shoot_input(delta)
-		
+	
+	var decay_speed = 10
 	if (is_fishing):
-		position = lerp(position, target_position, 8 * delta)
+		position = position.lerp(target_position, 1.0 - exp(-decay_speed * delta))
 
 func handle_shoot_input(delta: float) -> void:
 	if Input.is_action_just_pressed("shoot") and not is_trapped:
