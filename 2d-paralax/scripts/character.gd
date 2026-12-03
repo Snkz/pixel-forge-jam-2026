@@ -21,6 +21,11 @@ var y_height = 0.0
 var y_velocity = 0.0
 var is_grounded = true
 var is_trapped = true
+var is_fishing = false
+var playable_position = Vector2(0, 0)
+@export var fish_position = Vector2(640, 1000)
+@export var fish_launch_position = Vector2(640, 0)
+var target_position = Vector2(0, 0)
 
 func _ready() -> void:
 	visible = false
@@ -29,11 +34,28 @@ func _ready() -> void:
 	shadow_position = shadow.position
 	animator.play(&"default")
 	add_to_group("player")	
+	is_fishing = false
 	get_parent().get_node("Ready").connect("gamestart", _on_gamestart)
+	get_parent().get_node("Ready").connect("fishstart", _on_fishstart)
+	playable_position = position
+	target_position = fish_position
+	position = fish_position
 
+func _on_fishstart(wait):
+	is_fishing = true
+	visible = true
+	target_position = fish_launch_position
+	
 func _on_gamestart():
+	position = fish_position
+	position.y += 1000
+	target_position = playable_position
+	visible = true
+	await get_tree().create_timer(0.3).timeout
 	is_trapped = false
 	visible = true
+	is_fishing = false
+
 
 func handle_movement_input(delta: float) -> void:
 	movement_axis = Input.get_axis("left", "right")
@@ -51,6 +73,9 @@ func handle_movement_input(delta: float) -> void:
 func _process(delta: float) -> void:
 	# Should this be blocked while jumping
 	handle_shoot_input(delta)
+		
+	if (is_fishing):
+		position = lerp(position, target_position, 8 * delta)
 
 func handle_shoot_input(delta: float) -> void:
 	if Input.is_action_just_pressed("shoot") and not is_trapped:
@@ -100,7 +125,7 @@ func _physics_process(delta: float) -> void:
 	if (not is_trapped and not is_shooting):
 		handle_movement_input(delta)
 		handle_jump_input(delta)
-	
+
 	move_and_slide()
 
 func handle_jump_input(delta: float) -> void:

@@ -14,7 +14,6 @@ extends CharacterBody2D
 var rng := RandomNumberGenerator.new()
 var is_trapped = true
 
-
 func _ready() -> void:
 	rng.seed = 4 # Don't keep this
 
@@ -23,9 +22,23 @@ func _ready() -> void:
 	$WebTimer.timeout.connect(_on_web_timer_timeout)
 	$CanonTimer.timeout.connect(_on_canon_timer_timeout)	
 	get_parent().get_node("Ready").connect("gamestart", _on_gamestart)
+	get_parent().get_node("Ready").connect("fishstart", _on_fishstart)
 
+
+func _on_fishstart(wait):
+	pass
+	
 func _on_gamestart():
 	is_trapped = false
+	$SpawnTimer.start()
+	$WebTimer.start()
+	$CanonTimer.start()
+	
+func _on_gameover():
+	is_trapped = true
+	$SpawnTimer.stop()
+	$WebTimer.stop()
+	$CanonTimer.stop()
 
 var urchin: Node2D = null
 func spawn_urchin(player: Node2D) -> void:

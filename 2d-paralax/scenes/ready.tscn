@@ -5,6 +5,7 @@
 
 [sub_resource type="SystemFont" id="SystemFont_1wm0i"]
 font_italic = true
+subpixel_positioning = 0
 
 [sub_resource type="LabelSettings" id="LabelSettings_ghnjd"]
 line_spacing = 0.0

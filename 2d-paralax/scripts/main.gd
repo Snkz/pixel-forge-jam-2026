@@ -29,11 +29,12 @@ signal camera_shake(a, b)
 
 func do_camera_shake(strength, seed) -> void:
 	var amount = pow(strength, 2)
-	#cam_3d.rotation = max_camera_roll * amount * randf_range(-1.0, 1.0)
+	rotation = max_camera_roll * amount * randf_range(-1.0, 1.0)
 	cam_3d.h_offset = max_camera_shake_offset.x * amount * randf_range(-1.0, 1.0)
 	cam_3d.v_offset = max_camera_shake_offset.y * amount * randf_range(-1.0, 1.0)
 
 func clear_camera_shake():
+	rotation = 0
 	camera_shake_strength = 0;
 	cam_3d.h_offset = 0
 	cam_3d.v_offset = 0
@@ -47,17 +48,22 @@ func _ready() -> void:
 	current_orbit = start_radius
 	target_orbit = current_orbit
 	current_height = start_height
-	target_height = camera_height
+	target_height = start_height
 	noise = FastNoiseLite.new()
 	noise.noise_type = FastNoiseLite.TYPE_SIMPLEX
 	connect("camera_shake", _on_camera_shake)
 	get_node("Ready").connect("gamestart", _on_gamestart)
+	get_node("Ready").connect("fishstart", _on_fishstart)
 
 func _on_gamestart():
 	game_started = true
 	target_orbit = orbit_radius
 	target_height = camera_height
-	camera_shake.emit(0.025, 0.25)
+	camera_shake.emit(0.035, 0.25)
+	
+func _on_fishstart(wait):
+	target_height = camera_height + 2 
+	camera_shake.emit(0.025, 0.15)
 
 func _process(delta: float) -> void:
 	current_orbit = lerp(current_orbit, target_orbit, 5 * delta)
