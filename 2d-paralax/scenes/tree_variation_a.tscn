@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://t4r3ho7wldc4"]
+
+[ext_resource type="PackedScene" uid="uid://bxuxnhtwye3am" path="res://assets/models/tree_variation_a.glb" id="1_asa5u"]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="tree_variation_a" parent="." instance=ExtResource("1_asa5u")]

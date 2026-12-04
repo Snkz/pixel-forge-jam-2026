@@ -1,4 +1,4 @@
-[gd_scene load_steps=3 format=3 uid="uid://bajqx4e67oi62"]
+[gd_scene load_steps=3 format=3 uid="uid://cidmorn5nx26x"]
 
 [ext_resource type="Texture2D" uid="uid://cfang5f6ykrbo" path="res://assets/sprites/pearl_test_black.png" id="1_5p5ej"]
 
@@ -15,6 +15,7 @@ animations = [{
 
 [node name="boss_projectile" type="AnimatedSprite3D"]
 billboard = 1
+no_depth_test = true
 alpha_cut = 1
 texture_filter = 0
 sprite_frames = SubResource("SpriteFrames_ajnrk")
