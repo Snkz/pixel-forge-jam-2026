@@ -44,7 +44,7 @@ func setup(mouse_position, cam_3d, mesh_3d) -> void:
 
 	var target_world_position = get_canvas_transform().affine_inverse() * mouse_position
 	max_distance = global_position.distance_to(target_world_position)
-	#update_3d_visual()
+	update_3d_visual()
 
 func update_3d_visual() -> void:
 	var screen_position = get_canvas_transform() * global_position

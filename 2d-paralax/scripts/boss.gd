@@ -11,11 +11,16 @@ extends CharacterBody2D
 @export var web_scene: PackedScene
 @export var canon_scene: PackedScene
 
+@export var projectile_3d_scene: PackedScene
+@onready var subviewport: SubViewport = $"../Background/SubViewportContainer/SubViewport"
+@onready var camera_3d: Camera3D = $"../Background/SubViewportContainer/SubViewport/Background3D/Camera3D"
+
 var rng := RandomNumberGenerator.new()
 var is_trapped = true
 var hit_count = 0
+var level = 0;
 
-signal bossdied()
+signal bossnextstage()
 
 func _ready() -> void:
 	rng.seed = 4 # Don't keep this
@@ -27,22 +32,32 @@ func _ready() -> void:
 	get_parent().get_node("Ready").connect("gamestart", _on_gamestart)
 	get_parent().get_node("Ready").connect("fishstart", _on_fishstart)
 	get_parent().get_node("Ready").connect("gameover", _on_gameover)
+	get_parent().get_node("Ready").connect("nextlevel", _on_nextlevel)
 
+func levelstart(level):
+	is_trapped = false
+	hit_count = 0
+	level = level
+	$SpawnTimer.start()
+	$WebTimer.start()
+	$CanonTimer.start()
+
+func _on_nextlevel(level):
+	levelstart(level)
 
 func _on_fishstart(wait):
 	pass
 	
 func _on_gamestart():
-	is_trapped = false
-	hit_count = 0
-	$SpawnTimer.start()
-	$WebTimer.start()
-	$CanonTimer.start()
+	levelstart(0)
 	
 func _on_gameover():
-	if (web):
+	clear_boss()
+
+func clear_boss():
+	if (is_instance_valid(web)):
 		web.queue_free()
-	if (urchin):
+	if (is_instance_valid(urchin)):
 		urchin.queue_free()
 
 	is_trapped = true
@@ -90,20 +105,24 @@ enum ShotType { Normal, Fast, Hell }
 func spawn_canon(shot_type: ShotType, player: Node2D) -> void:
 	canon = canon_scene.instantiate()
 	get_parent().add_child(canon)
-	canon.launch(shot_type, canon_marker.global_position, player.global_position, player)
+	var projectile_3d = projectile_3d_scene.instantiate()
+	subviewport.add_child(projectile_3d)
+	canon.launch(shot_type, canon_marker.global_position, player.global_position, player, camera_3d, projectile_3d)
 
 func _on_canon_timer_timeout() -> void:
 	if is_trapped:
 		return
 		
 	var player = get_parent().character
-	spawn_canon(ShotType.Normal, player)
+	spawn_canon(ShotType.Hell, player)
 	
 func hit_boss(trap_duration):
 	is_trapped = true
-	await get_tree().create_timer(trap_duration).timeout
-	get_parent().camera_shake.emit(0.015, 0.05)
-	is_trapped = false
 	hit_count += 1
 	if (hit_count == 10):
-		bossdied.emit()
+		clear_boss()
+		bossnextstage.emit()
+	else:
+		get_parent().camera_shake.emit(0.015, 0.05)
+		await get_tree().create_timer(trap_duration).timeout
+		is_trapped = false

@@ -5,6 +5,11 @@ extends Area2D
 @export var windup_time: float = 0.1
 @export var canon_duration: float = 0.1
 @export var lifetime: float = 10.0
+@export var start_distance: float = 2.0 
+@export var end_distance: float = 4.0
+@export var arc_height: float = 150.0
+var base_position = Vector2.ZERO
+var total_trip_distance: float = 1.0
 
 var target_virtual_position = Vector2.ZERO
 var target_player: Node2D = null
@@ -15,6 +20,11 @@ var has_woundup = false;
 var distance_traveled = 0.0
 var starting_scale = 1
 var direction = Vector2.ZERO
+var max_distance = 1000.0
+
+
+var visual_3d: Node3D
+var camera_3d: Camera3D
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
@@ -23,20 +33,36 @@ func _ready() -> void:
 	scale = starting_scale * clamp(0, 0.75, 1.0)
 
 func _on_screen_exited() -> void:
-	queue_free()
+	destroy_projectile()
 	
 enum ShotType { Normal, Fast, Hell }
-func launch(shot_type: ShotType, start_pos: Vector2, target_pos: Vector2, player: Node2D) -> void:
+func launch(shot_type, start_pos, target_pos, player, cam_3d, mesh_3d) -> void:
+	
+	camera_3d = cam_3d
+	visual_3d = mesh_3d
 	global_position = start_pos
+	base_position = start_pos
 	target_player = player
 	target_virtual_position = player.virtual_position
+	var target_world_position = get_canvas_transform().affine_inverse() * target_pos
+	max_distance = global_position.distance_to(target_world_position)
+	update_3d_visual()
 
 	if windup_time > 0.0:
 		await get_tree().create_timer(windup_time).timeout
 
 	target_position = player.global_position
 	target_position.y += 300
+	total_trip_distance = max(base_position.distance_to(target_position), 1.0)
 	direction = global_position.direction_to(target_position)
+	match shot_type:
+		ShotType.Normal:
+			arc_height = 150.0
+		ShotType.Fast:
+			arc_height = 60.0
+		ShotType.Hell:
+			arc_height = 280.0 
+
 	if is_instance_valid(self):
 		is_moving = true
 	
@@ -46,27 +72,32 @@ func launch(shot_type: ShotType, start_pos: Vector2, target_pos: Vector2, player
 func _start_lifetime_timer() -> void:
 	await get_tree().create_timer(lifetime).timeout
 	if is_instance_valid(self) and not has_hit:
-		queue_free()
+		destroy_projectile()
 
 func _process(delta: float) -> void:
 	var progress: float = clamp(distance_traveled / 100, 0.0, 1.0)
-	#scale = starting_scale * clamp(progress, 0.75, 2)
+	update_3d_visual()
 
 func _physics_process(delta: float) -> void:
 	if is_instance_valid(target_player):
 		var virtual_position = target_player.virtual_position - target_virtual_position
-		if (has_woundup):
-			global_position.x -= virtual_position.x * (1 / 0.5)
-		target_position.x -= virtual_position.x * (1 / 0.5)
-		target_virtual_position = target_player.virtual_position
+		if has_woundup:
+			base_position.x -= virtual_position.x * (1.0 / 0.5)
+			target_position.x -= virtual_position.x * (1.0 / 0.5)
+			target_virtual_position = target_player.virtual_position
 
-	if (is_moving):
+	if is_moving:
 		distance_traveled += speed * delta
-		global_position = global_position.move_toward(target_position, speed * delta)
-	
-	if global_position.is_equal_approx(target_position):
+		base_position = base_position.move_toward(target_position, speed * delta)
+
+		var progress: float = clamp(distance_traveled / total_trip_distance, 0.0, 1.0)
+		var y_arc_offset: float = -4.0 * arc_height * progress * (1.0 - progress)
+
+		global_position = base_position + Vector2(0, y_arc_offset)
+
+	if base_position.is_equal_approx(target_position):
 		is_moving = false
-		queue_free()
+		destroy_projectile()
 
 func _on_body_entered(body: Node2D) -> void:
 	if has_hit:
@@ -81,4 +112,22 @@ func _on_body_entered(body: Node2D) -> void:
 
 		await get_tree().create_timer(canon_duration).timeout
 		if is_instance_valid(self):
-			queue_free()
+			destroy_projectile()
+
+func update_3d_visual() -> void:
+	var screen_position = get_canvas_transform() * global_position
+	var progress: float = clamp(distance_traveled / max_distance, 0.0, 1.0)
+	var depth_from_cam: float = lerp(end_distance, start_distance, progress)
+	
+	var ray_origin = camera_3d.project_ray_origin(screen_position)
+	var ray_direction = camera_3d.project_ray_normal(screen_position)
+
+	var forward = -camera_3d.global_transform.basis.z
+	var denom = ray_direction.dot(forward)
+	if abs(denom) > 0.0001:
+		var t = depth_from_cam / denom
+		visual_3d.global_position = ray_origin + ray_direction * t
+
+func destroy_projectile() -> void:
+	visual_3d.queue_free()
+	queue_free()
