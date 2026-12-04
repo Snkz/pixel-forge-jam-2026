@@ -19,6 +19,8 @@ func _ready() -> void:
 	area_entered.connect(_on_hit)
 	screen_notifier.screen_exited.connect(_on_screen_exited)
 	$AnimatedSprite2D.play(&"idle")
+	add_to_group("spawn")
+
 
 func _on_hit(target: Node) -> void:
 	if target.is_in_group("player"):

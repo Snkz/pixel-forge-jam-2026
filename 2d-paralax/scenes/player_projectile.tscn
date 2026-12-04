@@ -60,9 +60,8 @@ billboard_keep_scale = true
 [sub_resource type="QuadMesh" id="QuadMesh_bgwaq"]
 material = SubResource("StandardMaterial3D_k0e71")
 
-[node name="player_projectile" type="AnimatedSprite3D"]
+[node name="player_projectile" type="AnimatedSprite3D" groups=["spawn"]]
 billboard = 1
-no_depth_test = true
 alpha_cut = 1
 texture_filter = 0
 sprite_frames = SubResource("SpriteFrames_iotik")

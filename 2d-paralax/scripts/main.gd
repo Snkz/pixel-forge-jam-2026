@@ -15,7 +15,6 @@ extends Node2D
 
 var rng = RandomNumberGenerator.new()
 var game_time = 0.0
-var noise = null
 var camera_shake_lifetime = 0
 var camera_shake_strength = 0
 var offset = Vector2(0, 0)
@@ -26,7 +25,7 @@ var target_height = 0
 
 signal camera_shake(a, b)
 
-func do_camera_shake(strength, seed) -> void:
+func do_camera_shake(strength) -> void:
 	var amount = pow(strength, 2)
 	rotation = max_camera_roll * amount * randf_range(-1.0, 1.0)
 	cam_3d.h_offset = max_camera_shake_offset.x * amount * randf_range(-1.0, 1.0)
@@ -39,7 +38,6 @@ func clear_camera_shake():
 	cam_3d.v_offset = 0
 	
 func _on_camera_shake(strength, lifetime) -> void:
-	noise.seed = randi()
 	camera_shake_lifetime = max(camera_shake_lifetime, lifetime)
 	camera_shake_strength = max(camera_shake_strength, strength)
 
@@ -48,8 +46,6 @@ func _ready() -> void:
 	target_orbit = current_orbit
 	current_height = start_height
 	target_height = start_height
-	noise = FastNoiseLite.new()
-	noise.noise_type = FastNoiseLite.TYPE_SIMPLEX
 	connect("camera_shake", _on_camera_shake)
 	get_node("Ready").connect("gamestart", _on_gamestart)
 	get_node("Ready").connect("gameover", _on_gameover)
@@ -97,7 +93,7 @@ func _process(delta: float) -> void:
 	cam_3d.look_at(Vector3(0, 0, 0), Vector3.UP)
 	
 	if camera_shake_lifetime > 0:
-		do_camera_shake(camera_shake_strength, noise.seed)
+		do_camera_shake(camera_shake_strength)
 		camera_shake_lifetime -= delta
 	else:
 		camera_shake_lifetime = 0;

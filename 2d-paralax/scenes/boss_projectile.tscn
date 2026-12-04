@@ -1041,7 +1041,7 @@ animations = [{
 "speed": 24.0
 }]
 
-[node name="boss_projectile" type="AnimatedSprite3D"]
+[node name="boss_projectile" type="AnimatedSprite3D" groups=["spawn"]]
 billboard = 1
 no_depth_test = true
 alpha_cut = 1

@@ -32,6 +32,8 @@ func _ready() -> void:
 	starting_scale = scale
 	scale = starting_scale * clamp(0, 0.75, 1.0)
 	add_to_group("enemy")
+	add_to_group("spawn")
+
 
 
 func _on_screen_exited() -> void:
@@ -77,7 +79,7 @@ func _start_lifetime_timer() -> void:
 		destroy_projectile()
 
 func _process(delta: float) -> void:
-	var progress: float = clamp(distance_traveled / 100, 0.0, 1.0)
+	var progress = clamp(distance_traveled / 100, 0.0, 1.0)
 	update_3d_visual()
 
 func _physics_process(delta: float) -> void:
@@ -92,8 +94,8 @@ func _physics_process(delta: float) -> void:
 		distance_traveled += speed * delta
 		base_position = base_position.move_toward(target_position, speed * delta)
 
-		var progress: float = clamp(distance_traveled / total_trip_distance, 0.0, 1.0)
-		var y_arc_offset: float = -4.0 * arc_height * progress * (1.0 - progress)
+		var progress = clamp(distance_traveled / total_trip_distance, 0.0, 1.0)
+		var y_arc_offset = -4.0 * arc_height * progress * (1.0 - progress)
 
 		global_position = base_position + Vector2(0, y_arc_offset)
 
@@ -119,8 +121,8 @@ func _on_body_entered(body: Node2D) -> void:
 
 func update_3d_visual() -> void:
 	var screen_position = get_canvas_transform() * global_position
-	var progress: float = clamp(distance_traveled / max_distance, 0.0, 1.0)
-	var depth_from_cam: float = lerp(end_distance, start_distance, progress)
+	var progress = clamp(distance_traveled / max_distance, 0.0, 1.0)
+	var depth_from_cam = lerp(end_distance, start_distance, progress)
 	
 	var ray_origin = camera_3d.project_ray_origin(screen_position)
 	var ray_direction = camera_3d.project_ray_normal(screen_position)

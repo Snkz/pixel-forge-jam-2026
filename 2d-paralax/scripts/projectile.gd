@@ -13,6 +13,8 @@ var max_distance = 1000.0
 func _ready() -> void:
 	body_entered.connect(_on_hit)
 	area_entered.connect(_on_hit)
+	add_to_group("spawn")
+
 
 var lifetime: float = 1.0
 func _physics_process(delta: float) -> void:
@@ -50,8 +52,8 @@ func setup(mouse_position, cam_3d, mesh_3d) -> void:
 func update_3d_visual() -> void:
 	var screen_position = get_canvas_transform() * global_position
 	
-	var progress: float = clamp(distance_traveled / max_distance, 0.0, 1.0)
-	var depth_from_cam: float = lerp(start_distance, end_distance, progress)
+	var progress = clamp(distance_traveled / max_distance, 0.0, 1.0)
+	var depth_from_cam = lerp(start_distance, end_distance, progress)
 	
 	var ray_origin = camera_3d.project_ray_origin(screen_position)
 	var ray_direction = camera_3d.project_ray_normal(screen_position)

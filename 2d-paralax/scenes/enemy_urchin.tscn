@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://do070wr6fricr"]
+[gd_scene load_steps=5 format=3 uid="uid://dgb3xixvawwtm"]
 
 [ext_resource type="Texture2D" uid="uid://dlch8eqorfwet" path="res://assets/urchin/urchin_idle_0.png" id="1_txqfn"]
 [ext_resource type="Texture2D" uid="uid://ca6gchjf7qm38" path="res://assets/urchin/urchin_idle_1.png" id="2_7ipu7"]
@@ -24,7 +24,7 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="enemy_urchin" type="AnimatedSprite3D"]
+[node name="enemy_urchin" type="AnimatedSprite3D" groups=["spawn"]]
 billboard = 1
 alpha_cut = 1
 texture_filter = 0
