@@ -23,17 +23,19 @@ var current_orbit = 0
 var target_orbit = 0
 var current_height = 0
 var target_height = 0
+var game_over = false
 @export var game_started = false
 
 signal camera_shake(a, b)
 
 func do_camera_shake(strength, seed) -> void:
 	var amount = pow(strength, 2)
-	#cam_3d.rotation = max_camera_roll * amount * randf_range(-1.0, 1.0)
+	rotation = max_camera_roll * amount * randf_range(-1.0, 1.0)
 	cam_3d.h_offset = max_camera_shake_offset.x * amount * randf_range(-1.0, 1.0)
 	cam_3d.v_offset = max_camera_shake_offset.y * amount * randf_range(-1.0, 1.0)
 
 func clear_camera_shake():
+	rotation = 0
 	camera_shake_strength = 0;
 	cam_3d.h_offset = 0
 	cam_3d.v_offset = 0
@@ -47,21 +49,44 @@ func _ready() -> void:
 	current_orbit = start_radius
 	target_orbit = current_orbit
 	current_height = start_height
-	target_height = camera_height
+	target_height = start_height
 	noise = FastNoiseLite.new()
 	noise.noise_type = FastNoiseLite.TYPE_SIMPLEX
 	connect("camera_shake", _on_camera_shake)
 	get_node("Ready").connect("gamestart", _on_gamestart)
+	get_node("Ready").connect("gameover", _on_gameover)
+
+	get_node("Ready").connect("fishstart", _on_fishstart)
+	get_node("Boss").connect("bossdied", _on_bossdied)
+
+func _on_bossdied():
+	target_height = 1.25
+	target_orbit = 4.0
+	camera_shake.emit(0.035, 0.25)
+
+func _on_gameover():
+	game_over = true
+	pass
 
 func _on_gamestart():
 	game_started = true
+	game_over = false
 	target_orbit = orbit_radius
 	target_height = camera_height
-	camera_shake.emit(0.025, 0.25)
+	camera_shake.emit(0.035, 0.25)
+	
+func _on_fishstart(wait):
+	target_height = camera_height + 2 
+	camera_shake.emit(0.025, 0.15)
 
 func _process(delta: float) -> void:
-	current_orbit = lerp(current_orbit, target_orbit, 5 * delta)
-	current_height = lerp(current_height, target_height, 5 * delta)
+	var decay_speed = 5
+	current_orbit = lerp(current_orbit, target_orbit, 1.0 - exp(-decay_speed * delta))
+	current_height = lerp(current_height, target_height, 1.0 - exp(-decay_speed * delta))
+	
+	if (game_over):
+		# Fake an orbit
+		character.virtual_position.x += delta
 
 	var dist_from_center: float = character.virtual_position.x - character.center_position.x
 	var angle_deg: float = dist_from_center * orbit_sensitivity

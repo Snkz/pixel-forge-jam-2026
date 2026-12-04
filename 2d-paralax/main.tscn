@@ -158,8 +158,7 @@ height = 952.0
 [node name="Main" type="Node2D"]
 y_sort_enabled = true
 script = ExtResource("1_wdrl1")
-start_radius = 3.0
-start_height = 1.5
+start_height = 1.25
 
 [node name="Background" type="CanvasLayer" parent="."]
 layer = -1
@@ -241,6 +240,8 @@ scale = Vector2(0.1, 0.1)
 script = ExtResource("2_v7doi")
 projectile_scene = ExtResource("4_hs4q7")
 projectile_3d_scene = ExtResource("9_le0b6")
+fish_position = Vector2(640, 800)
+fish_launch_position = Vector2(640, -640)
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="Character"]
 texture_filter = 1
@@ -252,7 +253,7 @@ animation = &"attack"
 shape = SubResource("CapsuleShape2D_fkfav")
 
 [node name="ProjectileMarker" type="Marker2D" parent="Character"]
-position = Vector2(0, -2000)
+position = Vector2(0, -2250)
 
 [node name="Shadow" type="Sprite2D" parent="Character"]
 z_index = -1
@@ -292,14 +293,11 @@ position = Vector2(5000, 1650)
 
 [node name="SpawnTimer" type="Timer" parent="Boss"]
 wait_time = 4.0
-autostart = true
 
 [node name="WebTimer" type="Timer" parent="Boss"]
 wait_time = 2.5
-autostart = true
 
 [node name="CanonTimer" type="Timer" parent="Boss"]
-autostart = true
 
 [node name="CanonMarker" type="Marker2D" parent="Boss"]
 position = Vector2(0, 300)

@@ -13,7 +13,9 @@ extends CharacterBody2D
 
 var rng := RandomNumberGenerator.new()
 var is_trapped = true
+var hit_count = 0
 
+signal bossdied()
 
 func _ready() -> void:
 	rng.seed = 4 # Don't keep this
@@ -23,9 +25,30 @@ func _ready() -> void:
 	$WebTimer.timeout.connect(_on_web_timer_timeout)
 	$CanonTimer.timeout.connect(_on_canon_timer_timeout)	
 	get_parent().get_node("Ready").connect("gamestart", _on_gamestart)
+	get_parent().get_node("Ready").connect("fishstart", _on_fishstart)
+	get_parent().get_node("Ready").connect("gameover", _on_gameover)
 
+
+func _on_fishstart(wait):
+	pass
+	
 func _on_gamestart():
 	is_trapped = false
+	hit_count = 0
+	$SpawnTimer.start()
+	$WebTimer.start()
+	$CanonTimer.start()
+	
+func _on_gameover():
+	if (web):
+		web.queue_free()
+	if (urchin):
+		urchin.queue_free()
+
+	is_trapped = true
+	$SpawnTimer.stop()
+	$WebTimer.stop()
+	$CanonTimer.stop()
 
 var urchin: Node2D = null
 func spawn_urchin(player: Node2D) -> void:
@@ -81,3 +104,6 @@ func hit_boss(trap_duration):
 	await get_tree().create_timer(trap_duration).timeout
 	get_parent().camera_shake.emit(0.015, 0.05)
 	is_trapped = false
+	hit_count += 1
+	if (hit_count == 10):
+		bossdied.emit()
