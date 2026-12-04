@@ -27,6 +27,8 @@ window/size/mode=3
 
 player=""
 enemy=""
+boss_3d=""
+spawn=""
 
 [input]
 

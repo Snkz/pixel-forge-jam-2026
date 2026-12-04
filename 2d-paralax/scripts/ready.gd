@@ -1,6 +1,6 @@
 extends AnimatedSprite2D
 signal gamestart()
-signal gameover()
+signal gameover(duration)
 signal nextlevel(level)
 signal fishstart(wait)
 
@@ -17,16 +17,25 @@ func _on_timer_timeout():
 	start_tick = Time.get_ticks_msec()	
 
 func _on_bossnextstage():
+	for spawned in  get_tree().get_nodes_in_group("spawn"):
+		spawned.queue_free()
+
+	for spawned in  get_tree().get_nodes_in_group("spawn"):
+		print(spawned.name, is_instance_valid(spawned), "hi")
+	
+
 	await get_tree().create_timer(1.5).timeout
+
 	level += 1
-	if (level > 3):
+	if (level > 2):
 		bossdied()
 	else:
 		nextlevel.emit(level)
 
 func bossdied():
-	gameover.emit()
-	await get_tree().create_timer(0.5).timeout
+	var duration = 1
+	gameover.emit(duration)
+	await get_tree().create_timer(duration).timeout
 	game_started = false
 	visible = true
 	self.play(&"start")

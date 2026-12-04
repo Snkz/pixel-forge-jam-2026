@@ -1,17 +1,50 @@
-[gd_scene load_steps=6 format=3 uid="uid://b16mihxbwocsu"]
+[gd_scene load_steps=10 format=3 uid="uid://dy6hc8vt7a5cr"]
 
+[ext_resource type="Texture2D" uid="uid://crqhie47gfg6d" path="res://assets/sprites/pearl_test_red.png" id="1_c242a"]
 [ext_resource type="Texture2D" uid="uid://dm5x882wp00km" path="res://assets/sprites/pearl_test.png" id="1_gg5vd"]
+[ext_resource type="Texture2D" uid="uid://dx8n78wveerlf" path="res://assets/sprites/pearl_test_1.png" id="2_afynq"]
 [ext_resource type="Texture2D" uid="uid://bf1bp8eoovq0v" path="res://assets/sprites/glow_sprite.png" id="2_joa1t"]
+[ext_resource type="Texture2D" uid="uid://dgkq6a50ydxfy" path="res://assets/sprites/pearl_test_2.png" id="3_ckedp"]
+[ext_resource type="Texture2D" uid="uid://dprn4817a1h08" path="res://assets/sprites/pearl_test_3.png" id="4_yuy37"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_iotik"]
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("1_c242a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_joa1t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_joa1t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_joa1t")
+}, {
+"duration": 14.0,
+"texture": ExtResource("2_joa1t")
+}],
+"loop": true,
+"name": &"death",
+"speed": 24.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": ExtResource("1_gg5vd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_afynq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ckedp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_yuy37")
 }],
 "loop": true,
 "name": &"default",
-"speed": 5.0
+"speed": 24.0
 }]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k0e71"]
@@ -27,11 +60,13 @@ billboard_keep_scale = true
 [sub_resource type="QuadMesh" id="QuadMesh_bgwaq"]
 material = SubResource("StandardMaterial3D_k0e71")
 
-[node name="player_projectile" type="AnimatedSprite3D"]
+[node name="player_projectile" type="AnimatedSprite3D" groups=["spawn"]]
 billboard = 1
 alpha_cut = 1
 texture_filter = 0
 sprite_frames = SubResource("SpriteFrames_iotik")
+animation = &"death"
+autoplay = "default"
 
 [node name="faked lighting" type="MeshInstance3D" parent="."]
 mesh = SubResource("QuadMesh_bgwaq")

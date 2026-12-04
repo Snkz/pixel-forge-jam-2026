@@ -20,6 +20,8 @@ func _ready() -> void:
 	starting_scale = scale
 	scale = starting_scale * clamp(0, 0.75, 1.0)
 	$AnimatedSprite2D.play(&"windup")
+	add_to_group("spawn")
+
 
 func _on_screen_exited() -> void:
 	queue_free()

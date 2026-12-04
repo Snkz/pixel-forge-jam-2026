@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://cs6dyamlmf84m"]
+[gd_scene load_steps=8 format=3 uid="uid://bklv5iojnmflb"]
 
 [ext_resource type="Texture2D" uid="uid://dptqtv5jgk321" path="res://assets/net_idle_0.png" id="1_aae5g"]
 [ext_resource type="Texture2D" uid="uid://cl2q6fhpcgb1y" path="res://assets/net_windup_1.png" id="2_e3gi7"]
@@ -43,6 +43,6 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="net_3D" type="AnimatedSprite3D"]
+[node name="net_3D" type="AnimatedSprite3D" groups=["spawn"]]
 sprite_frames = SubResource("SpriteFrames_oo700")
 animation = &"windup"

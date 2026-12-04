@@ -6,6 +6,8 @@ extends CharacterBody2D
 @onready var reentry_markerB: Marker2D = $SpawnMarkerBB
 @onready var web_marker: Marker2D = $WebMarker
 @onready var canon_marker: Marker2D = $CanonMarker
+@onready var boss_3d: AnimatedSprite3D = get_tree().get_first_node_in_group("boss_3d")
+
 
 @export var urchin_scene: PackedScene
 @export var web_scene: PackedScene
@@ -19,6 +21,8 @@ var rng := RandomNumberGenerator.new()
 var is_trapped = true
 var hit_count = 0
 var level = 0;
+@export var special_attack_cooldown = 0.25
+var special_attack = false;
 
 signal bossnextstage()
 
@@ -33,11 +37,14 @@ func _ready() -> void:
 	get_parent().get_node("Ready").connect("fishstart", _on_fishstart)
 	get_parent().get_node("Ready").connect("gameover", _on_gameover)
 	get_parent().get_node("Ready").connect("nextlevel", _on_nextlevel)
-
+	boss_3d.play("canon")
+	
 func levelstart(level):
+	boss_3d.play("idle")
 	is_trapped = false
 	hit_count = 0
 	level = level
+	special_attack = false
 	$SpawnTimer.start()
 	$WebTimer.start()
 	$CanonTimer.start()
@@ -46,15 +53,16 @@ func _on_nextlevel(level):
 	levelstart(level)
 
 func _on_fishstart(wait):
-	pass
+	boss_3d.play("attack")
 	
 func _on_gamestart():
 	levelstart(0)
 	
-func _on_gameover():
+func _on_gameover(duration):
 	clear_boss()
 
 func clear_boss():
+	boss_3d.play("attack")
 	if (is_instance_valid(web)):
 		web.queue_free()
 	if (is_instance_valid(urchin)):
@@ -78,13 +86,18 @@ func spawn_urchin(player: Node2D) -> void:
 		urchin.global_position = behind_boss_markerB.global_position
 		urchin.setup_attack(reentry_markerB.global_position, player)
 
+	boss_3d.play("urchin")
+
 func _on_urchin_timer_timeout() -> void:
 	if is_trapped:
 		return
 
 	var player = get_parent().character
-	if (not urchin or not is_instance_valid(urchin)):
+	if (not special_attack and urchin or not is_instance_valid(urchin)):
+		special_attack = true
 		spawn_urchin(player)
+		await get_tree().create_timer(special_attack_cooldown).timeout
+		special_attack = false
 		
 var web: Node2D = null
 func spawn_web(player: Node2D) -> void:
@@ -97,12 +110,20 @@ func _on_web_timer_timeout() -> void:
 		return
 		
 	var player = get_parent().character
-	if (not web or not is_instance_valid(web)):
+	if (not special_attack and not web or not is_instance_valid(web)):
+		special_attack = true
 		spawn_web(player)
+		await get_tree().create_timer(special_attack_cooldown).timeout
+		special_attack = false
+
 
 var canon: Node2D = null
 enum ShotType { Normal, Fast, Hell }
 func spawn_canon(shot_type: ShotType, player: Node2D) -> void:
+	if (special_attack):
+		return
+
+	boss_3d.play("cannon")
 	canon = canon_scene.instantiate()
 	get_parent().add_child(canon)
 	var projectile_3d = projectile_3d_scene.instantiate()
@@ -112,17 +133,19 @@ func spawn_canon(shot_type: ShotType, player: Node2D) -> void:
 func _on_canon_timer_timeout() -> void:
 	if is_trapped:
 		return
-		
+	
 	var player = get_parent().character
 	spawn_canon(ShotType.Hell, player)
 	
-func hit_boss(trap_duration):
-	is_trapped = true
+func hit_boss():
 	hit_count += 1
+	var boss_3d = get_tree().get_first_node_in_group("boss_3d")
+	boss_3d.play("hurt")
 	if (hit_count == 10):
 		clear_boss()
 		bossnextstage.emit()
 	else:
 		get_parent().camera_shake.emit(0.015, 0.05)
-		await get_tree().create_timer(trap_duration).timeout
-		is_trapped = false
+		await get_tree().create_timer(0.25).timeout
+		if (boss_3d.is_playing() and boss_3d.animation == "hurt"):
+			boss_3d.play("idle")
