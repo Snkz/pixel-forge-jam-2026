@@ -11,6 +11,10 @@ extends CharacterBody2D
 @export var web_scene: PackedScene
 @export var canon_scene: PackedScene
 
+@export var projectile_3d_scene: PackedScene
+@onready var subviewport: SubViewport = $"../Background/SubViewportContainer/SubViewport"
+@onready var camera_3d: Camera3D = $"../Background/SubViewportContainer/SubViewport/Background3D/Camera3D"
+
 var rng := RandomNumberGenerator.new()
 var is_trapped = true
 var hit_count = 0
@@ -101,14 +105,16 @@ enum ShotType { Normal, Fast, Hell }
 func spawn_canon(shot_type: ShotType, player: Node2D) -> void:
 	canon = canon_scene.instantiate()
 	get_parent().add_child(canon)
-	canon.launch(shot_type, canon_marker.global_position, player.global_position, player)
+	var projectile_3d = projectile_3d_scene.instantiate()
+	subviewport.add_child(projectile_3d)
+	canon.launch(shot_type, canon_marker.global_position, player.global_position, player, camera_3d, projectile_3d)
 
 func _on_canon_timer_timeout() -> void:
 	if is_trapped:
 		return
 		
 	var player = get_parent().character
-	spawn_canon(ShotType.Normal, player)
+	spawn_canon(ShotType.Hell, player)
 	
 func hit_boss(trap_duration):
 	is_trapped = true

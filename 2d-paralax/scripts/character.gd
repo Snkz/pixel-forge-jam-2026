@@ -105,12 +105,12 @@ func handle_shoot_input(delta: float) -> void:
 func fire_at_mouse() -> void:
 	var projectile = projectile_scene.instantiate()
 	var mouse_position = get_global_mouse_position()
-	var projectile_3d = projectile_3d_scene.instantiate()
 	
 	projectile.direction = global_position.direction_to(mouse_position)
 	projectile.rotation = projectile.direction.angle()
 	projectile.global_position = spawn_point.global_position
 	
+	var projectile_3d = projectile_3d_scene.instantiate()
 	subviewport.add_child(projectile_3d)
 	get_parent().add_child(projectile)
 
