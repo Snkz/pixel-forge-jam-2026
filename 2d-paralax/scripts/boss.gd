@@ -14,8 +14,9 @@ extends CharacterBody2D
 var rng := RandomNumberGenerator.new()
 var is_trapped = true
 var hit_count = 0
+var level = 0;
 
-signal bossdied()
+signal bossnextstage()
 
 func _ready() -> void:
 	rng.seed = 4 # Don't keep this
@@ -27,22 +28,32 @@ func _ready() -> void:
 	get_parent().get_node("Ready").connect("gamestart", _on_gamestart)
 	get_parent().get_node("Ready").connect("fishstart", _on_fishstart)
 	get_parent().get_node("Ready").connect("gameover", _on_gameover)
+	get_parent().get_node("Ready").connect("nextlevel", _on_nextlevel)
 
+func levelstart(level):
+	is_trapped = false
+	hit_count = 0
+	level = level
+	$SpawnTimer.start()
+	$WebTimer.start()
+	$CanonTimer.start()
+
+func _on_nextlevel(level):
+	levelstart(level)
 
 func _on_fishstart(wait):
 	pass
 	
 func _on_gamestart():
-	is_trapped = false
-	hit_count = 0
-	$SpawnTimer.start()
-	$WebTimer.start()
-	$CanonTimer.start()
+	levelstart(0)
 	
 func _on_gameover():
-	if (web):
+	clear_boss()
+
+func clear_boss():
+	if (is_instance_valid(web)):
 		web.queue_free()
-	if (urchin):
+	if (is_instance_valid(urchin)):
 		urchin.queue_free()
 
 	is_trapped = true
@@ -101,9 +112,11 @@ func _on_canon_timer_timeout() -> void:
 	
 func hit_boss(trap_duration):
 	is_trapped = true
-	await get_tree().create_timer(trap_duration).timeout
-	get_parent().camera_shake.emit(0.015, 0.05)
-	is_trapped = false
 	hit_count += 1
 	if (hit_count == 10):
-		bossdied.emit()
+		clear_boss()
+		bossnextstage.emit()
+	else:
+		get_parent().camera_shake.emit(0.015, 0.05)
+		await get_tree().create_timer(trap_duration).timeout
+		is_trapped = false

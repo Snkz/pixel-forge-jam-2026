@@ -28,39 +28,51 @@ var playable_position = Vector2(0, 0)
 var target_position = Vector2(0, 0)
 
 func _ready() -> void:
-	visible = false
 	virtual_position = position
 	center_position = position
 	shadow_position = shadow.position
 	animator.play(&"default")
 	add_to_group("player")	
-	is_fishing = false
 	get_parent().get_node("Ready").connect("gamestart", _on_gamestart)
 	get_parent().get_node("Ready").connect("fishstart", _on_fishstart)
 	get_parent().get_node("Ready").connect("gameover", _on_gameover)
-
+	get_parent().get_node("Ready").connect("nextlevel", _on_nextlevel)
+	get_parent().get_node("Boss").connect("bossnextstage", _on_bossnextstage)
 	playable_position = position
-	target_position = fish_position
-	position = fish_position
+	prelevel()
 
+func _on_bossnextstage():
+	prelevel()
+	
 func _on_gameover():
-	is_trapped = true
-	visible = false
+	prelevel()
 	
 func _on_fishstart(wait):
 	is_fishing = true
 	visible = true
 	target_position = fish_launch_position
-	
-func _on_gamestart():
+
+func prelevel():
+	target_position = fish_position
 	position = fish_position
-	position.y += 1000
+	is_fishing = true
+	visible = false
+	is_trapped = true
+
+func nextlevel():
 	target_position = playable_position
-	visible = true
 	await get_tree().create_timer(0.3).timeout
 	is_trapped = false
 	visible = true
 	is_fishing = false
+	
+func _on_gamestart():
+	position = fish_position
+	position.y += 1000
+	nextlevel()
+	
+func _on_nextlevel(level):
+	nextlevel()	
 
 func handle_movement_input(delta: float) -> void:
 	movement_axis = Input.get_axis("left", "right")
@@ -106,6 +118,9 @@ func fire_at_mouse() -> void:
 	projectile.setup(mouse_position, camera_3d, projectile_3d)
 
 func apply_canon(duration):
+	if is_fishing:
+		return
+
 	animator.play(&"hurt")
 	is_trapped = true
 	get_parent().camera_shake.emit(0.025, 0.05)
@@ -113,6 +128,9 @@ func apply_canon(duration):
 	is_trapped = false
 
 func apply_net_trap(trap_duration):
+	if is_fishing:
+		return
+	
 	animator.play(&"hurt")
 	is_trapped = true
 	get_parent().camera_shake.emit(0.025, 0.05)
@@ -120,6 +138,9 @@ func apply_net_trap(trap_duration):
 	is_trapped = false
 
 func apply_spawn_hit(spawn_duration):
+	if is_fishing:
+		return
+
 	animator.play(&"hurt")
 	is_trapped = true
 	get_parent().camera_shake.emit(0.025, 0.05)
