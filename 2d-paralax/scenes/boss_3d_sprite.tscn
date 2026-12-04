@@ -1,0 +1,45 @@
+[gd_scene load_steps=8 format=3 uid="uid://duap7k23c5rvk"]
+
+[ext_resource type="Texture2D" uid="uid://dlch8eqorfwet" path="res://assets/urchin/urchin_idle_0.png" id="1_vvur4"]
+[ext_resource type="Texture2D" uid="uid://ca6gchjf7qm38" path="res://assets/urchin/urchin_idle_1.png" id="2_5svk0"]
+[ext_resource type="Texture2D" uid="uid://drpuhu23n3dn1" path="res://assets/urchin/urchin_idle_3.png" id="3_8dc06"]
+[ext_resource type="Texture2D" uid="uid://clmn4ndceqip5" path="res://assets/bigboss.png" id="4_cxe48"]
+[ext_resource type="Texture2D" uid="uid://dfqf6qvcgfgrm" path="res://assets/bigboss_happy.png" id="5_ta5cc"]
+[ext_resource type="Script" path="res://scripts/boss_3d_sprite_test.gd" id="6_5qhai"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kdlfo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_vvur4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_5svk0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_8dc06")
+}],
+"loop": true,
+"name": &"attack",
+"speed": 24.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_cxe48")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ta5cc")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 24.0
+}]
+
+[node name="Boss_3DSprite" type="AnimatedSprite3D"]
+billboard = 1
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_kdlfo")
+animation = &"idle"
+frame_progress = 0.788996
+script = ExtResource("6_5qhai")

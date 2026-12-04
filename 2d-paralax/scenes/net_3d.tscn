@@ -1,0 +1,48 @@
+[gd_scene load_steps=8 format=3 uid="uid://cs6dyamlmf84m"]
+
+[ext_resource type="Texture2D" uid="uid://dptqtv5jgk321" path="res://assets/net_idle_0.png" id="1_aae5g"]
+[ext_resource type="Texture2D" uid="uid://cl2q6fhpcgb1y" path="res://assets/net_windup_1.png" id="2_e3gi7"]
+[ext_resource type="Texture2D" uid="uid://dmd3sjr3sh6gt" path="res://assets/net_rough.png" id="2_tyva8"]
+[ext_resource type="Texture2D" uid="uid://cn6313wn4xiwm" path="res://assets/net_windup_2.png" id="3_k3oq2"]
+[ext_resource type="Texture2D" uid="uid://cbvgx3w0fat4y" path="res://assets/net_windup_3.png" id="4_ixi5g"]
+[ext_resource type="Texture2D" uid="uid://2506dcpew0bi" path="res://assets/net_windup_4.png" id="5_ono8a"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_oo700"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_aae5g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_tyva8")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 24.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_k3oq2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_e3gi7")
+}],
+"loop": true,
+"name": &"move",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_ixi5g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ono8a")
+}],
+"loop": true,
+"name": &"windup",
+"speed": 5.0
+}]
+
+[node name="net_3D" type="AnimatedSprite3D"]
+sprite_frames = SubResource("SpriteFrames_oo700")
+animation = &"windup"

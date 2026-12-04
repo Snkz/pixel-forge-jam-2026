@@ -57,7 +57,7 @@ shape = SubResource("RectangleShape2D_5v2ff")
 z_index = 3
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_jxfqo")
-animation = &"move"
+animation = &"windup"
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
 scale = Vector2(18, 18)
