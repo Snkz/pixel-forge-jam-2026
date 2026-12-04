@@ -33,7 +33,7 @@
 [ext_resource type="Texture2D" uid="uid://d0oqthe1doppi" path="res://assets/char_attack/char_attack_8.png" id="16_yated"]
 [ext_resource type="Texture2D" uid="uid://c5q68eo7437ir" path="res://assets/simple_run/char_run_8.png" id="17_potu6"]
 [ext_resource type="PackedScene" uid="uid://dwp1rlnoh8rxj" path="res://scenes/net.tscn" id="21_msiws"]
-[ext_resource type="PackedScene" uid="uid://bupcxfpmntc7e" path="res://scenes/canon.tscn" id="31_nkru3"]
+[ext_resource type="PackedScene" path="res://scenes/canon.tscn" id="31_nkru3"]
 [ext_resource type="PackedScene" uid="uid://d332nekns1lcg" path="res://scenes/ready.tscn" id="34_g6ceh"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ijsq6"]
