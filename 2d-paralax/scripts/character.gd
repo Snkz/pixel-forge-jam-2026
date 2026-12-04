@@ -27,6 +27,7 @@ var playable_position = Vector2(0, 0)
 @export var fish_launch_position = Vector2(640, 0)
 var target_position = Vector2(0, 0)
 
+
 func _ready() -> void:
 	virtual_position = position
 	center_position = position

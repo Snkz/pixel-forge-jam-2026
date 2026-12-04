@@ -21,6 +21,8 @@ var rng := RandomNumberGenerator.new()
 var is_trapped = true
 var hit_count = 0
 var level = 0;
+@export var special_attack_cooldown = 0.25
+var special_attack = false;
 
 signal bossnextstage()
 
@@ -42,6 +44,7 @@ func levelstart(level):
 	is_trapped = false
 	hit_count = 0
 	level = level
+	special_attack = false
 	$SpawnTimer.start()
 	$WebTimer.start()
 	$CanonTimer.start()
@@ -90,8 +93,11 @@ func _on_urchin_timer_timeout() -> void:
 		return
 
 	var player = get_parent().character
-	if (not urchin or not is_instance_valid(urchin)):
+	if (not special_attack and urchin or not is_instance_valid(urchin)):
+		special_attack = true
 		spawn_urchin(player)
+		await get_tree().create_timer(special_attack_cooldown).timeout
+		special_attack = false
 		
 var web: Node2D = null
 func spawn_web(player: Node2D) -> void:
@@ -104,12 +110,19 @@ func _on_web_timer_timeout() -> void:
 		return
 		
 	var player = get_parent().character
-	if (not web or not is_instance_valid(web)):
+	if (not special_attack and not web or not is_instance_valid(web)):
+		special_attack = true
 		spawn_web(player)
+		await get_tree().create_timer(special_attack_cooldown).timeout
+		special_attack = false
+
 
 var canon: Node2D = null
 enum ShotType { Normal, Fast, Hell }
 func spawn_canon(shot_type: ShotType, player: Node2D) -> void:
+	if (special_attack):
+		return
+
 	boss_3d.play("cannon")
 	canon = canon_scene.instantiate()
 	get_parent().add_child(canon)
