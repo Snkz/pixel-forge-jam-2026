@@ -15,7 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://cvsrjxq5rlqmy" path="res://assets/simple_run/char_idle_1.png" id="9_ua3ba"]
 [ext_resource type="Texture2D" uid="uid://djanf2km7ydgt" path="res://assets/char_attack/char_attack_2.png" id="10_3suw0"]
 [ext_resource type="Texture2D" uid="uid://weahpcw2se2a" path="res://assets/simple_run/char_run_1.png" id="10_bxha5"]
-[ext_resource type="PackedScene" path="res://scenes/player_projectile.tscn" id="11_csn3q"]
+[ext_resource type="PackedScene" uid="uid://dy6hc8vt7a5cr" path="res://scenes/player_projectile.tscn" id="11_csn3q"]
 [ext_resource type="Texture2D" uid="uid://cwu3wempuh4v5" path="res://assets/simple_run/char_run_2.png" id="11_nv5xs"]
 [ext_resource type="Texture2D" uid="uid://botn5gdvq3o62" path="res://assets/char_attack/char_attack_3.png" id="11_ugrcs"]
 [ext_resource type="Texture2D" uid="uid://ce1wwfhk5t2uv" path="res://assets/char_attack/char_attack_4.png" id="12_f4ca4"]
@@ -238,6 +238,7 @@ visible = false
 
 [node name="Boss_3DSprite" parent="Background/SubViewportContainer/SubViewport/Background3D" instance=ExtResource("8_qd3kl")]
 transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 1.2, 0)
+animation = &"idle"
 
 [node name="Character" type="CharacterBody2D" parent="."]
 position = Vector2(640, 640)

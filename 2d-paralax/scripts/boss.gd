@@ -6,6 +6,8 @@ extends CharacterBody2D
 @onready var reentry_markerB: Marker2D = $SpawnMarkerBB
 @onready var web_marker: Marker2D = $WebMarker
 @onready var canon_marker: Marker2D = $CanonMarker
+@onready var boss_3d: AnimatedSprite3D = get_tree().get_first_node_in_group("boss_3d")
+
 
 @export var urchin_scene: PackedScene
 @export var web_scene: PackedScene
@@ -33,8 +35,10 @@ func _ready() -> void:
 	get_parent().get_node("Ready").connect("fishstart", _on_fishstart)
 	get_parent().get_node("Ready").connect("gameover", _on_gameover)
 	get_parent().get_node("Ready").connect("nextlevel", _on_nextlevel)
-
+	boss_3d.play("canon")
+	
 func levelstart(level):
+	boss_3d.play("idle")
 	is_trapped = false
 	hit_count = 0
 	level = level
@@ -46,7 +50,7 @@ func _on_nextlevel(level):
 	levelstart(level)
 
 func _on_fishstart(wait):
-	pass
+	boss_3d.play("attack")
 	
 func _on_gamestart():
 	levelstart(0)
@@ -55,6 +59,7 @@ func _on_gameover():
 	clear_boss()
 
 func clear_boss():
+	boss_3d.play("attack")
 	if (is_instance_valid(web)):
 		web.queue_free()
 	if (is_instance_valid(urchin)):
@@ -77,6 +82,8 @@ func spawn_urchin(player: Node2D) -> void:
 	else:
 		urchin.global_position = behind_boss_markerB.global_position
 		urchin.setup_attack(reentry_markerB.global_position, player)
+
+	boss_3d.play("urchin")
 
 func _on_urchin_timer_timeout() -> void:
 	if is_trapped:
@@ -103,6 +110,7 @@ func _on_web_timer_timeout() -> void:
 var canon: Node2D = null
 enum ShotType { Normal, Fast, Hell }
 func spawn_canon(shot_type: ShotType, player: Node2D) -> void:
+	boss_3d.play("cannon")
 	canon = canon_scene.instantiate()
 	get_parent().add_child(canon)
 	var projectile_3d = projectile_3d_scene.instantiate()
@@ -112,17 +120,23 @@ func spawn_canon(shot_type: ShotType, player: Node2D) -> void:
 func _on_canon_timer_timeout() -> void:
 	if is_trapped:
 		return
-		
+	
 	var player = get_parent().character
 	spawn_canon(ShotType.Hell, player)
 	
 func hit_boss(trap_duration):
 	is_trapped = true
 	hit_count += 1
+	var boss_3d = get_tree().get_first_node_in_group("boss_3d")
+	boss_3d.play("hurt")
 	if (hit_count == 10):
 		clear_boss()
 		bossnextstage.emit()
 	else:
 		get_parent().camera_shake.emit(0.015, 0.05)
 		await get_tree().create_timer(trap_duration).timeout
+			
+		if (boss_3d.is_playing() and boss_3d.animation == "hurt"):
+			boss_3d.play("idle")
+
 		is_trapped = false
