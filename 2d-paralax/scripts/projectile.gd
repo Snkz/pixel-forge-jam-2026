@@ -32,8 +32,9 @@ func _on_hit(target: Node) -> void:
 		var death_anim_duration = 0.05
 		set_deferred("monitoring", false)
 		if target.has_method("hit_boss"):
-			target.hit_boss(death_anim_duration + 0.25)
+			target.hit_boss()
 
+		visual_3d.play("death")
 		await get_tree().create_timer(death_anim_duration).timeout
 		if is_instance_valid(self):
 			destroy_projectile()

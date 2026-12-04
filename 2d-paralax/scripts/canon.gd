@@ -31,6 +31,8 @@ func _ready() -> void:
 	screen_notifier.screen_exited.connect(_on_screen_exited)
 	starting_scale = scale
 	scale = starting_scale * clamp(0, 0.75, 1.0)
+	add_to_group("enemy")
+
 
 func _on_screen_exited() -> void:
 	destroy_projectile()
@@ -110,6 +112,7 @@ func _on_body_entered(body: Node2D) -> void:
 		if body.has_method("apply_canon"):
 			body.apply_canon(canon_duration)
 
+		visual_3d.play("death")
 		await get_tree().create_timer(canon_duration).timeout
 		if is_instance_valid(self):
 			destroy_projectile()
@@ -127,6 +130,9 @@ func update_3d_visual() -> void:
 	if abs(denom) > 0.0001:
 		var t = depth_from_cam / denom
 		visual_3d.global_position = ray_origin + ray_direction * t
+
+func hit_boss() -> void:
+	destroy_projectile()
 
 func destroy_projectile() -> void:
 	visual_3d.queue_free()

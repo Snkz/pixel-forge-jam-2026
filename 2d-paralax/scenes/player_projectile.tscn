@@ -1,5 +1,6 @@
-[gd_scene load_steps=9 format=3 uid="uid://dy6hc8vt7a5cr"]
+[gd_scene load_steps=10 format=3 uid="uid://dy6hc8vt7a5cr"]
 
+[ext_resource type="Texture2D" uid="uid://crqhie47gfg6d" path="res://assets/sprites/pearl_test_red.png" id="1_c242a"]
 [ext_resource type="Texture2D" uid="uid://dm5x882wp00km" path="res://assets/sprites/pearl_test.png" id="1_gg5vd"]
 [ext_resource type="Texture2D" uid="uid://dx8n78wveerlf" path="res://assets/sprites/pearl_test_1.png" id="2_afynq"]
 [ext_resource type="Texture2D" uid="uid://bf1bp8eoovq0v" path="res://assets/sprites/glow_sprite.png" id="2_joa1t"]
@@ -8,6 +9,26 @@
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_iotik"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_c242a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_joa1t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_joa1t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_joa1t")
+}, {
+"duration": 14.0,
+"texture": ExtResource("2_joa1t")
+}],
+"loop": true,
+"name": &"death",
+"speed": 24.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_gg5vd")
@@ -45,6 +66,7 @@ no_depth_test = true
 alpha_cut = 1
 texture_filter = 0
 sprite_frames = SubResource("SpriteFrames_iotik")
+animation = &"death"
 autoplay = "default"
 
 [node name="faked lighting" type="MeshInstance3D" parent="."]

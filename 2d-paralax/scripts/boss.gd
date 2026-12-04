@@ -58,7 +58,7 @@ func _on_fishstart(wait):
 func _on_gamestart():
 	levelstart(0)
 	
-func _on_gameover():
+func _on_gameover(duration):
 	clear_boss()
 
 func clear_boss():
@@ -137,8 +137,7 @@ func _on_canon_timer_timeout() -> void:
 	var player = get_parent().character
 	spawn_canon(ShotType.Hell, player)
 	
-func hit_boss(trap_duration):
-	is_trapped = true
+func hit_boss():
 	hit_count += 1
 	var boss_3d = get_tree().get_first_node_in_group("boss_3d")
 	boss_3d.play("hurt")
@@ -147,9 +146,6 @@ func hit_boss(trap_duration):
 		bossnextstage.emit()
 	else:
 		get_parent().camera_shake.emit(0.015, 0.05)
-		await get_tree().create_timer(trap_duration).timeout
-			
+		await get_tree().create_timer(0.25).timeout
 		if (boss_3d.is_playing() and boss_3d.animation == "hurt"):
 			boss_3d.play("idle")
-
-		is_trapped = false

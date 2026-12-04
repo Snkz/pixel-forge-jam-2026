@@ -63,10 +63,10 @@ func _on_bossnextstage():
 	target_orbit = 4.0
 	camera_shake.emit(0.035, 0.25)
 
-func _on_gameover():
+func _on_gameover(duration):
 	target_height = start_height
 	target_orbit = 4.0
-	camera_shake.emit(0.035, 0.25)
+	camera_shake.emit(0.035, duration)
 
 func _on_gamestart():
 	target_orbit = orbit_radius

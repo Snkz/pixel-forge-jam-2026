@@ -45,7 +45,7 @@ func _ready() -> void:
 func _on_bossnextstage():
 	prelevel()
 	
-func _on_gameover():
+func _on_gameover(duration):
 	prelevel()
 	
 func _on_fishstart(wait):
@@ -117,6 +117,10 @@ func fire_at_mouse() -> void:
 
 	assert(camera_3d)
 	projectile.setup(mouse_position, camera_3d, projectile_3d)
+	is_trapped = true
+	get_parent().camera_shake.emit(0.015, 0.05)
+	await get_tree().create_timer(0.1).timeout
+	is_trapped = false
 
 func apply_canon(duration):
 	if is_fishing:
