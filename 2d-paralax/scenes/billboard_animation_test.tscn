@@ -1,0 +1,19 @@
+[gd_scene load_steps=6 format=3 uid="uid://gvmg8p8vy3wf"]
+
+[ext_resource type="Script" path="res://scripts/material_animation.gd" id="1_blxjr"]
+[ext_resource type="Shader" path="res://assets/shader/Animated_2D.gdshader" id="2_1ytwj"]
+[ext_resource type="Texture2D" uid="uid://clmn4ndceqip5" path="res://assets/bigboss.png" id="3_8aapj"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5ujyy"]
+render_priority = 0
+shader = ExtResource("2_1ytwj")
+shader_parameter/sprite_texture = ExtResource("3_8aapj")
+
+[sub_resource type="QuadMesh" id="QuadMesh_pxamb"]
+material = SubResource("ShaderMaterial_5ujyy")
+
+[node name="Billboard animation test" type="Node3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("QuadMesh_pxamb")
+script = ExtResource("1_blxjr")
