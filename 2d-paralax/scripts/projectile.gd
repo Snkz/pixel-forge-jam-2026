@@ -15,7 +15,6 @@ func _ready() -> void:
 	area_entered.connect(_on_hit)
 	add_to_group("spawn")
 
-
 var lifetime: float = 1.0
 func _physics_process(delta: float) -> void:
 	global_position += direction * speed * delta

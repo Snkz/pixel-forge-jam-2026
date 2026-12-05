@@ -125,13 +125,15 @@ enum ShotType { Normal, Fast, Hell }
 func spawn_canon(shot_type: ShotType, player: Node2D) -> void:
 	if (special_attack):
 		return
-
+	
 	boss_3d.play("cannon")
 	canon = canon_scene.instantiate()
 	get_parent().add_child(canon)
 	var projectile_3d = projectile_3d_scene.instantiate()
 	subviewport.add_child(projectile_3d)
-	canon.launch(shot_type, canon_marker.global_position, player.global_position, player, camera_3d, projectile_3d)
+	
+	var shot_state = randi_range(0, ShotType.size() - 1)
+	canon.launch(shot_state, canon_marker.global_position, player.global_position, player, camera_3d, projectile_3d)
 
 func _on_canon_timer_timeout() -> void:
 	if is_trapped:
