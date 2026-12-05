@@ -711,3 +711,130 @@ transform = Transform3D(-1.15562, -0.000924486, 0.153078, -0.0012179, 1.42283, -
 
 [node name="tree_variations_back_b9" parent="Tree line East" instance=ExtResource("12_m7q2q")]
 transform = Transform3D(-1.37731, -0.00191947, -0.0990269, -0.00144526, 1.5024, -0.00483372, 0.0954459, -0.00494881, -1.42906, -148.157, -1.89492e-06, 37.2518)
+
+[node name="Tree line South" type="Node3D" parent="."]
+transform = Transform3D(-0.993016, 0, 0.117988, 0, 1, 0, -0.117988, 0, -0.993016, 0, 0, 0)
+
+[node name="tree_example" parent="Tree line South" instance=ExtResource("11_agitd")]
+transform = Transform3D(0.537914, 0, 4.97098, 0, 5, 0, -4.97098, 0, 0.537914, -118.946, 2.7755, 29.659)
+visible = false
+
+[node name="tree_example2" parent="Tree line South" instance=ExtResource("11_agitd")]
+transform = Transform3D(0.537914, 0, 4.97098, 0, 5, 0, -4.97098, 0, 0.537914, -113.455, 2.7755, 0.341164)
+visible = false
+
+[node name="tree_example11" parent="Tree line South" instance=ExtResource("11_agitd")]
+transform = Transform3D(1.37559, 0, 4.06144, 0, 4.28807, 0, -4.06144, 0, 1.37559, -105.614, 2.7755, -30.6159)
+visible = false
+
+[node name="tree_example3" parent="Tree line South" instance=ExtResource("11_agitd")]
+transform = Transform3D(3.19726, 0, 3.84415, 0, 5, 0, -3.84415, 0, 3.19726, -83.8859, 2.7755, -73.7147)
+
+[node name="tree_example4" parent="Tree line South" instance=ExtResource("11_agitd")]
+transform = Transform3D(2.35475, 0, 4.4108, 0, 5, 0, -4.4108, 0, 2.35475, -104.012, 2.7755, -61.498)
+
+[node name="tree_example5" parent="Tree line South" instance=ExtResource("11_agitd")]
+transform = Transform3D(2.78136, 0, 7.15115, 0, 7.67301, 0, -7.15115, 0, 2.78136, -122.767, 2.7755, -19.7263)
+
+[node name="tree_example6" parent="Tree line South" instance=ExtResource("11_agitd")]
+transform = Transform3D(0.843814, 0, 8.67762, 0, 8.71855, 0, -8.67762, 0, 0.843814, -131.38, 2.7755, 12.9488)
+
+[node name="tree_example7" parent="Tree line South" instance=ExtResource("11_agitd")]
+transform = Transform3D(3.19726, 0, 3.84415, 0, 5, 0, -3.84415, 0, 3.19726, -70.0339, 2.7755, -102.111)
+
+[node name="tree_example8" parent="Tree line South" instance=ExtResource("11_agitd")]
+transform = Transform3D(5.18692, 0, 2.7082, 0, 5.85136, 0, -2.7082, 0, 5.18692, -58.0339, 2.7755, -101.111)
+
+[node name="tree_example9" parent="Tree line South" instance=ExtResource("11_agitd")]
+transform = Transform3D(4.87936, 0, 1.09174, 0, 5, 0, -1.09174, 0, 4.87936, -41.0339, 2.7755, -101.111)
+
+[node name="tree_example10" parent="Tree line South" instance=ExtResource("11_agitd")]
+transform = Transform3D(2.90398, 0, 1.67769, 0, 3.35377, 0, -1.67769, 0, 2.90398, -67.0339, 2.7755, -80.1111)
+
+[node name="tree_example12" parent="Tree line South" instance=ExtResource("11_agitd")]
+transform = Transform3D(4.66984, 0, -2.59451, 0, 5.34217, 0, 2.59451, 0, 4.66984, 43.6636, 2.59935, -106.436)
+
+[node name="tree_variations_front" parent="Tree line South" instance=ExtResource("12_cbc7j")]
+transform = Transform3D(-0.270421, 0, 0.420562, 0, 0.5, 0, -0.420562, 0, -0.270421, -51.6158, 0.955462, -89.3444)
+
+[node name="tree_variations_front2" parent="Tree line South" instance=ExtResource("12_cbc7j")]
+transform = Transform3D(-0.0630086, 0, 0.400081, 0, 0.405012, 0, -0.400081, 0, -0.0630086, -24.292, 1.43319, -98.3176)
+
+[node name="tree_variations_front3" parent="Tree line South" instance=ExtResource("12_cbc7j")]
+transform = Transform3D(-0.332604, -9.28026e-05, 0.373328, -1.98276e-05, 0.5, 0.000106628, -0.373328, 5.61272e-05, -0.332604, -72.5383, 1.91093, -71.7286)
+
+[node name="tree_variations_front4" parent="Tree line South" instance=ExtResource("12_cbc7j")]
+transform = Transform3D(-0.0509132, -0.00031389, 0.539519, 0.000804041, 0.541915, 0.000391148, -0.539518, 0.000837229, -0.0509127, -16.4207, 2.55383, -103.561)
+
+[node name="tree_variations_back" parent="Tree line South" instance=ExtResource("13_wytet")]
+transform = Transform3D(-0.628181, 0, 0.520286, 0, 0.815665, 0, -0.520286, 0, -0.628181, -100.019, 3.8147e-06, -81.2219)
+
+[node name="tree_variations_back2" parent="Tree line South" instance=ExtResource("13_wytet")]
+transform = Transform3D(-0.118807, 0, 0.910529, 0, 0.918249, 0, -0.910529, 0, -0.118807, -25.857, 6.78116e-06, -108.936)
+
+[node name="tree_variations_back3" parent="Tree line South" instance=ExtResource("13_wytet")]
+transform = Transform3D(-0.543393, 0, 0.700943, 0, 0.886904, 0, -0.700943, 0, -0.543393, -84.4936, 6.92621e-06, -93.6592)
+
+[node name="tree_variations_front5" parent="Tree line South" instance=ExtResource("12_cbc7j")]
+transform = Transform3D(0.0155379, -0.000463973, 0.610855, 0.00090662, 0.611052, 0.000441051, -0.610854, 0.000895103, 0.0155385, 0.319386, 2.55384, -103.456)
+
+[node name="tree_variations_front6" parent="Tree line South" instance=ExtResource("12_cbc7j")]
+transform = Transform3D(0.132845, -0.000576325, 0.52538, 0.000804041, 0.541915, 0.000391149, -0.52538, 0.000683614, 0.132846, 30.1979, 2.55384, -100.506)
+
+[node name="tree_variations_front7" parent="Tree line South" instance=ExtResource("12_cbc7j")]
+transform = Transform3D(0.23165, -0.000614692, 0.375439, 0.000654541, 0.441154, 0.00031842, -0.375439, 0.000389828, 0.231651, 44.4865, 2.55384, -96.8601)
+
+[node name="tree_variations_front8" parent="Tree line South" instance=ExtResource("12_cbc7j")]
+transform = Transform3D(0.0649639, -0.000484725, 0.538007, 0.000804041, 0.541915, 0.000391148, -0.538007, 0.000751345, 0.0649645, 16.4028, 2.55384, -103.39)
+
+[node name="tree_variations_back4" parent="Tree line South" instance=ExtResource("13_wytet")]
+transform = Transform3D(-0.0811836, 0, 0.899536, 0, 0.903192, 0, -0.899536, 0, -0.0811836, -3.39174, 0, -116.833)
+
+[node name="tree_variations_back5" parent="Tree line South" instance=ExtResource("13_wytet")]
+transform = Transform3D(0.189028, 0, 1.00761, 0, 0.859402, 0, -1.33621, 0, 0.142543, 22.742, 0, -114.706)
+
+[node name="tree_variations_back6" parent="Tree line South" instance=ExtResource("13_wytet")]
+transform = Transform3D(-1.10421, 0, 0.554987, 0, 1.07975, 0, -0.477261, 0, -1.28404, -112.15, -3.52849, -49.9942)
+
+[node name="tree_variations_back7" parent="Tree line South" instance=ExtResource("13_wytet")]
+transform = Transform3D(-1.1259, 0, -0.601115, 0, 1.02926, 0, 0.678109, 0, -1.3792, -124.626, 3.75102, 50.8045)
+
+[node name="tree_variations_front9" parent="Tree line South" instance=ExtResource("12_cbc7j")]
+transform = Transform3D(-0.75713, -0.000115009, 0.0306828, -0.00011967, 0.757752, -0.000112669, -0.0306828, -0.000117423, -0.75713, -119.225, 2.43809, 31.3631)
+
+[node name="tree_variations_front10" parent="Tree line South" instance=ExtResource("12_cbc7j")]
+transform = Transform3D(-0.630308, -0.000106541, 0.308944, -0.000143542, 0.701951, -5.07825e-05, -0.308944, -0.000108775, -0.630308, -111.929, 2.61796, -8.40402)
+
+[node name="tree_variations_front11" parent="Tree line South" instance=ExtResource("12_cbc7j")]
+transform = Transform3D(-0.503264, -0.00010262, 0.378181, -0.000108595, 0.62952, 2.6308e-05, -0.378181, -4.42064e-05, -0.503264, -104.94, 2.80182, -42.7452)
+
+[node name="tree_variations_back_b" parent="Tree line South" instance=ExtResource("12_m7q2q")]
+transform = Transform3D(0.444142, 0, 0.671993, 0, 0.805503, 0, -0.671993, 0, 0.444142, 43.0471, 1.67662, -122.233)
+
+[node name="tree_variations_back_b2" parent="Tree line South" instance=ExtResource("12_m7q2q")]
+transform = Transform3D(-0.0664318, 0, 0.952888, 0, 0.955201, 0, -0.952888, 0, -0.0664318, 8.34606, 0.758396, -132.496)
+
+[node name="tree_variations_back_b3" parent="Tree line South" instance=ExtResource("12_m7q2q")]
+transform = Transform3D(-0.247224, 0, 0.922653, 0, 0.955201, 0, -0.922653, 0, -0.247224, -16.5081, 0.758396, -125.921)
+
+[node name="tree_variations_back_b4" parent="Tree line South" instance=ExtResource("12_m7q2q")]
+transform = Transform3D(-0.294224, 0, 0.955736, 0, 1, 0, -0.955736, 0, -0.294224, -48.7035, 0, -117.556)
+
+[node name="tree_variations_back_b5" parent="Tree line South" instance=ExtResource("12_m7q2q")]
+transform = Transform3D(0.676208, -6.81016e-08, -0.848691, 8.74228e-08, 1.152, 0, 0.736711, -7.41949e-08, 0.778991, -101.937, -2.80244, -93.7476)
+
+[node name="tree_variations_back_b6" parent="Tree line South" instance=ExtResource("12_m7q2q")]
+transform = Transform3D(-0.966397, 0, 0.738759, 0, 1.21643, 0, -0.738759, 0, -0.966397, -133.782, -1.32727, -61.548)
+visible = false
+
+[node name="tree_variations_back_b7" parent="Tree line South" instance=ExtResource("12_m7q2q")]
+transform = Transform3D(-1.16326, -0.000469679, 0.222748, -0.00124353, 1.37617, -0.00370902, -0.240726, -0.00483929, -1.07637, -144.77, -0.752098, -24.3016)
+visible = false
+
+[node name="tree_variations_back_b8" parent="Tree line South" instance=ExtResource("12_m7q2q")]
+transform = Transform3D(-1.15562, -0.000924486, 0.153078, -0.0012179, 1.42283, -0.00446849, -0.134483, -0.00494114, -1.31537, -153.605, 1.24242e-08, 13.1461)
+visible = false
+
+[node name="tree_variations_back_b9" parent="Tree line South" instance=ExtResource("12_m7q2q")]
+transform = Transform3D(-1.37731, -0.00191947, -0.0990269, -0.00144526, 1.5024, -0.00483372, 0.0954459, -0.00494881, -1.42906, -148.157, -1.89492e-06, 37.2518)
+visible = false
