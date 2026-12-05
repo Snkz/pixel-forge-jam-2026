@@ -268,7 +268,7 @@ fish_position = Vector2(640, 800)
 fish_launch_position = Vector2(640, -640)
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="Character"]
-texture_filter = 1
+texture_filter = 5
 scale = Vector2(40, 40)
 sprite_frames = SubResource("SpriteFrames_myjvr")
 animation = &"hurt"
