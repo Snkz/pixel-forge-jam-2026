@@ -147,6 +147,7 @@ func hit_boss():
 	var boss_3d = get_tree().get_first_node_in_group("boss_3d")
 	boss_3d.play("hurt")
 	if (hit_count == 10):
+		await get_tree().create_timer(0.25).timeout
 		clear_boss()
 		bossnextstage.emit()
 	else:

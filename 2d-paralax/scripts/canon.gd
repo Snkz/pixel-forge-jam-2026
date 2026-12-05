@@ -30,7 +30,6 @@ func _ready() -> void:
 	screen_notifier.screen_exited.connect(_on_screen_exited)
 	starting_scale = scale
 	scale = starting_scale * clamp(0, 0.75, 1.0)
-	add_to_group("enemy")
 	add_to_group("spawn")
 
 func _on_screen_exited() -> void:

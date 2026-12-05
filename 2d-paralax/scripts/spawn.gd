@@ -102,6 +102,9 @@ func _on_screen_exited() -> void:
 	exited_count += 1
 
 func _process(delta: float) -> void:
+	if has_hit:
+		return
+
 	update_3d_visual(on_screen or get_camera_proximity(50))
 
 func _physics_process(delta: float) -> void:

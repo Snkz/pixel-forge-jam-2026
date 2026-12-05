@@ -110,9 +110,10 @@ func fire_at_mouse() -> void:
 	var projectile = projectile_scene.instantiate()
 	var mouse_position = get_global_mouse_position()
 	
-	projectile.direction = global_position.direction_to(mouse_position)
+	target_position = get_parent().get_node("Boss").global_position
+	projectile.direction = global_position.direction_to(target_position)
 	projectile.rotation = projectile.direction.angle()
-	projectile.global_position = spawn_point.global_position
+	projectile.global_position = global_position
 	
 	var projectile_3d = projectile_3d_scene.instantiate()
 	subviewport.add_child(projectile_3d)

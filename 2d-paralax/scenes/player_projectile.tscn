@@ -11,14 +11,6 @@ animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("3_3to7j")
-}],
-"loop": true,
-"name": &"death",
-"speed": 24.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("3_3to7j")
 }, {
 "duration": 1.0,
 "texture": ExtResource("4_apfnb")
@@ -30,7 +22,15 @@ animations = [{
 "texture": ExtResource("6_wa8qg")
 }],
 "loop": true,
-"name": &"default",
+"name": &"death",
+"speed": 24.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_joa1t")
+}],
+"loop": true,
+"name": &"moving",
 "speed": 24.0
 }]
 
@@ -47,20 +47,23 @@ billboard_keep_scale = true
 [sub_resource type="QuadMesh" id="QuadMesh_bgwaq"]
 material = SubResource("StandardMaterial3D_k0e71")
 
-[node name="player_projectile" type="AnimatedSprite3D" groups=["spawn"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.401186, 0)
-axis = 1
-billboard = 2
+[node name="player_projectile" type="AnimatedSprite3D"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+billboard = 1
 alpha_cut = 2
 texture_filter = 0
 sprite_frames = SubResource("SpriteFrames_iotik")
-autoplay = "default"
+animation = &"moving"
+autoplay = "moving"
 
 [node name="faked lighting" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10, 0)
 mesh = SubResource("QuadMesh_bgwaq")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="."]
-light_color = Color(0.686141, 0.289957, 1, 1)
-light_energy = 13.644
-light_indirect_energy = 14.39
-omni_range = 0.820222
+light_color = Color(0.898497, 0.921741, 1, 1)
+light_energy = 10.0
+light_volumetric_fog_energy = 2.0
+light_size = 2.0
+omni_attenuation = 0.5
+omni_shadow_mode = 0

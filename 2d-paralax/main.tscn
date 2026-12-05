@@ -277,7 +277,7 @@ animation = &"hurt"
 shape = SubResource("CapsuleShape2D_fkfav")
 
 [node name="ProjectileMarker" type="Marker2D" parent="Character"]
-position = Vector2(0, -3000)
+position = Vector2(0, -500)
 
 [node name="Shadow" type="Sprite2D" parent="Character"]
 z_index = -1
