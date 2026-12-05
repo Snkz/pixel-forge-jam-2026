@@ -63,13 +63,14 @@ func _on_gameover(duration):
 	clear_boss()
 
 func clear_boss():
-	boss_3d.play("attack")
+	is_trapped = true
+
+	boss_3d.play("rage")
 	if (is_instance_valid(web)):
 		web.queue_free()
 	if (is_instance_valid(urchin)):
 		urchin.queue_free()
 
-	is_trapped = true
 	$SpawnTimer.stop()
 	$WebTimer.stop()
 	$CanonTimer.stop()
@@ -143,6 +144,9 @@ func _on_canon_timer_timeout() -> void:
 	spawn_canon(ShotType.Hell, player)
 	
 func hit_boss():
+	if is_trapped:
+		return
+	
 	hit_count += 1
 	var boss_3d = get_tree().get_first_node_in_group("boss_3d")
 	boss_3d.play("hurt")

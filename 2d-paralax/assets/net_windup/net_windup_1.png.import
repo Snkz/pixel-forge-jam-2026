@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bttbb6tj5f84p"
-path="res://.godot/imported/net_windup_5.png-a92aabbd43047243e65cbeebd3c2d630.ctex"
+uid="uid://cwxx77qikbo68"
+path="res://.godot/imported/net_windup_1.png-251e9f0d164154f10a1ca59c0b761aa3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/net windup/net_windup_5.png"
-dest_files=["res://.godot/imported/net_windup_5.png-a92aabbd43047243e65cbeebd3c2d630.ctex"]
+source_file="res://assets/net_windup/net_windup_1.png"
+dest_files=["res://.godot/imported/net_windup_1.png-251e9f0d164154f10a1ca59c0b761aa3.ctex"]
 
 [params]
 
