@@ -12,8 +12,10 @@ extends CharacterBody2D
 @export var urchin_scene: PackedScene
 @export var web_scene: PackedScene
 @export var canon_scene: PackedScene
-
 @export var projectile_3d_scene: PackedScene
+@export var web_3d_scene: PackedScene
+@export var urchin_3d_scene: PackedScene
+
 @onready var subviewport: SubViewport = $"../Background/SubViewportContainer/SubViewport"
 @onready var camera_3d: Camera3D = $"../Background/SubViewportContainer/SubViewport/Background3D/Camera3D"
 
@@ -37,7 +39,6 @@ func _ready() -> void:
 	get_parent().get_node("Ready").connect("fishstart", _on_fishstart)
 	get_parent().get_node("Ready").connect("gameover", _on_gameover)
 	get_parent().get_node("Ready").connect("nextlevel", _on_nextlevel)
-	boss_3d.play("canon")
 	
 func levelstart(level):
 	boss_3d.play("idle")
@@ -77,14 +78,16 @@ var urchin: Node2D = null
 func spawn_urchin(player: Node2D) -> void:
 	urchin = urchin_scene.instantiate()
 	get_parent().add_child(urchin)
-	
+	var urchin_3d = urchin_3d_scene.instantiate()
+	subviewport.add_child(urchin_3d)
+
 	var rando = rng.randi() % 2 == 0
 	if (rando):
 		urchin.global_position = behind_boss_markerA.global_position
-		urchin.setup_attack(reentry_markerA.global_position, player)
+		urchin.setup_attack(reentry_markerA.global_position, player, camera_3d, urchin_3d)
 	else:
 		urchin.global_position = behind_boss_markerB.global_position
-		urchin.setup_attack(reentry_markerB.global_position, player)
+		urchin.setup_attack(reentry_markerB.global_position, player, camera_3d, urchin_3d)
 
 	boss_3d.play("urchin")
 
@@ -93,7 +96,7 @@ func _on_urchin_timer_timeout() -> void:
 		return
 
 	var player = get_parent().character
-	if (not special_attack and urchin or not is_instance_valid(urchin)):
+	if (not special_attack and not urchin or not is_instance_valid(urchin)):
 		special_attack = true
 		spawn_urchin(player)
 		await get_tree().create_timer(special_attack_cooldown).timeout
