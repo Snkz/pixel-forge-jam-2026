@@ -1,23 +1,21 @@
-[gd_scene load_steps=7 format=3 uid="uid://d332nekns1lcg"]
+[gd_scene load_steps=12 format=3 uid="uid://d332nekns1lcg"]
 
-[ext_resource type="Texture2D" uid="uid://c4g3loh2qw8mk" path="res://assets/texture/READY.png" id="1_bpp1e"]
-[ext_resource type="Texture2D" uid="uid://bi0vbkabytw6g" path="res://assets/texture/GO.png" id="1_tuak5"]
 [ext_resource type="Script" path="res://scripts/ready.gd" id="2_pd2do"]
+[ext_resource type="Texture2D" uid="uid://c1qsnl1mblbeq" path="res://assets/start screen/text_box.png" id="3_g55s6"]
+[ext_resource type="Texture2D" uid="uid://b2wr7rntaqgwm" path="res://assets/start screen/start_screen_bobber1.png" id="3_q2wib"]
+[ext_resource type="Texture2D" uid="uid://1e3uo040vtar" path="res://assets/start screen/start_screen_bobber.png" id="4_62b3n"]
+[ext_resource type="Texture2D" uid="uid://bv22rx2nm04gq" path="res://assets/start screen/start_screen_dial.png" id="4_qielg"]
+[ext_resource type="Texture2D" uid="uid://h85pllpu2y4y" path="res://assets/start screen/start_screen_bait.png" id="5_wjvhf"]
+[ext_resource type="FontFile" uid="uid://dbcp2y4mulx5k" path="res://assets/Pixelify_Sans/PixelifySans-VariableFont_wght.ttf" id="6_tsfyj"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_imkyq"]
 animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_tuak5")
-}],
+"frames": [],
 "loop": true,
 "name": &"end",
 "speed": 5.0
 }, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_bpp1e")
-}],
+"frames": [],
 "loop": true,
 "name": &"start",
 "speed": 5.0
@@ -37,6 +35,20 @@ shadow_size = 10
 shadow_color = Color(0.104686, 5.01041e-05, 0.367052, 0)
 shadow_offset = Vector2(10, 1)
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_cnv7e"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_62b3n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_q2wib")
+}],
+"loop": true,
+"name": &"default",
+"speed": 2.0
+}]
+
 [node name="Ready" type="AnimatedSprite2D"]
 scale = Vector2(0.1, 0.1)
 sprite_frames = SubResource("SpriteFrames_imkyq")
@@ -55,3 +67,53 @@ offset_bottom = 3424.0
 scale = Vector2(10, 10)
 text = "Wait and Touch/Shift"
 label_settings = SubResource("LabelSettings_ghnjd")
+
+[node name="Node2D" type="Node2D" parent="."]
+
+[node name="Bobber" type="AnimatedSprite2D" parent="Node2D"]
+texture_filter = 1
+scale = Vector2(20, 20)
+sprite_frames = SubResource("SpriteFrames_cnv7e")
+autoplay = "default"
+frame_progress = 0.727315
+
+[node name="SpeedDial" type="Sprite2D" parent="Node2D"]
+texture_filter = 1
+position = Vector2(3700, -3000)
+scale = Vector2(15, 15)
+texture = ExtResource("4_qielg")
+
+[node name="BaitIcon" type="Sprite2D" parent="Node2D"]
+texture_filter = 1
+position = Vector2(-3840, -2990)
+scale = Vector2(10, 10)
+texture = ExtResource("5_wjvhf")
+
+[node name="SpeedTextbox" type="Sprite2D" parent="Node2D"]
+texture_filter = 1
+position = Vector2(2710, -3380)
+scale = Vector2(11.65, 6.575)
+texture = ExtResource("3_g55s6")
+
+[node name="BiatTextbox" type="Sprite2D" parent="Node2D"]
+texture_filter = 1
+position = Vector2(-2710, -3380)
+scale = Vector2(11.65, 6.575)
+texture = ExtResource("3_g55s6")
+
+[node name="Button" type="Button" parent="Node2D"]
+offset_left = -1560.0
+offset_top = 780.0
+offset_right = 1640.0
+offset_bottom = 1710.0
+theme_override_fonts/font = ExtResource("6_tsfyj")
+theme_override_font_sizes/font_size = 400
+text = "Cast your line!"
+flat = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D"]
+show_behind_parent = true
+texture_filter = 1
+position = Vector2(70, 1270)
+scale = Vector2(33.2, 11.35)
+texture = ExtResource("3_g55s6")
