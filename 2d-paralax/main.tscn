@@ -1,4 +1,4 @@
-[gd_scene load_steps=54 format=3 uid="uid://drmd7uhajtg3d"]
+[gd_scene load_steps=56 format=3 uid="uid://drmd7uhajtg3d"]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_wdrl1"]
 [ext_resource type="Texture2D" uid="uid://2xm6ox8nanlv" path="res://assets/texture/sea_floor_tile.png" id="2_0f4qm"]
@@ -46,6 +46,8 @@
 [ext_resource type="PackedScene" uid="uid://bmau3r1rknc4e" path="res://scenes/canon.tscn" id="31_nkru3"]
 [ext_resource type="PackedScene" uid="uid://d332nekns1lcg" path="res://scenes/ready.tscn" id="34_g6ceh"]
 [ext_resource type="PackedScene" uid="uid://cidmorn5nx26x" path="res://scenes/boss_projectile.tscn" id="34_rx70g"]
+[ext_resource type="PackedScene" uid="uid://bklv5iojnmflb" path="res://scenes/net_3d.tscn" id="45_ld52i"]
+[ext_resource type="PackedScene" uid="uid://dgb3xixvawwtm" path="res://scenes/enemy_urchin.tscn" id="46_ne6wv"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ijsq6"]
 
@@ -275,7 +277,7 @@ animation = &"hurt"
 shape = SubResource("CapsuleShape2D_fkfav")
 
 [node name="ProjectileMarker" type="Marker2D" parent="Character"]
-position = Vector2(0, -2000)
+position = Vector2(0, -3000)
 
 [node name="Shadow" type="Sprite2D" parent="Character"]
 z_index = -1
@@ -292,6 +294,8 @@ urchin_scene = ExtResource("15_07rq7")
 web_scene = ExtResource("21_msiws")
 canon_scene = ExtResource("31_nkru3")
 projectile_3d_scene = ExtResource("34_rx70g")
+web_3d_scene = ExtResource("45_ld52i")
+urchin_3d_scene = ExtResource("46_ne6wv")
 
 [node name="Sprite2D" type="Sprite2D" parent="Boss"]
 visible = false

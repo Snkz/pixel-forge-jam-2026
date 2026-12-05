@@ -21,12 +21,15 @@ animations = [{
 }],
 "loop": true,
 "name": &"default",
-"speed": 5.0
+"speed": 8.0
 }]
 
 [node name="enemy_urchin" type="AnimatedSprite3D" groups=["spawn"]]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
 billboard = 1
+no_depth_test = true
 alpha_cut = 1
 texture_filter = 0
 sprite_frames = SubResource("SpriteFrames_sacea")
+autoplay = "default"
 frame_progress = 0.16119

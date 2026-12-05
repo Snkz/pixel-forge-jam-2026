@@ -75,7 +75,10 @@ func _on_gamestart():
 func _on_nextlevel(level):
 	nextlevel()	
 
-func handle_movement_input(delta: float) -> void:
+func handle_movement_input(delta, actionable) -> void:
+	if not actionable:
+		return
+
 	movement_axis = Input.get_axis("left", "right")
 	virtual_position.x += movement_axis * speed * delta
 	position.x += movement_axis * speed * delta;
@@ -154,21 +157,22 @@ func apply_spawn_hit(spawn_duration):
 
 func _physics_process(delta: float) -> void:
 	var is_shooting = animator.is_playing() and animator.animation == &"attack"
-	if (not is_trapped and not is_shooting):
-		handle_movement_input(delta)
-		handle_jump_input(delta)
+	var is_actionable = not is_trapped and not is_shooting
+
+	handle_movement_input(delta, is_actionable)
+	handle_jump_input(delta, is_actionable)
 
 	move_and_slide()
 
-func handle_jump_input(delta: float) -> void:
-	if Input.is_action_just_pressed("jump") and is_grounded:
+func handle_jump_input(delta, actionable) -> void:
+	if Input.is_action_just_pressed("jump") and is_grounded and actionable:
 		y_velocity = jump_force
 		is_grounded = false
 
-	if Input.is_action_just_released("jump") and y_velocity > 0.0:
+	if Input.is_action_just_released("jump") and y_velocity > 0.0 and actionable:
 		y_velocity *= 0.5
 	
-	if not is_grounded and animator.is_playing() and animator.animation == &"run":
+	if actionable and not is_grounded and animator.is_playing() and animator.animation == &"run":
 		animator.play(&"default")
 
 	if is_grounded:
