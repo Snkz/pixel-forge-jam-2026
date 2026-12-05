@@ -10,7 +10,6 @@ extends Area2D
 @export var arc_height: float = 150.0
 var base_position = Vector2.ZERO
 var total_trip_distance: float = 1.0
-
 var target_virtual_position = Vector2.ZERO
 var target_player: Node2D = null
 var target_position = Vector2.ZERO
@@ -33,8 +32,6 @@ func _ready() -> void:
 	scale = starting_scale * clamp(0, 0.75, 1.0)
 	add_to_group("enemy")
 	add_to_group("spawn")
-
-
 
 func _on_screen_exited() -> void:
 	destroy_projectile()

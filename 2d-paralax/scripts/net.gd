@@ -22,7 +22,6 @@ func _ready() -> void:
 	$AnimatedSprite2D.play(&"windup")
 	add_to_group("spawn")
 
-
 func _on_screen_exited() -> void:
 	queue_free()
 

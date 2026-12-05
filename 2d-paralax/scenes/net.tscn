@@ -78,8 +78,6 @@ z_index = 3
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_jxfqo")
 animation = &"windup"
-frame = 6
-frame_progress = 1.0
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
 scale = Vector2(18, 18)

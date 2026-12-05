@@ -25,9 +25,6 @@ animations = [{
 "speed": 24.0
 }, {
 "frames": [{
-"duration": 4.0,
-"texture": ExtResource("1_0eyym")
-}, {
 "duration": 1.0,
 "texture": ExtResource("1_5p5ej")
 }, {
@@ -1047,5 +1044,4 @@ no_depth_test = true
 alpha_cut = 1
 texture_filter = 0
 sprite_frames = SubResource("SpriteFrames_ajnrk")
-animation = &"death"
 autoplay = "default"
