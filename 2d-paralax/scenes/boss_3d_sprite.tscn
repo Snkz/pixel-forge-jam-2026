@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3 uid="uid://p6xpdukvvh52"]
+[gd_scene load_steps=26 format=3 uid="uid://p6xpdukvvh52"]
 
 [ext_resource type="Texture2D" uid="uid://bdfqmbkk5biei" path="res://assets/bigboss_attack_cannon/bigboss_attack_cannon_1.png" id="2_cerfr"]
 [ext_resource type="Texture2D" uid="uid://2papxjwqwa07" path="res://assets/bigboss_attack_cannon/bigboss_attack_cannon_2.png" id="3_e8c0v"]
@@ -13,15 +13,17 @@
 [ext_resource type="Texture2D" uid="uid://edracy1c21ve" path="res://assets/bigboss_attack_cannon/bigboss_attack_cannon_9.png" id="10_ucyd6"]
 [ext_resource type="Texture2D" uid="uid://cynb58rr8gxfp" path="res://assets/bigboss_attack_cannon/bigboss_attack_cannon_10.png" id="11_2lunw"]
 [ext_resource type="Texture2D" uid="uid://c3jehju3vbuqy" path="res://assets/bigboss_attack_cannon/bigboss_attack_cannon_11.png" id="12_lonx1"]
-[ext_resource type="Texture2D" uid="uid://b6qwmcybvi4xh" path="res://assets/bigboss_attack_urchin_left/bigboss_attack_urchin_left_1.png" id="14_l11w7"]
-[ext_resource type="Texture2D" uid="uid://c8aiw6qadhibq" path="res://assets/bigboss_attack_urchin_left/bigboss_attack_urchin_left_2.png" id="15_8nuyo"]
-[ext_resource type="Texture2D" uid="uid://ct4bkyut7t7ag" path="res://assets/bigboss_attack_urchin_left/bigboss_attack_urchin_left_3.png" id="16_micm2"]
-[ext_resource type="Texture2D" uid="uid://dx0wl0gfa03g2" path="res://assets/bigboss_attack_urchin_left/bigboss_attack_urchin_left_4.png" id="17_am8bi"]
-[ext_resource type="Texture2D" uid="uid://bgenmgyi5eib3" path="res://assets/bigboss_attack_urchin_left/bigboss_attack_urchin_left_5.png" id="18_lue0h"]
-[ext_resource type="Texture2D" uid="uid://d3jyaxh2bb8ur" path="res://assets/bigboss_attack_urchin_left/bigboss_attack_urchin_left_6.png" id="19_7uhgq"]
-[ext_resource type="Texture2D" uid="uid://cl1bn8wudvwk6" path="res://assets/bigboss_attack_urchin_left/bigboss_attack_urchin_left_7.png" id="20_k8lfw"]
-[ext_resource type="Texture2D" uid="uid://cig0u45y3ad1" path="res://assets/bigboss_attack_urchin_left/bigboss_attack_urchin_left_8.png" id="21_1gog6"]
-[ext_resource type="Texture2D" uid="uid://rkbpxa4mcx8m" path="res://assets/bigboss_attack_urchin_left/bigboss_attack_urchin_left_9.png" id="22_lcadn"]
+[ext_resource type="Texture2D" uid="uid://csl057os17oa" path="res://assets/bigboss_attack_urchin_left/bigboss_attack_urchin_left_1.png" id="14_l11w7"]
+[ext_resource type="Texture2D" uid="uid://cvn7atvhxmfoo" path="res://assets/bigboss_attack_urchin_left/bigboss_attack_urchin_left_2.png" id="15_8nuyo"]
+[ext_resource type="Texture2D" uid="uid://ryrm7yl4ek4c" path="res://assets/bigboss_attack_urchin_left/bigboss_attack_urchin_left_3.png" id="16_micm2"]
+[ext_resource type="Texture2D" uid="uid://ds4hsp6cu6gqk" path="res://assets/bigboss_attack_urchin_left/bigboss_attack_urchin_left_4.png" id="17_am8bi"]
+[ext_resource type="Texture2D" uid="uid://dh7ltbs7lprdd" path="res://assets/bigboss_attack_urchin_left/bigboss_attack_urchin_left_5.png" id="18_lue0h"]
+[ext_resource type="Texture2D" uid="uid://dpn1sdnvh52sv" path="res://assets/bigboss_attack_urchin_left/bigboss_attack_urchin_left_6.png" id="19_7uhgq"]
+[ext_resource type="Texture2D" uid="uid://c6g0eqalucyin" path="res://assets/bigboss_attack_urchin_left/bigboss_attack_urchin_left_7.png" id="20_k8lfw"]
+[ext_resource type="Texture2D" uid="uid://cdyqywnypnr3g" path="res://assets/bigboss_attack_urchin_left/bigboss_attack_urchin_left_8.png" id="21_1gog6"]
+[ext_resource type="Texture2D" uid="uid://dn5pybkpr73xm" path="res://assets/bigboss_attack_urchin_left/bigboss_attack_urchin_left_9.png" id="22_lcadn"]
+[ext_resource type="Texture2D" uid="uid://chnka8jg4pqkb" path="res://assets/bigboss_attack_urchin_left/bigboss_attack_urchin_left_10.png" id="23_b8jfa"]
+[ext_resource type="Texture2D" uid="uid://x5s4rb6gohu3" path="res://assets/bigboss_attack_urchin_left/bigboss_attack_urchin_left_11.png" id="24_hmxt8"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_kdlfo"]
 animations = [{
@@ -114,6 +116,12 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": ExtResource("22_lcadn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_b8jfa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_hmxt8")
 }],
 "loop": false,
 "name": &"urchin",
@@ -125,5 +133,5 @@ billboard = 1
 alpha_cut = 1
 texture_filter = 0
 sprite_frames = SubResource("SpriteFrames_kdlfo")
-animation = &"hurt"
+animation = &"urchin"
 autoplay = "idle"

@@ -4,12 +4,12 @@
 [ext_resource type="Texture2D" uid="uid://2xm6ox8nanlv" path="res://assets/texture/sea_floor_tile.png" id="2_0f4qm"]
 [ext_resource type="Script" path="res://scripts/character.gd" id="2_v7doi"]
 [ext_resource type="PackedScene" uid="uid://cah00hktxd7p2" path="res://scenes/projectile.tscn" id="4_hs4q7"]
-[ext_resource type="PackedScene" uid="uid://bf46w7gyrra8i" path="res://scenes/background_primitive.tscn" id="4_hvslp"]
+[ext_resource type="PackedScene" path="res://scenes/background_primitive.tscn" id="4_hvslp"]
 [ext_resource type="PackedScene" uid="uid://bgqj1v6e5ylha" path="res://scenes/boardwalk_deck.tscn" id="5_aj6tq"]
 [ext_resource type="Script" path="res://scripts/boss.gd" id="6_0qwer"]
 [ext_resource type="PackedScene" uid="uid://cbiosbxo7t0vj" path="res://scenes/level_blockout.tscn" id="6_fcqka"]
 [ext_resource type="PackedScene" uid="uid://cven8hetlu0pi" path="res://scenes/boardwalk_primitive.tscn" id="6_jhxiu"]
-[ext_resource type="PackedScene" uid="uid://c28cqgtaqncub" path="res://scenes/boardwalk_segmented_a.tscn" id="6_uc116"]
+[ext_resource type="PackedScene" path="res://scenes/boardwalk_segmented_a.tscn" id="6_uc116"]
 [ext_resource type="PackedScene" uid="uid://p6xpdukvvh52" path="res://scenes/boss_3d_sprite.tscn" id="8_qd3kl"]
 [ext_resource type="Texture2D" uid="uid://dgptfhy63t3k1" path="res://assets/char_attack/char_attack_1.png" id="9_1j2u2"]
 [ext_resource type="Texture2D" uid="uid://cvsrjxq5rlqmy" path="res://assets/simple_run/char_idle_1.png" id="9_ua3ba"]
@@ -277,7 +277,7 @@ animation = &"hurt"
 shape = SubResource("CapsuleShape2D_fkfav")
 
 [node name="ProjectileMarker" type="Marker2D" parent="Character"]
-position = Vector2(0, -2000)
+position = Vector2(0, -3000)
 
 [node name="Shadow" type="Sprite2D" parent="Character"]
 z_index = -1
@@ -319,12 +319,12 @@ position = Vector2(-5000, 1650)
 position = Vector2(5000, 1650)
 
 [node name="SpawnTimer" type="Timer" parent="Boss"]
+wait_time = 4.0
 
 [node name="WebTimer" type="Timer" parent="Boss"]
-wait_time = 1000.0
+wait_time = 2.5
 
 [node name="CanonTimer" type="Timer" parent="Boss"]
-wait_time = 1000.0
 
 [node name="CanonMarker" type="Marker2D" parent="Boss"]
 position = Vector2(0, 60)
