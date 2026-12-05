@@ -1,12 +1,16 @@
-[gd_scene load_steps=12 format=3 uid="uid://d332nekns1lcg"]
+[gd_scene load_steps=17 format=3 uid="uid://d332nekns1lcg"]
 
 [ext_resource type="Script" path="res://scripts/ready.gd" id="2_pd2do"]
 [ext_resource type="Texture2D" uid="uid://c1qsnl1mblbeq" path="res://assets/start screen/text_box.png" id="3_g55s6"]
 [ext_resource type="Texture2D" uid="uid://b2wr7rntaqgwm" path="res://assets/start screen/start_screen_bobber1.png" id="3_q2wib"]
 [ext_resource type="Texture2D" uid="uid://1e3uo040vtar" path="res://assets/start screen/start_screen_bobber.png" id="4_62b3n"]
-[ext_resource type="Texture2D" uid="uid://bv22rx2nm04gq" path="res://assets/start screen/start_screen_dial.png" id="4_qielg"]
+[ext_resource type="Texture2D" uid="uid://dogsv4ofvyvjt" path="res://assets/start screen/dial/start_screen_dial2.png" id="4_pitby"]
+[ext_resource type="Texture2D" uid="uid://7alknscormwo" path="res://assets/start screen/dial/start_screen_dial3.png" id="5_d6jmm"]
 [ext_resource type="Texture2D" uid="uid://h85pllpu2y4y" path="res://assets/start screen/start_screen_bait.png" id="5_wjvhf"]
+[ext_resource type="Texture2D" uid="uid://b4d1sn6wj1s6u" path="res://assets/start screen/dial/start_screen_dial4.png" id="6_pvf83"]
 [ext_resource type="FontFile" uid="uid://dbcp2y4mulx5k" path="res://assets/Pixelify_Sans/PixelifySans-VariableFont_wght.ttf" id="6_tsfyj"]
+[ext_resource type="Texture2D" uid="uid://dvvw82xtb63o1" path="res://assets/start screen/dial/start_screen_dial1.png" id="7_mttey"]
+[ext_resource type="Texture2D" uid="uid://b8nviafu7smuy" path="res://assets/start screen/dial/start_screen_dial.png" id="8_yyppf"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_imkyq"]
 animations = [{
@@ -49,6 +53,41 @@ animations = [{
 "speed": 2.0
 }]
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_7b8bl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_pitby")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_d6jmm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_pvf83")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_d6jmm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_pitby")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_mttey")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_yyppf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_mttey")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_pitby")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
 [node name="Ready" type="AnimatedSprite2D"]
 scale = Vector2(0.1, 0.1)
 sprite_frames = SubResource("SpriteFrames_imkyq")
@@ -75,13 +114,15 @@ texture_filter = 1
 scale = Vector2(20, 20)
 sprite_frames = SubResource("SpriteFrames_cnv7e")
 autoplay = "default"
-frame_progress = 0.727315
+frame_progress = 0.228073
 
-[node name="SpeedDial" type="Sprite2D" parent="Node2D"]
+[node name="SpeedDial" type="AnimatedSprite2D" parent="Node2D"]
 texture_filter = 1
 position = Vector2(3700, -3000)
 scale = Vector2(15, 15)
-texture = ExtResource("4_qielg")
+sprite_frames = SubResource("SpriteFrames_7b8bl")
+autoplay = "default"
+frame_progress = 0.479799
 
 [node name="BaitIcon" type="Sprite2D" parent="Node2D"]
 texture_filter = 1
@@ -116,4 +157,9 @@ show_behind_parent = true
 texture_filter = 1
 position = Vector2(70, 1270)
 scale = Vector2(33.2, 11.35)
+texture = ExtResource("3_g55s6")
+
+[node name="test" type="Sprite2D" parent="Node2D"]
+position = Vector2(1720, -550)
+scale = Vector2(20.7, 1.2)
 texture = ExtResource("3_g55s6")
