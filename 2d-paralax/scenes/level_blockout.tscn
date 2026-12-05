@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://cbiosbxo7t0vj"]
+[gd_scene load_steps=15 format=3 uid="uid://cbiosbxo7t0vj"]
 
 [ext_resource type="PackedScene" uid="uid://dma1kws4rvkqf" path="res://scenes/water_plane.tscn" id="2_gd2ro"]
 [ext_resource type="Material" uid="uid://b8gdhbo1hx2re" path="res://assets/materials/blockout_Mountain.material" id="4_edr2g"]
@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://bk7rioqsetpia" path="res://assets/models/mountains.glb" id="8_quwoo"]
 [ext_resource type="PackedScene" uid="uid://bbdi4gmk3uw7b" path="res://assets/models/skybox.glb" id="9_q3kbq"]
 [ext_resource type="PackedScene" uid="uid://b7yf05c11udf8" path="res://assets/models/terrain.glb" id="10_7622u"]
-[ext_resource type="PackedScene" path="res://scenes/effect_fish_group.tscn" id="10_eyq25"]
+[ext_resource type="PackedScene" uid="uid://cv50xtclr5nc" path="res://scenes/effect_fish_group.tscn" id="10_eyq25"]
 [ext_resource type="PackedScene" uid="uid://c7ci2xwrrtvfu" path="res://assets/models/tree_example.glb" id="11_agitd"]
 [ext_resource type="PackedScene" uid="uid://djvd3tt5mnrmm" path="res://assets/models/tree_backdrop.glb" id="11_jvwm1"]
 [ext_resource type="PackedScene" uid="uid://jvgko40t8b6x" path="res://assets/models/tree_variations_front.glb" id="12_cbc7j"]
@@ -16,6 +16,26 @@
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_olouf"]
 radial_segments = 12
 rings = 2
+
+[sub_resource type="Environment" id="Environment_0a30c"]
+ambient_light_source = 2
+ambient_light_color = Color(0.546978, 0.536238, 0.700327, 1)
+ambient_light_energy = 1.79
+tonemap_mode = 2
+tonemap_exposure = 0.81
+tonemap_white = 1.16
+ssao_radius = 0.75
+glow_intensity = 1.64
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.52947, 0.795565, 0.928471, 1)
+fog_density = 1.0
+fog_depth_curve = 0.784584
+fog_depth_begin = 25.0
+fog_depth_end = 473.2
+adjustment_enabled = true
+adjustment_contrast = 1.15
+adjustment_saturation = 1.05
 
 [node name="level_blockout" type="Node3D"]
 
@@ -435,3 +455,12 @@ transform = Transform3D(-0.630308, -0.000106541, 0.308944, -0.000143542, 0.70195
 transform = Transform3D(-0.503264, -0.00010262, 0.378181, -0.000108595, 0.62952, 2.6308e-05, -0.378181, -4.42064e-05, -0.503264, -104.94, 2.80182, -42.7452)
 
 [node name="effect_fish_group" parent="." instance=ExtResource("10_eyq25")]
+
+[node name="WorldEnvironment2" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_0a30c")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 100, 0)
+light_color = Color(0.899664, 0.864517, 0.949432, 1)
+light_energy = 0.353
+shadow_enabled = true
