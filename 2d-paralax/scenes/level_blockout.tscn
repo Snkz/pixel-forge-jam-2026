@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://cbiosbxo7t0vj"]
+[gd_scene load_steps=14 format=3 uid="uid://cbiosbxo7t0vj"]
 
 [ext_resource type="PackedScene" uid="uid://bf46w7gyrra8i" path="res://scenes/background_primitive.tscn" id="1_e4i3y"]
 [ext_resource type="PackedScene" uid="uid://dma1kws4rvkqf" path="res://scenes/water_plane.tscn" id="2_gd2ro"]
@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://b7yf05c11udf8" path="res://assets/models/terrain.glb" id="10_7622u"]
 [ext_resource type="PackedScene" uid="uid://c7ci2xwrrtvfu" path="res://assets/models/tree_example.glb" id="11_agitd"]
 [ext_resource type="PackedScene" uid="uid://djvd3tt5mnrmm" path="res://assets/models/tree_backdrop.glb" id="11_jvwm1"]
+[ext_resource type="PackedScene" uid="uid://jvgko40t8b6x" path="res://assets/models/tree_variations_front.glb" id="12_cbc7j"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_olouf"]
 radial_segments = 12
@@ -378,3 +379,15 @@ transform = Transform3D(2.90398, 0, 1.67769, 0, 3.35377, 0, -1.67769, 0, 2.90398
 
 [node name="tree_example11" parent="Tree line example 2" instance=ExtResource("11_agitd")]
 transform = Transform3D(2.74202, 0, 3.2968, 0, 4.28807, 0, -3.2968, 0, 2.74202, -96.4507, 2.7755, -21.5059)
+
+[node name="tree_variations_front" parent="Tree line example 2" instance=ExtResource("12_cbc7j")]
+transform = Transform3D(-0.270421, 0, 0.420562, 0, 0.5, 0, -0.420562, 0, -0.270421, -51.6158, 0.955462, -89.3444)
+
+[node name="tree_variations_front2" parent="Tree line example 2" instance=ExtResource("12_cbc7j")]
+transform = Transform3D(-0.0630086, 0, 0.400081, 0, 0.405012, 0, -0.400081, 0, -0.0630086, -24.292, 1.43319, -98.3176)
+
+[node name="tree_variations_front3" parent="Tree line example 2" instance=ExtResource("12_cbc7j")]
+transform = Transform3D(-0.332604, -9.28026e-05, 0.373328, -1.98276e-05, 0.5, 0.000106628, -0.373328, 5.61272e-05, -0.332604, -72.5383, 1.91093, -71.7286)
+
+[node name="tree_variations_front4" parent="Tree line example 2" instance=ExtResource("12_cbc7j")]
+transform = Transform3D(-0.0509132, -0.00031389, 0.539519, 0.000804041, 0.541915, 0.000391148, -0.539518, 0.000837229, -0.0509127, -16.4207, 2.55383, -103.561)
