@@ -2,7 +2,7 @@ extends Area2D
 @onready var screen_notifier: VisibleOnScreenNotifier2D = $VisibleOnScreenNotifier2D
 
 @export var charge_speed: float = 1200.0
-@export var bg_speed: float = 300.0
+@export var bg_speed: float = 200.0
 
 @export var fall_speed: float = 15.0
 @export var bg_depth = 10
@@ -38,6 +38,7 @@ var start_orbit_angle = 0.0
 var has_hit = false
 
 func _ready() -> void:
+	visible = false
 	body_entered.connect(_on_hit)
 	area_entered.connect(_on_hit)
 	screen_notifier.screen_exited.connect(_on_screen_exited)
@@ -67,6 +68,7 @@ func setup_attack(spawn, player, cam_3d, mesh_3d) -> void:
 	target_player = player
 	camera_3d = cam_3d
 	visual_3d = mesh_3d
+	visual_3d.hide()
 	base_position = spawn_side
 	run_direction = 1.0 if spawn.x >= target_player.center_position.x else -1.0
 	current_depth = bg_depth
@@ -76,6 +78,11 @@ func setup_attack(spawn, player, cam_3d, mesh_3d) -> void:
 	start_orbit_angle = player_angle + PI
 	orbit_angle = start_orbit_angle
 	update_3d_visual(on_screen)
+	await get_tree().create_timer(0.4).timeout
+	visible = true
+	visual_3d.show()
+
+	
 
 func _on_screen_entered() -> void:
 	if (get_camera_proximity(50)):
@@ -83,6 +90,7 @@ func _on_screen_entered() -> void:
 		var target_y = target_player.center_position.y 
 		global_position = Vector2(global_position.x, target_y)
 		run_direction = sign(target_player.global_position.x - global_position.x)
+		target_virtual_position = target_player.virtual_position
 		if run_direction == 0:
 			run_direction = -1.0	
 
@@ -105,7 +113,12 @@ func _physics_process(delta: float) -> void:
 		orbit_angle += run_direction * angular_speed * delta
 		distance_traveled += bg_speed * delta
 	else:
+		var virtual_position = target_player.virtual_position - target_virtual_position
+		global_position.x -= virtual_position.x * 8
 		global_position.x += run_direction * charge_speed * delta
+		target_virtual_position = target_player.virtual_position
+
+		
 		
 	update_3d_visual(on_screen)
 

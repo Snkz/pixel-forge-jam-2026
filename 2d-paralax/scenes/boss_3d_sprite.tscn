@@ -23,7 +23,7 @@
 [ext_resource type="Texture2D" uid="uid://cdyqywnypnr3g" path="res://assets/bigboss_attack_urchin_left/bigboss_attack_urchin_left_8.png" id="21_1gog6"]
 [ext_resource type="Texture2D" uid="uid://dn5pybkpr73xm" path="res://assets/bigboss_attack_urchin_left/bigboss_attack_urchin_left_9.png" id="22_lcadn"]
 [ext_resource type="Texture2D" uid="uid://chnka8jg4pqkb" path="res://assets/bigboss_attack_urchin_left/bigboss_attack_urchin_left_10.png" id="23_b8jfa"]
-[ext_resource type="Texture2D" uid="uid://x5s4rb6gohu3" path="res://assets/bigboss_attack_urchin_left/bigboss_attack_urchin_left_11.png" id="24_hmxt8"]
+[ext_resource type="Texture2D" uid="uid://byhffrabvj5a5" path="res://assets/bigboss_attack_urchin_left/bigboss_attack_urchin_left_11.png" id="24_hmxt8"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_kdlfo"]
 animations = [{
