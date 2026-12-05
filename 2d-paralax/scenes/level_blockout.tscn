@@ -1,14 +1,13 @@
-[gd_scene load_steps=13 format=3 uid="uid://cbiosbxo7t0vj"]
+[gd_scene load_steps=17 format=3 uid="uid://cbiosbxo7t0vj"]
 
-[ext_resource type="PackedScene" uid="uid://bf46w7gyrra8i" path="res://scenes/background_primitive.tscn" id="1_e4i3y"]
 [ext_resource type="PackedScene" uid="uid://dma1kws4rvkqf" path="res://scenes/water_plane.tscn" id="2_gd2ro"]
 [ext_resource type="Material" uid="uid://b8gdhbo1hx2re" path="res://assets/materials/blockout_Mountain.material" id="4_edr2g"]
 [ext_resource type="Material" uid="uid://dji1rt4siuhug" path="res://assets/materials/blockout_rock.material" id="5_5ll0d"]
-[ext_resource type="PackedScene" uid="uid://cven8hetlu0pi" path="res://scenes/boardwalk_primitive.tscn" id="6_pswd2"]
 [ext_resource type="Material" uid="uid://nhm8aoy8e807" path="res://assets/materials/blockout_grass.material" id="6_vwk5q"]
 [ext_resource type="PackedScene" uid="uid://bk7rioqsetpia" path="res://assets/models/mountains.glb" id="8_quwoo"]
 [ext_resource type="PackedScene" uid="uid://bbdi4gmk3uw7b" path="res://assets/models/skybox.glb" id="9_q3kbq"]
 [ext_resource type="PackedScene" uid="uid://b7yf05c11udf8" path="res://assets/models/terrain.glb" id="10_7622u"]
+[ext_resource type="Texture2D" uid="uid://d25kwkuqas3s" path="res://assets/sprites/test_fish.png" id="10_xla2q"]
 [ext_resource type="PackedScene" uid="uid://c7ci2xwrrtvfu" path="res://assets/models/tree_example.glb" id="11_agitd"]
 [ext_resource type="PackedScene" uid="uid://djvd3tt5mnrmm" path="res://assets/models/tree_backdrop.glb" id="11_jvwm1"]
 
@@ -16,10 +15,42 @@
 radial_segments = 12
 rings = 2
 
-[node name="level_blockout" type="Node3D"]
+[sub_resource type="Curve" id="Curve_isbqh"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.231884, 1), 0.0, 0.0, 0, 0, Vector2(0.818841, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
 
-[node name="background_primitive" parent="." instance=ExtResource("1_e4i3y")]
-visible = false
+[sub_resource type="CurveTexture" id="CurveTexture_tn5el"]
+curve = SubResource("Curve_isbqh")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ustgt"]
+emission_shape_scale = Vector3(5, 0.5, 5)
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+inherit_velocity_ratio = 0.1
+velocity_pivot = Vector3(1, 0, 0)
+spread = 0.0
+flatness = 1.0
+initial_velocity_min = 1.0
+initial_velocity_max = 1.0
+gravity = Vector3(0, 0, 0)
+tangential_accel_min = 0.00999776
+tangential_accel_max = 0.00999776
+scale_min = 0.01
+scale_max = 0.5
+alpha_curve = SubResource("CurveTexture_tn5el")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uauos"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("10_xla2q")
+texture_filter = 0
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_w7s7c"]
+material = SubResource("StandardMaterial3D_uauos")
+
+[node name="level_blockout" type="Node3D"]
 
 [node name="water_plane" parent="." instance=ExtResource("2_gd2ro")]
 transform = Transform3D(1.9, 0, 0, 0, 1.9, 0, 0, 0, 1.9, 0, 0.379, 0)
@@ -297,9 +328,6 @@ transform = Transform3D(0.0920442, 0, 0.0379529, 0, 1.3526, 0, -0.0379529, 0, 0.
 [node name="CSGCylinder3D20" type="CSGCylinder3D" parent="random details"]
 transform = Transform3D(0.0924493, 0, 0.03812, 0, 1.15361, 0, -0.03812, 0, 0.0924493, -3.97219, -0.476143, 12.1666)
 
-[node name="boardwalk" parent="." instance=ExtResource("6_pswd2")]
-visible = false
-
 [node name="tree_backdrop" parent="." instance=ExtResource("11_jvwm1")]
 
 [node name="skybox2" parent="." instance=ExtResource("9_q3kbq")]
@@ -378,3 +406,13 @@ transform = Transform3D(2.90398, 0, 1.67769, 0, 3.35377, 0, -1.67769, 0, 2.90398
 
 [node name="tree_example11" parent="Tree line example 2" instance=ExtResource("11_agitd")]
 transform = Transform3D(2.74202, 0, 3.2968, 0, 4.28807, 0, -3.2968, 0, 2.74202, -96.4507, 2.7755, -21.5059)
+
+[node name="effect_fish_group" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.144914, 0)
+amount = 15
+lifetime = 5.0
+speed_scale = 0.5
+randomness = 1.0
+visibility_aabb = AABB(-4, 0, -4, 8, 0.1, 8)
+process_material = SubResource("ParticleProcessMaterial_ustgt")
+draw_pass_1 = SubResource("QuadMesh_w7s7c")
