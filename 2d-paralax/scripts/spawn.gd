@@ -1,8 +1,8 @@
 extends Area2D
 @onready var screen_notifier: VisibleOnScreenNotifier2D = $VisibleOnScreenNotifier2D
 
-@export var charge_speed: float = 900.0
-@export var bg_speed: float = 400.0
+@export var charge_speed: float = 1200.0
+@export var bg_speed: float = 300.0
 
 @export var fall_speed: float = 15.0
 @export var bg_depth = 10

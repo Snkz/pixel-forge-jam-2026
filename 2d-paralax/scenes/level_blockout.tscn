@@ -1,6 +1,6 @@
 [gd_scene load_steps=13 format=3 uid="uid://cbiosbxo7t0vj"]
 
-[ext_resource type="PackedScene" uid="uid://bf46w7gyrra8i" path="res://scenes/background_primitive.tscn" id="1_e4i3y"]
+[ext_resource type="PackedScene" path="res://scenes/background_primitive.tscn" id="1_e4i3y"]
 [ext_resource type="PackedScene" uid="uid://dma1kws4rvkqf" path="res://scenes/water_plane.tscn" id="2_gd2ro"]
 [ext_resource type="Material" uid="uid://b8gdhbo1hx2re" path="res://assets/materials/blockout_Mountain.material" id="4_edr2g"]
 [ext_resource type="Material" uid="uid://dji1rt4siuhug" path="res://assets/materials/blockout_rock.material" id="5_5ll0d"]

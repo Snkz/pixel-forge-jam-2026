@@ -4,13 +4,15 @@ signal gameover(duration)
 signal nextlevel(level)
 signal fishstart(wait)
 
-var game_started = false
+var game_started = true
 var start_tick = -1
 var level = 0
 
 func _ready() -> void:
 	self.play(&"start")
 	get_parent().get_node("Boss").connect("bossnextstage", _on_bossnextstage)
+	await get_tree().create_timer(1.5).timeout
+	game_started = false
 
 func _on_timer_timeout():
 	gamestart.emit()
