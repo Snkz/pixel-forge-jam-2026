@@ -111,7 +111,7 @@ position = Vector2(3900, -2700)
 scale = Vector2(15, 15)
 sprite_frames = SubResource("SpriteFrames_7b8bl")
 autoplay = "default"
-frame_progress = 0.677946
+frame_progress = 0.397921
 
 [node name="BaitIcon" type="Sprite2D" parent="Intro"]
 texture_filter = 1
