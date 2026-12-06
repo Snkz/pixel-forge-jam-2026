@@ -43,7 +43,7 @@
 [ext_resource type="Texture2D" uid="uid://j17dqshbwfoa" path="res://assets/char_hurt/char_hurt_8.png" id="28_d15on"]
 [ext_resource type="Texture2D" uid="uid://dwaepu0ocu7ra" path="res://assets/char_hurt/char_hurt_9.png" id="29_sh60v"]
 [ext_resource type="Texture2D" uid="uid://b7krw5n60qm0o" path="res://assets/char_hurt/char_hurt_10.png" id="30_0ykrp"]
-[ext_resource type="PackedScene" uid="uid://bmau3r1rknc4e" path="res://scenes/canon.tscn" id="31_nkru3"]
+[ext_resource type="PackedScene" uid="uid://bupcxfpmntc7e" path="res://scenes/canon.tscn" id="31_nkru3"]
 [ext_resource type="PackedScene" uid="uid://d332nekns1lcg" path="res://scenes/ready.tscn" id="34_g6ceh"]
 [ext_resource type="PackedScene" uid="uid://cidmorn5nx26x" path="res://scenes/boss_projectile.tscn" id="34_rx70g"]
 [ext_resource type="PackedScene" uid="uid://bklv5iojnmflb" path="res://scenes/net_3d.tscn" id="45_ld52i"]
