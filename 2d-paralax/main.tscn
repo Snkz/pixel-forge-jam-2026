@@ -58,7 +58,6 @@ tonemap_exposure = 0.81
 tonemap_white = 1.16
 ssao_radius = 0.75
 glow_intensity = 1.64
-fog_enabled = true
 fog_mode = 1
 fog_light_color = Color(0.52947, 0.795565, 0.928471, 1)
 fog_density = 1.0
