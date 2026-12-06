@@ -28,6 +28,9 @@ var playable_scale = Vector2(0, 0)
 @export var fish_launch_position = Vector2(640, 0)
 var target_position = Vector2(0, 0)
 var is_automoving = false
+var health = 2
+
+signal bosswins()
 
 func _ready() -> void:
 	virtual_position = position
@@ -54,6 +57,9 @@ func _on_gameover(win, duration):
 		is_automoving = true
 		position.y -= 10
 		scale *= 0.6
+	else:
+		visible = false
+		is_automoving = true
 
 func _on_fishstart(wait):
 	is_automoving = false
@@ -61,6 +67,7 @@ func _on_fishstart(wait):
 	is_fishing = true
 	visible = true
 	target_position = fish_launch_position
+	health = 2
 
 func prelevel():
 	target_position = fish_position
@@ -70,7 +77,6 @@ func prelevel():
 	is_trapped = true
 	is_automoving = false
 	scale = playable_scale
-	
 
 func nextlevel():
 	target_position = playable_position
@@ -86,6 +92,15 @@ func _on_gamestart():
 	
 func _on_nextlevel(level):
 	nextlevel()	
+
+func on_damage():
+	health -= 1
+	if (health < 0):
+		animator.play(&"hurt")
+		is_fishing = true
+		is_trapped = true
+		target_position = playable_position
+		bosswins.emit()
 
 func handle_movement_input(delta, actionable) -> void:
 	if is_automoving:
@@ -155,6 +170,7 @@ func apply_canon(duration):
 	get_parent().camera_shake.emit(0.025, 0.05)
 	await get_tree().create_timer(duration).timeout
 	is_trapped = false
+	on_damage()
 
 func apply_net_trap(trap_duration):
 	if is_fishing:
@@ -165,6 +181,7 @@ func apply_net_trap(trap_duration):
 	get_parent().camera_shake.emit(0.025, 0.05)
 	await get_tree().create_timer(trap_duration).timeout
 	is_trapped = false
+	on_damage()
 
 func apply_spawn_hit(spawn_duration):
 	if is_fishing:
@@ -175,6 +192,7 @@ func apply_spawn_hit(spawn_duration):
 	get_parent().camera_shake.emit(0.025, 0.05)
 	await get_tree().create_timer(spawn_duration).timeout
 	is_trapped = false
+	on_damage()
 
 func _physics_process(delta: float) -> void:
 	var is_shooting = animator.is_playing() and animator.animation == &"attack"
