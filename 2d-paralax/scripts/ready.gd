@@ -13,6 +13,10 @@ func _ready() -> void:
 	get_parent().get_node("Boss").connect("bossnextstage", _on_bossnextstage)
 	await get_tree().create_timer(1.5).timeout
 	game_started = false
+	$Intro.visible = true
+	$Game.visible = false
+	$Win.visible = false
+	$Lose.visible = false
 
 func _on_timer_timeout():
 	gamestart.emit()
@@ -22,12 +26,17 @@ func _on_bossnextstage():
 	for spawned in  get_tree().get_nodes_in_group("spawn"):
 		spawned.queue_free()
 
+	$Intro.visible = false
+	$Game.visible = false
+	$Win.visible = false
+	$Lose.visible = false
 	await get_tree().create_timer(1.5).timeout
 
 	level += 1
 	if (level > 2):
 		bossdied()
 	else:
+		$Game.visible = true
 		nextlevel.emit(level)
 
 func bossdied():
@@ -35,12 +44,13 @@ func bossdied():
 	gameover.emit(duration)
 	await get_tree().create_timer(duration).timeout
 	game_started = false
-	visible = true
-	self.play(&"start")
+	
+	$Intro.visible = false
+	$Game.visible = false
+	$Win.visible = true
+	$Lose.visible = false
 	
 func startgame():
-	# Little cinematic before triggering
-	visible = false
 	var wait = 1.5
 	game_started = true
 	fishstart.emit(wait)
@@ -49,6 +59,14 @@ func startgame():
 	timer.wait_time = wait
 	timer.start()
 	level = 0
+	
+	$Intro.visible = false
+	$Win.visible = false
+	$Lose.visible = false
+	await get_tree().create_timer(2).timeout
+	$Game.visible = true
+
+	
 
 func _unhandled_input(event):
 	if event is InputEventKey or event is InputEventMouseButton:
