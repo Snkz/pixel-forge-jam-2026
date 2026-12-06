@@ -138,7 +138,7 @@ func spawn_web(player: Node2D) -> void:
 	subviewport.add_child(web_3d)
 	var movement_axis = Input.get_axis("left", "right")
 	var target_position = player.global_position
-	var offset = Vector2(1.0, 0.0) * movement_axis * 500;
+	var offset = Vector2(1.0, 0.0) * movement_axis * 700;
 	
 	web.launch(web_marker.global_position, target_position, player, camera_3d, web_3d, offset)
 

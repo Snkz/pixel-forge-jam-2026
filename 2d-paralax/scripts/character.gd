@@ -22,13 +22,15 @@ var y_velocity = 0.0
 var is_grounded = true
 var is_trapped = true
 var is_fishing = false
+var is_shooting = false
 var playable_position = Vector2(0, 0)
 var playable_scale = Vector2(0, 0)
 @export var fish_position = Vector2(640, 1000)
 @export var fish_launch_position = Vector2(640, 0)
 var target_position = Vector2(0, 0)
 var is_automoving = false
-var health = 2
+var start_health = 2
+var health = start_health
 
 signal bosswins()
 
@@ -62,6 +64,7 @@ func _on_gameover(win, duration):
 	else:
 		visible = false
 		is_automoving = true
+		health = start_health
 
 func _on_fishstart(wait):
 	is_automoving = false
@@ -69,7 +72,7 @@ func _on_fishstart(wait):
 	is_fishing = true
 	visible = true
 	target_position = fish_launch_position
-	health = 2
+	health = start_health
 
 func prelevel():
 	target_position = fish_position
@@ -77,6 +80,7 @@ func prelevel():
 	is_fishing = true
 	visible = false
 	is_trapped = true
+	is_shooting = false
 	is_automoving = false
 	scale = playable_scale
 
@@ -84,6 +88,7 @@ func nextlevel():
 	target_position = playable_position
 	await get_tree().create_timer(0.3).timeout
 	is_trapped = false
+	is_shooting = false
 	visible = true
 	is_fishing = false
 	
@@ -96,10 +101,9 @@ func _on_nextlevel(level):
 	nextlevel()	
 
 func on_damage(duration):
-	if (is_fishing or health <= 0):
+	if (is_fishing or health <= 0 or is_trapped):
 		return
 
-	print("Called health", duration)
 	animator.play(&"hurt")
 	is_trapped = true
 	health = health - 1
@@ -157,7 +161,7 @@ func _process(delta: float) -> void:
 		position = position.lerp(target_position, 1.0 - exp(-decay_speed * delta))
 
 func handle_shoot_input(delta: float) -> void:
-	if Input.is_action_just_pressed("shoot") and not is_trapped:
+	if Input.is_action_just_pressed("shoot") and not is_trapped and not is_shooting:
 		fire_at_mouse()
 
 func fire_at_mouse() -> void:
@@ -175,12 +179,12 @@ func fire_at_mouse() -> void:
 	animator.play(&"attack")
 	assert(camera_3d)
 	projectile.setup(mouse_position, camera_3d, projectile_3d)
-	is_trapped = true
+	is_shooting = true
 	get_parent().camera_shake.emit(0.015, 0.05)
 	await get_tree().create_timer(0.65).timeout
-	is_trapped = false
-	var is_shooting = animator.is_playing() and animator.animation == &"attack"
-	if (is_shooting):
+	is_shooting = false
+	var is_animating = animator.is_playing() and animator.animation == &"attack"
+	if (is_animating):
 		animator.play(&"default")
 
 func apply_canon(duration):
@@ -203,7 +207,6 @@ func apply_spawn_hit(spawn_duration):
 	on_damage(spawn_duration)
 
 func _physics_process(delta: float) -> void:
-	var is_shooting = animator.is_playing() and animator.animation == &"attack"
 	var is_actionable = not is_trapped and not is_shooting
 
 	handle_movement_input(delta, is_actionable)

@@ -50,7 +50,7 @@ func _on_bossnextstage():
 		
 
 func _on_bosswins():
-	if level > 2:
+	if level > 2 or not game_started:
 		return
 	
 	for spawned in  get_tree().get_nodes_in_group("spawn"):
@@ -74,6 +74,9 @@ func _on_bosswins():
 	game_started = false
 	
 func bossdied():
+	if not game_started:
+		return
+
 	var duration = 4
 	gameover.emit(true, duration)
 	await get_tree().create_timer(duration).timeout
@@ -84,16 +87,16 @@ func bossdied():
 	$Lose.visible = false
 	await get_tree().create_timer(0.25).timeout
 	game_started = false
-
 	
 func startgame():
+	game_started = true
+
 	$Game/bossdial.play(&"boss_level_1")
 	$Game/BaitIcon.play(&"full_health")
 
 	$Win.visible = false
 	$Lose.visible = false
 	var wait = 1.5
-	game_started = true
 	fishfight.emit(wait)
 	await get_tree().create_timer(wait).timeout
 	fishstart.emit(wait)
