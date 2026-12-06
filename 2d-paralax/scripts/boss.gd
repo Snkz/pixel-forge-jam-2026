@@ -37,6 +37,7 @@ func _ready() -> void:
 	$CanonTimer.timeout.connect(_on_canon_timer_timeout)	
 	get_parent().get_node("Ready").connect("gamestart", _on_gamestart)
 	get_parent().get_node("Ready").connect("fishstart", _on_fishstart)
+	get_parent().get_node("Ready").connect("fishfight", _on_fishfight)
 	get_parent().get_node("Ready").connect("gameover", _on_gameover)
 	get_parent().get_node("Ready").connect("nextlevel", _on_nextlevel)
 	
@@ -55,7 +56,10 @@ func _on_nextlevel(level):
 
 func _on_fishstart(wait):
 	boss_3d.play("attack")
-	
+
+func _on_fishfight(wait):
+	boss_3d.play("rage")
+
 func _on_gamestart():
 	levelstart(0)
 	
