@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode depth_draw_always, cull_disabled;
+render_mode depth_draw_opaque, cull_disabled;
 
 uniform vec4 base_color : source_color;
 uniform sampler2D gradient_map : source_color, filter_nearest;
@@ -22,4 +22,6 @@ void fragment() {
 	
 	ALBEDO = gradient_texture.rgb;
 	ALPHA = base_color.a * COLOR.a;
+	
+	
 }
