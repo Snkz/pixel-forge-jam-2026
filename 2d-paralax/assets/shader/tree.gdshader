@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode depth_draw_opaque, cull_disabled, unshaded;
+render_mode depth_draw_opaque, cull_disabled;
 
 uniform vec3 base_color : source_color;
 uniform sampler2D leaf_image : source_color, filter_nearest;
