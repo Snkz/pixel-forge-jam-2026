@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://dwp1rlnoh8rxj"]
+[gd_scene load_steps=11 format=3 uid="uid://dwp1rlnoh8rxj"]
 
 [ext_resource type="Script" path="res://scripts/net.gd" id="1_w7dkv"]
 [ext_resource type="Texture2D" uid="uid://ct61bwx4u2emm" path="res://assets/netwip/netwip_1.png" id="6_giuld"]
@@ -7,10 +7,6 @@
 [ext_resource type="Texture2D" uid="uid://cr32n8vgyw3gm" path="res://assets/netwip/netwip_4.png" id="9_mcf08"]
 [ext_resource type="Texture2D" uid="uid://vbr226qvgnsa" path="res://assets/netwip/netwip_5.png" id="10_u11k8"]
 [ext_resource type="Texture2D" uid="uid://binjw5tipoksb" path="res://assets/netwip/netwip_6.png" id="11_0aoyb"]
-[ext_resource type="Texture2D" uid="uid://b10dkwoy3g0cg" path="res://assets/netwip/netwip_7.png" id="12_x0g56"]
-[ext_resource type="Texture2D" uid="uid://dspvttkfixxeq" path="res://assets/netwip/netwip_8.png" id="13_t3blb"]
-[ext_resource type="Texture2D" uid="uid://dt5a8lt3r0yrr" path="res://assets/netwip/netwip_9.png" id="14_2kib0"]
-[ext_resource type="Texture2D" uid="uid://dwxqs0cm3h8oo" path="res://assets/netwip/netwip_10.png" id="15_oj5li"]
 [ext_resource type="Texture2D" uid="uid://cv1talok2mjkj" path="res://assets/netwip/netwip_11.png" id="16_1dlxk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5v2ff"]
@@ -26,13 +22,7 @@ animations = [{
 "name": &"idle",
 "speed": 24.0
 }, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("15_oj5li")
-}, {
-"duration": 1.0,
-"texture": ExtResource("16_1dlxk")
-}],
+"frames": [],
 "loop": false,
 "name": &"move",
 "speed": 24.0
@@ -55,15 +45,6 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": ExtResource("11_0aoyb")
-}, {
-"duration": 1.0,
-"texture": ExtResource("12_x0g56")
-}, {
-"duration": 1.0,
-"texture": ExtResource("13_t3blb")
-}, {
-"duration": 1.0,
-"texture": ExtResource("14_2kib0")
 }],
 "loop": false,
 "name": &"windup",
@@ -81,7 +62,7 @@ shape = SubResource("RectangleShape2D_5v2ff")
 z_index = 3
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_jxfqo")
-animation = &"move"
+animation = &"idle"
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
 position = Vector2(0, 53.5)
