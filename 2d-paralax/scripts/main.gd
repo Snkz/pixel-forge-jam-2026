@@ -65,11 +65,11 @@ func _on_gameover(win, duration):
 	if (win):
 		target_orbit = 9.0
 		target_height = 4.0
+		camera_shake.emit(0.035, duration)
 	else:
 		target_height = start_height
 		target_orbit = 4.0
 
-	camera_shake.emit(0.035, duration)
 
 func _on_gamestart():
 	target_orbit = orbit_radius

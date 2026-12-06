@@ -84,6 +84,9 @@ func _on_gameover(win, duration):
 		target_position -= Vector3(0, 10, 0)
 	
 	clear_boss()
+	
+	if (not win):
+		boss_3d.play("start")
 
 func _process(delta: float) -> void:
 	var decay_speed = 0.1

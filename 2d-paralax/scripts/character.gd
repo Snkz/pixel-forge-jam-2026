@@ -166,7 +166,7 @@ func _process(delta: float) -> void:
 		position = position.lerp(target_position, 1.0 - exp(-decay_speed * delta))
 
 func handle_shoot_input(delta: float) -> void:
-	if Input.is_action_just_pressed("shoot") and not is_trapped and not is_shooting:
+	if Input.is_action_just_pressed("shoot") and not is_trapped and not is_shooting and not is_caught:
 		fire_at_mouse()
 
 func fire_at_mouse() -> void:
