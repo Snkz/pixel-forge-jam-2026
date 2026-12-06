@@ -35,6 +35,13 @@ func _on_bossnextstage():
 	await get_tree().create_timer(1.5).timeout
 
 	level += 1
+	if level == 1:
+		$Game/bossdial.play(&"boss_level_1")
+	if level == 2:
+		$Game/bossdial.play(&"boss_level_2")
+	if level == 3:
+		$Game/bossdial.play(&"boss_level_3")
+
 	if (level > 2):
 		bossdied()
 	else:
@@ -78,6 +85,9 @@ func bossdied():
 
 	
 func startgame():
+	$Game/bossdial.play(&"boss_level_1")
+	$Game/BaitIcon.play(&"full_health")
+
 	$Win.visible = false
 	$Lose.visible = false
 	var wait = 1.5

@@ -95,7 +95,11 @@ func _on_nextlevel(level):
 
 func on_damage():
 	health -= 1
+	get_parent().get_node("Ready").get_node("Game/BaitIcon").play(&"one_hp")
+
 	if (health < 0):
+		get_parent().get_node("Ready").get_node("Game/BaitIcon").play(&"no_health")
+
 		animator.play(&"hurt")
 		is_fishing = true
 		is_trapped = true
