@@ -3,10 +3,9 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://qrq8whotgbvk"
-path.s3tc="res://.godot/imported/tree_variations_palm_a_gradient_map.png-5871144f4542a9c7ca2e1e06fa04f7b4.s3tc.ctex"
+path="res://.godot/imported/tree_variations_palm_a_gradient_map.png-5871144f4542a9c7ca2e1e06fa04f7b4.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 generator_parameters={
 "md5": "07e07d81649abab8257a0c5e86eb8a76"
@@ -15,11 +14,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/materials/tree_variations_palm_a_gradient_map.png"
-dest_files=["res://.godot/imported/tree_variations_palm_a_gradient_map.png-5871144f4542a9c7ca2e1e06fa04f7b4.s3tc.ctex"]
+dest_files=["res://.godot/imported/tree_variations_palm_a_gradient_map.png-5871144f4542a9c7ca2e1e06fa04f7b4.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1
