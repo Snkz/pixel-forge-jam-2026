@@ -59,8 +59,8 @@ func levelstart(v):
 	$CanonTimer.start()
 	target_position = start_position
 	boss_3d.modulate = Color(1.0, 1.0 - level * 0.15, 1.0 - level * 0.15)
-	$CanonTimer.wait_time = 1 - level * 0.1
-	$WebTimer.wait_time = 2.5 - level * 0.1
+	$CanonTimer.wait_time = 0.9 - level * 0.2
+	$WebTimer.wait_time = 2.5 - level * 0.2
 	if (level < 1):
 		$SpawnTimer.stop();
 
