@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://dq5ifnhb5xdtp"]
+
+[ext_resource type="PackedScene" uid="uid://bhd2bgluy2vr4" path="res://assets/models/fish/fish_group_01.glb" id="1_qu6ry"]
+[ext_resource type="ArrayMesh" uid="uid://dji626e13ksik" path="res://assets/models/fish/fish_group_01.mesh" id="2_qi7np"]
+
+[node name="fish_group_012" instance=ExtResource("1_qu6ry")]
+
+[node name="fish_group_01" parent="." index="0"]
+mesh = ExtResource("2_qi7np")
