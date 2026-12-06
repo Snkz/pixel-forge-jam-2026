@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://cbiosbxo7t0vj"]
+[gd_scene load_steps=19 format=3 uid="uid://cbiosbxo7t0vj"]
 
 [ext_resource type="PackedScene" uid="uid://dma1kws4rvkqf" path="res://scenes/water_plane.tscn" id="2_gd2ro"]
 [ext_resource type="Material" uid="uid://b8gdhbo1hx2re" path="res://assets/materials/blockout_Mountain.material" id="4_edr2g"]
@@ -13,10 +13,21 @@
 [ext_resource type="PackedScene" uid="uid://jvgko40t8b6x" path="res://assets/models/tree_variations_front.glb" id="12_cbc7j"]
 [ext_resource type="PackedScene" uid="uid://cnfkqvdbfwy67" path="res://assets/models/tree_variations_back_b.glb" id="12_m7q2q"]
 [ext_resource type="PackedScene" uid="uid://bc7rr7slrc84p" path="res://assets/models/tree_variations_back.glb" id="13_wytet"]
+[ext_resource type="Texture2D" uid="uid://d25kwkuqas3s" path="res://assets/sprites/test_fish.png" id="14_dylsg"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_olouf"]
 radial_segments = 12
 rings = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_memx0"]
+transparency = 1
+depth_draw_mode = 1
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("14_dylsg")
+texture_filter = 0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_hn4j0"]
+material = SubResource("StandardMaterial3D_memx0")
 
 [sub_resource type="Environment" id="Environment_0a30c"]
 ambient_light_source = 2
@@ -485,6 +496,9 @@ transform = Transform3D(-1.15562, -0.000924486, 0.153078, -0.0012179, 1.42283, -
 transform = Transform3D(-1.37731, -0.00191947, -0.0990269, -0.00144526, 1.5024, -0.00483372, 0.0954459, -0.00494881, -1.42906, -148.157, -1.89492e-06, 37.2518)
 
 [node name="effect_fish_group" parent="." instance=ExtResource("10_eyq25")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.215075, 0)
+amount = 30
+draw_pass_1 = SubResource("PlaneMesh_hn4j0")
 
 [node name="WorldEnvironment2" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_0a30c")
@@ -494,6 +508,7 @@ transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0
 light_color = Color(0.899664, 0.864517, 0.949432, 1)
 light_energy = 0.353
 shadow_enabled = true
+
 [node name="Tree line West" type="Node3D" parent="."]
 transform = Transform3D(0.451688, 0, 0.892176, 0, 1, 0, 0.892176, 0, -0.451688, 0, 0, 0)
 

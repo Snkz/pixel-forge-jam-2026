@@ -1,0 +1,56 @@
+[gd_scene load_steps=10 format=3 uid="uid://wtanticqsoo6"]
+
+[ext_resource type="Shader" path="res://assets/shader/outline.gdshader" id="1_mrwh0"]
+
+[sub_resource type="Curve" id="Curve_spkwj"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.985507, 0.054945), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_2djoi"]
+curve = SubResource("Curve_spkwj")
+
+[sub_resource type="Curve" id="Curve_c13vh"]
+max_value = 3.0
+_data = [Vector2(0.695652, 1.97802), 0.0, 0.0, 0, 0, Vector2(1, 1.25275), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_sxpfh"]
+curve = SubResource("Curve_c13vh")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_0t0r4"]
+emission_shape_scale = Vector3(2, 1, 2)
+emission_shape = 3
+emission_box_extents = Vector3(0.2, 0.2, 0.2)
+direction = Vector3(0, 1, 0)
+spread = 18.975
+initial_velocity_min = 5.0
+initial_velocity_max = 10.0
+gravity = Vector3(0, -9, 0)
+scale_min = 0.2
+scale_max = 0.3
+scale_curve = SubResource("CurveTexture_2djoi")
+scale_over_velocity_curve = SubResource("CurveTexture_sxpfh")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jux7o"]
+render_priority = 0
+shader = ExtResource("1_mrwh0")
+shader_parameter/base_color = Color(1, 1, 1, 1)
+shader_parameter/scale = 1.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5kmsa"]
+next_pass = SubResource("ShaderMaterial_jux7o")
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.439276, 0.933275, 0.986404, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_g8coa"]
+material = SubResource("StandardMaterial3D_5kmsa")
+
+[node name="VFX_waterbubbles_explode" type="GPUParticles3D"]
+emitting = false
+amount = 32
+lifetime = 2.0
+one_shot = true
+explosiveness = 0.89
+process_material = SubResource("ParticleProcessMaterial_0t0r4")
+draw_pass_1 = SubResource("SphereMesh_g8coa")
