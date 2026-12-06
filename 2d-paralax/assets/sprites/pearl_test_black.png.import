@@ -3,20 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cfang5f6ykrbo"
-path.s3tc="res://.godot/imported/pearl_test_black.png-8ea388911c6af2a9d02e9c568777970b.s3tc.ctex"
+path="res://.godot/imported/pearl_test_black.png-8ea388911c6af2a9d02e9c568777970b.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://assets/sprites/pearl_test_black.png"
-dest_files=["res://.godot/imported/pearl_test_black.png-8ea388911c6af2a9d02e9c568777970b.s3tc.ctex"]
+dest_files=["res://.godot/imported/pearl_test_black.png-8ea388911c6af2a9d02e9c568777970b.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

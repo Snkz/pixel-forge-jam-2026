@@ -43,6 +43,8 @@ func _ready() -> void:
 	get_parent().get_node("Ready").connect("gameover", _on_gameover)
 	get_parent().get_node("Ready").connect("nextlevel", _on_nextlevel)
 	get_parent().get_node("Character").connect("bosswins", _on_bosswins)
+	
+	boss_3d.play("start")
 
 	target_position = boss_3d.position
 	start_position = target_position
