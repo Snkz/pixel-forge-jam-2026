@@ -87,6 +87,7 @@ script = ExtResource("2_pd2do")
 one_shot = true
 
 [node name="Intro" type="Node2D" parent="."]
+visible = false
 
 [node name="Bobber" type="AnimatedSprite2D" parent="Intro"]
 texture_filter = 1

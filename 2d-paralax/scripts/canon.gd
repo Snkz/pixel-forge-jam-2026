@@ -82,8 +82,8 @@ func _physics_process(delta: float) -> void:
 	if is_instance_valid(target_player):
 		var virtual_position = target_player.virtual_position - target_virtual_position
 		if has_woundup:
-			base_position.x -= virtual_position.x * (1.0 / 0.5)
-			target_position.x -= virtual_position.x * (1.0 / 0.5)
+			base_position.x -= virtual_position.x * (1.0 / 0.38)
+			target_position.x -= virtual_position.x * (1.0 / 0.38)
 			target_virtual_position = target_player.virtual_position
 
 	if is_moving:

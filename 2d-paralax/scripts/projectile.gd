@@ -1,6 +1,6 @@
 extends Area2D
 
-@export var speed: float = 1000.0
+@export var speed: float = 600.0
 @export var start_distance: float = 0
 @export var end_distance: float = 7
 

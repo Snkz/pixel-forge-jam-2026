@@ -90,7 +90,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("16_yated")
 }],
-"loop": false,
+"loop": true,
 "name": &"attack",
 "speed": 24.0
 }, {
@@ -271,7 +271,7 @@ fish_launch_position = Vector2(640, -640)
 texture_filter = 5
 scale = Vector2(40, 40)
 sprite_frames = SubResource("SpriteFrames_myjvr")
-animation = &"hurt"
+animation = &"attack"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Character"]
 shape = SubResource("CapsuleShape2D_fkfav")
