@@ -3,20 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c6uj5rvnnov4c"
-path.s3tc="res://.godot/imported/bigboss_rage_1.png-0e330b6763da5f1f37c8452204efb18a.s3tc.ctex"
+path="res://.godot/imported/bigboss_rage_1.png-0e330b6763da5f1f37c8452204efb18a.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://assets/bigboss_rage/bigboss_rage_1.png"
-dest_files=["res://.godot/imported/bigboss_rage_1.png-0e330b6763da5f1f37c8452204efb18a.s3tc.ctex"]
+dest_files=["res://.godot/imported/bigboss_rage_1.png-0e330b6763da5f1f37c8452204efb18a.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

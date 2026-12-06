@@ -3,20 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d16b44pkvydmw"
-path.s3tc="res://.godot/imported/bigboss_attack_cannon_8.png-a46a9e50a5389760f2c9a1ade77da122.s3tc.ctex"
+path="res://.godot/imported/bigboss_attack_cannon_8.png-a46a9e50a5389760f2c9a1ade77da122.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://assets/bigboss_attack_cannon/bigboss_attack_cannon_8.png"
-dest_files=["res://.godot/imported/bigboss_attack_cannon_8.png-a46a9e50a5389760f2c9a1ade77da122.s3tc.ctex"]
+dest_files=["res://.godot/imported/bigboss_attack_cannon_8.png-a46a9e50a5389760f2c9a1ade77da122.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1
