@@ -1,17 +1,17 @@
 [gd_scene load_steps=15 format=3 uid="uid://dwp1rlnoh8rxj"]
 
 [ext_resource type="Script" path="res://scripts/net.gd" id="1_w7dkv"]
-[ext_resource type="Texture2D" uid="uid://dmd3sjr3sh6gt" path="res://assets/net_rough.png" id="2_h7nhq"]
-[ext_resource type="Texture2D" uid="uid://dptqtv5jgk321" path="res://assets/net_idle_0.png" id="3_n0o5s"]
-[ext_resource type="Texture2D" uid="uid://cbvgx3w0fat4y" path="res://assets/net_windup_3.png" id="6_b1v8v"]
-[ext_resource type="Texture2D" uid="uid://dveplopwno73k" path="res://assets/net_windup/net_windup_0.png" id="6_hm4kp"]
-[ext_resource type="Texture2D" uid="uid://2506dcpew0bi" path="res://assets/net_windup_4.png" id="7_5taob"]
-[ext_resource type="Texture2D" uid="uid://cwxx77qikbo68" path="res://assets/net_windup/net_windup_1.png" id="7_jtwdy"]
-[ext_resource type="Texture2D" uid="uid://cralshbajtcad" path="res://assets/net_windup/net_windup_2.png" id="8_264ux"]
-[ext_resource type="Texture2D" uid="uid://csxd043h7bkou" path="res://assets/net_windup/net_windup_3.png" id="9_8x03n"]
-[ext_resource type="Texture2D" uid="uid://dxj167m2hgo02" path="res://assets/net_windup/net_windup_4.png" id="10_0m3he"]
-[ext_resource type="Texture2D" uid="uid://bttbb6tj5f84p" path="res://assets/net_windup/net_windup_5.png" id="11_v8w2w"]
-[ext_resource type="Texture2D" uid="uid://bxrnwe363jepu" path="res://assets/net_windup/net_windup_6.png" id="12_vat84"]
+[ext_resource type="Texture2D" uid="uid://ct61bwx4u2emm" path="res://assets/netwip/netwip_1.png" id="6_giuld"]
+[ext_resource type="Texture2D" uid="uid://cdlclusq6mikf" path="res://assets/netwip/netwip_2.png" id="7_c0i4e"]
+[ext_resource type="Texture2D" uid="uid://bogr06s5vf0b7" path="res://assets/netwip/netwip_3.png" id="8_a6df0"]
+[ext_resource type="Texture2D" uid="uid://cr32n8vgyw3gm" path="res://assets/netwip/netwip_4.png" id="9_mcf08"]
+[ext_resource type="Texture2D" uid="uid://vbr226qvgnsa" path="res://assets/netwip/netwip_5.png" id="10_u11k8"]
+[ext_resource type="Texture2D" uid="uid://binjw5tipoksb" path="res://assets/netwip/netwip_6.png" id="11_0aoyb"]
+[ext_resource type="Texture2D" uid="uid://b10dkwoy3g0cg" path="res://assets/netwip/netwip_7.png" id="12_x0g56"]
+[ext_resource type="Texture2D" uid="uid://dspvttkfixxeq" path="res://assets/netwip/netwip_8.png" id="13_t3blb"]
+[ext_resource type="Texture2D" uid="uid://dt5a8lt3r0yrr" path="res://assets/netwip/netwip_9.png" id="14_2kib0"]
+[ext_resource type="Texture2D" uid="uid://dwxqs0cm3h8oo" path="res://assets/netwip/netwip_10.png" id="15_oj5li"]
+[ext_resource type="Texture2D" uid="uid://cv1talok2mjkj" path="res://assets/netwip/netwip_11.png" id="16_1dlxk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5v2ff"]
 size = Vector2(360, 217)
@@ -19,11 +19,8 @@ size = Vector2(360, 217)
 [sub_resource type="SpriteFrames" id="SpriteFrames_jxfqo"]
 animations = [{
 "frames": [{
-"duration": 5.0,
-"texture": ExtResource("2_h7nhq")
-}, {
-"duration": 10.0,
-"texture": ExtResource("3_n0o5s")
+"duration": 1.0,
+"texture": ExtResource("16_1dlxk")
 }],
 "loop": true,
 "name": &"idle",
@@ -31,36 +28,42 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("6_b1v8v")
+"texture": ExtResource("15_oj5li")
 }, {
 "duration": 1.0,
-"texture": ExtResource("7_5taob")
+"texture": ExtResource("16_1dlxk")
 }],
 "loop": false,
 "name": &"move",
 "speed": 24.0
 }, {
 "frames": [{
-"duration": 2.0,
-"texture": ExtResource("6_hm4kp")
+"duration": 1.0,
+"texture": ExtResource("6_giuld")
 }, {
-"duration": 2.0,
-"texture": ExtResource("7_jtwdy")
+"duration": 1.0,
+"texture": ExtResource("7_c0i4e")
 }, {
-"duration": 2.0,
-"texture": ExtResource("8_264ux")
+"duration": 1.0,
+"texture": ExtResource("8_a6df0")
 }, {
-"duration": 2.0,
-"texture": ExtResource("9_8x03n")
+"duration": 1.0,
+"texture": ExtResource("9_mcf08")
 }, {
-"duration": 2.0,
-"texture": ExtResource("10_0m3he")
+"duration": 1.0,
+"texture": ExtResource("10_u11k8")
 }, {
-"duration": 2.0,
-"texture": ExtResource("11_v8w2w")
+"duration": 1.0,
+"texture": ExtResource("11_0aoyb")
 }, {
-"duration": 8.0,
-"texture": ExtResource("12_vat84")
+"duration": 1.0,
+"texture": ExtResource("12_x0g56")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_t3blb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_2kib0")
 }],
 "loop": false,
 "name": &"windup",

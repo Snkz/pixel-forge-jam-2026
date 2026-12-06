@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dvvw82xtb63o1"
-path="res://.godot/imported/start_screen_dial1.png-4010fcd9bb6a96bc9c3d3c3d3e29c81f.ctex"
+uid="uid://b6rif5t7rn37f"
+path="res://.godot/imported/tacklebox.png-86df7bb340b42af56ca2ec67f3d64d8b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/start screen/dial/start_screen_dial1.png"
-dest_files=["res://.godot/imported/start_screen_dial1.png-4010fcd9bb6a96bc9c3d3c3d3e29c81f.ctex"]
+source_file="res://assets/tacklebox.png"
+dest_files=["res://.godot/imported/tacklebox.png-86df7bb340b42af56ca2ec67f3d64d8b.ctex"]
 
 [params]
 
