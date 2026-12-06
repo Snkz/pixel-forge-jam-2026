@@ -1,7 +1,7 @@
 extends Area2D
 @onready var screen_notifier: VisibleOnScreenNotifier2D = $VisibleOnScreenNotifier2D
 @export var speed: float = 300.0
-@export var windup_time: float = 0.6
+@export var windup_time: float = 1
 @export var trap_duration: float = 2.0
 @export var lifetime: float = 8.0
 

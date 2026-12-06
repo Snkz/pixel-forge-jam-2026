@@ -1,10 +1,13 @@
-[gd_scene load_steps=13 format=3 uid="uid://bklv5iojnmflb"]
+[gd_scene load_steps=16 format=3 uid="uid://bklv5iojnmflb"]
 
 [ext_resource type="Texture2D" uid="uid://cl2q6fhpcgb1y" path="res://assets/net_windup_1.png" id="2_e3gi7"]
 [ext_resource type="Texture2D" uid="uid://cn6313wn4xiwm" path="res://assets/net_windup_2.png" id="3_k3oq2"]
 [ext_resource type="Texture2D" uid="uid://dwxqs0cm3h8oo" path="res://assets/netwip/netwip_10.png" id="3_pp3fl"]
+[ext_resource type="Texture2D" uid="uid://b10dkwoy3g0cg" path="res://assets/netwip/netwip_7.png" id="3_rk8b0"]
+[ext_resource type="Texture2D" uid="uid://dspvttkfixxeq" path="res://assets/netwip/netwip_8.png" id="4_8v5l7"]
 [ext_resource type="Texture2D" uid="uid://cv1talok2mjkj" path="res://assets/netwip/netwip_11.png" id="4_iqjxe"]
 [ext_resource type="Texture2D" uid="uid://dveplopwno73k" path="res://assets/net_windup/net_windup_0.png" id="5_m3jd3"]
+[ext_resource type="Texture2D" uid="uid://dt5a8lt3r0yrr" path="res://assets/netwip/netwip_9.png" id="5_rv1k1"]
 [ext_resource type="Texture2D" uid="uid://cwxx77qikbo68" path="res://assets/net_windup/net_windup_1.png" id="6_u44ol"]
 [ext_resource type="Texture2D" uid="uid://cralshbajtcad" path="res://assets/net_windup/net_windup_2.png" id="7_3dgch"]
 [ext_resource type="Texture2D" uid="uid://csxd043h7bkou" path="res://assets/net_windup/net_windup_3.png" id="8_yy4e3"]
@@ -27,12 +30,21 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("3_rk8b0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_8v5l7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_rv1k1")
+}, {
+"duration": 1.0,
 "texture": ExtResource("3_pp3fl")
 }, {
 "duration": 1.0,
 "texture": ExtResource("4_iqjxe")
 }],
-"loop": true,
+"loop": false,
 "name": &"move",
 "speed": 8.0
 }, {
@@ -61,7 +73,7 @@ animations = [{
 }]
 
 [node name="net_3D" type="AnimatedSprite3D" groups=["spawn"]]
-transform = Transform3D(0.25, 0, 0, 0, -1.09278e-08, -0.25, 0, 0.25, -1.09278e-08, 0, 0, 0)
+transform = Transform3D(-1.09278e-08, 0.25, -1.09278e-08, 0, -1.09278e-08, -0.25, -0.25, -1.09278e-08, 4.77671e-16, 0, 0, 0)
 no_depth_test = true
 alpha_antialiasing_mode = 1
 sprite_frames = SubResource("SpriteFrames_oo700")

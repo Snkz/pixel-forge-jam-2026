@@ -15,6 +15,8 @@ func _ready() -> void:
 	$Win.visible = false
 	$Lose.visible = false
 	get_parent().get_node("Boss").connect("bossnextstage", _on_bossnextstage)
+	get_parent().get_node("Character").connect("bosswins", _on_bosswins)
+
 	await get_tree().create_timer(1.5).timeout
 	game_started = false
 
@@ -33,11 +35,41 @@ func _on_bossnextstage():
 	await get_tree().create_timer(1.5).timeout
 
 	level += 1
+	if level == 0:
+		$Game/bossdial.play(&"boss_level_1")
+	if level == 1:
+		$Game/bossdial.play(&"boss_level_2")
+	if level == 2:
+		$Game/bossdial.play(&"boss_level_3")
+
 	if (level > 2):
 		bossdied()
 	else:
 		$Game.visible = true
 		nextlevel.emit(level)
+		
+
+func _on_bosswins():
+	for spawned in  get_tree().get_nodes_in_group("spawn"):
+		spawned.queue_free()
+
+	$Intro.visible = false
+	$Game.visible = false
+	$Win.visible = false
+	$Lose.visible = false
+	await get_tree().create_timer(1.5).timeout
+
+	var duration = 4
+	gameover.emit(false, duration)
+	await get_tree().create_timer(duration).timeout
+	
+	$Intro.visible = false
+	$Game.visible = false
+	$Win.visible = true
+	$Lose.visible = false
+	await get_tree().create_timer(0.25).timeout
+	game_started = false
+	
 
 func bossdied():
 	var duration = 4
@@ -53,6 +85,9 @@ func bossdied():
 
 	
 func startgame():
+	$Game/bossdial.play(&"boss_level_1")
+	$Game/BaitIcon.play(&"full_health")
+
 	$Win.visible = false
 	$Lose.visible = false
 	var wait = 1.5

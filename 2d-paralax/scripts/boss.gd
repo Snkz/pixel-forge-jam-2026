@@ -42,6 +42,8 @@ func _ready() -> void:
 	get_parent().get_node("Ready").connect("fishfight", _on_fishfight)
 	get_parent().get_node("Ready").connect("gameover", _on_gameover)
 	get_parent().get_node("Ready").connect("nextlevel", _on_nextlevel)
+	get_parent().get_node("Character").connect("bosswins", _on_bosswins)
+
 	target_position = boss_3d.position
 	start_position = target_position
 	
@@ -57,6 +59,9 @@ func levelstart(level):
 	target_position = start_position
 	boss_3d.modulate = Color(1.0, 1.0 - level * 0.15, 1.0 - level * 0.15)
 
+func _on_bosswins():
+	clear_boss()
+	
 func _on_nextlevel(level):
 	levelstart(level)
 
