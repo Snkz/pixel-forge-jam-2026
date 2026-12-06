@@ -1,3 +1,4 @@
+
 [gd_scene load_steps=23 format=3 uid="uid://cbiosbxo7t0vj"]
 
 [ext_resource type="PackedScene" uid="uid://dma1kws4rvkqf" path="res://scenes/water_plane.tscn" id="2_gd2ro"]
@@ -18,7 +19,7 @@
 [ext_resource type="PackedScene" uid="uid://dyukkbw20bbew" path="res://assets/models/tree_variations_palm_b.glb" id="16_huwqj"]
 [ext_resource type="PackedScene" uid="uid://bose2yxfrenys" path="res://assets/models/bamboo_shoot.glb" id="16_qngus"]
 [ext_resource type="PackedScene" uid="uid://dur46u0b5074q" path="res://assets/materials/tree_variations_palm_a.glb" id="18_ngvkq"]
-[ext_resource type="PackedScene" uid="uid://cledmx6cj640k" path="res://assets/models/godray.glb" id="18_tq17w"]
+[ext_resource type="PackedScene" uid="uid://cq8h1fnsgi6nb" path="res://assets/models/godray2.glb" id="19_e272j"]
 [ext_resource type="PackedScene" uid="uid://cq4tu088ih8u4" path="res://assets/materials/tree_variations_palm_b.glb" id="19_64u4q"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_olouf"]
@@ -982,6 +983,8 @@ transform = Transform3D(-0.327448, 0, 0.944869, 0, 1, 0, -0.944869, 0, -0.327448
 [node name="tree_variations_palm_a23" parent="palm tree line east" instance=ExtResource("18_ngvkq")]
 transform = Transform3D(-0.785555, 0, -0.618792, 0, 1, 0, 0.618792, 0, -0.785555, 85.8664, 0, -50.5514)
 
+[node name="godray2" parent="." instance=ExtResource("19_e272j")]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, -2, 0)
 [node name="tree_variations_palm_a25" parent="palm tree line east" instance=ExtResource("18_ngvkq")]
 transform = Transform3D(-0.327448, 0, 0.944869, 0, 1, 0, -0.944869, 0, -0.327448, 30.166, 0, -100.481)
 
@@ -1018,5 +1021,3 @@ transform = Transform3D(0.98405, 0, -0.177892, 0, 1, 0, 0.177892, 0, 0.98405, 58
 [node name="tree_variations_palm_b16" parent="palm tree line east" instance=ExtResource("19_64u4q")]
 transform = Transform3D(-0.149535, 0, -0.988756, 0, 1, 0, 0.988756, 0, -0.149535, 12.791, 0, 100.612)
 
-[node name="godray" parent="." instance=ExtResource("18_tq17w")]
-transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, 0)
