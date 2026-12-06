@@ -58,6 +58,10 @@ func levelstart(level):
 	$CanonTimer.start()
 	target_position = start_position
 	boss_3d.modulate = Color(1.0, 1.0 - level * 0.15, 1.0 - level * 0.15)
+	$CanonTimer.wait_time = 1 - level * 0.1
+	$WebTimer.wait_time = 2.5 - level * 0.1
+	if (level < 1):
+		$SpawnTimer.stop();
 
 func _on_bosswins():
 	clear_boss()
@@ -155,7 +159,7 @@ func _on_web_timer_timeout() -> void:
 
 
 var canon: Node2D = null
-enum ShotType { Normal, Fast, Hell }
+enum ShotType { Normal, Fast, Hell, Track }
 func spawn_canon(shot_type: ShotType, player: Node2D) -> void:
 	if (special_attack):
 		return
@@ -168,9 +172,19 @@ func spawn_canon(shot_type: ShotType, player: Node2D) -> void:
 	
 	var shot_state = randi_range(0, ShotType.size() - 1)
 	var movement_axis = Input.get_axis("left", "right")
-	var target_position = player.global_position + Vector2(1.0, 0.25) * movement_axis * randi_range(-4, 4)
+	var target_position = player.global_position
+	var offset = Vector2(1.0, 0.25) * movement_axis * 0.5 * randf_range(-0.1, 0.1)
+	if (level < 1):
+		shot_state = ShotType.Normal
 
-	canon.launch(shot_state, canon_marker.global_position, target_position, player, camera_3d, projectile_3d)
+	if (shot_state == ShotType.Track):
+		if (level < 2):
+			shot_state = ShotType.Hell
+		else:	
+			offset = Vector2(1.0, 0.0) * movement_axis * 2;
+
+	canon.launch(shot_state, canon_marker.global_position, target_position, player, camera_3d, projectile_3d, offset)
+
 
 func _on_canon_timer_timeout() -> void:
 	if is_trapped:
