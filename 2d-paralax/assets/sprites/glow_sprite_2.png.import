@@ -3,20 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://2kp8o01qquhc"
-path.s3tc="res://.godot/imported/glow_sprite_2.png-e307abe5305af8aef0a370a8e9a898ce.s3tc.ctex"
+path="res://.godot/imported/glow_sprite_2.png-e307abe5305af8aef0a370a8e9a898ce.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://assets/sprites/glow_sprite_2.png"
-dest_files=["res://.godot/imported/glow_sprite_2.png-e307abe5305af8aef0a370a8e9a898ce.s3tc.ctex"]
+dest_files=["res://.godot/imported/glow_sprite_2.png-e307abe5305af8aef0a370a8e9a898ce.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1
