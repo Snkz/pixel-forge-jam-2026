@@ -8,7 +8,6 @@ extends CharacterBody2D
 @onready var canon_marker: Marker2D = $CanonMarker
 @onready var boss_3d: AnimatedSprite3D = get_tree().get_first_node_in_group("boss_3d")
 
-
 @export var urchin_scene: PackedScene
 @export var web_scene: PackedScene
 @export var canon_scene: PackedScene
@@ -25,6 +24,9 @@ var hit_count = 0
 var level = 0;
 @export var special_attack_cooldown = 0.25
 var special_attack = false;
+var target_position = Vector3(0.0, 0.0, 0.0)
+var start_position = Vector3(0.0, 0.0, 0.0)
+
 
 signal bossnextstage()
 
@@ -40,6 +42,8 @@ func _ready() -> void:
 	get_parent().get_node("Ready").connect("fishfight", _on_fishfight)
 	get_parent().get_node("Ready").connect("gameover", _on_gameover)
 	get_parent().get_node("Ready").connect("nextlevel", _on_nextlevel)
+	target_position = boss_3d.position
+	start_position = target_position
 	
 func levelstart(level):
 	boss_3d.play("idle")
@@ -50,6 +54,7 @@ func levelstart(level):
 	$SpawnTimer.start()
 	$WebTimer.start()
 	$CanonTimer.start()
+	target_position = start_position
 
 func _on_nextlevel(level):
 	levelstart(level)
@@ -63,8 +68,18 @@ func _on_fishfight(wait):
 func _on_gamestart():
 	levelstart(0)
 	
-func _on_gameover(duration):
+func _on_gameover(win, duration):
+	if (win):
+		target_position -= Vector3(0, 10, 0)
+	
 	clear_boss()
+
+func _process(delta: float) -> void:
+	var decay_speed = 0.1
+	if (not is_trapped):
+		decay_speed = 3
+
+	boss_3d.position = boss_3d.position.lerp(target_position, 1.0 - exp(-decay_speed * delta))
 
 func clear_boss():
 	is_trapped = true
