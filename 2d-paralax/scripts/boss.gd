@@ -107,7 +107,9 @@ var web: Node2D = null
 func spawn_web(player: Node2D) -> void:
 	web = web_scene.instantiate()
 	get_parent().add_child(web)
-	web.launch(web_marker.global_position, player.global_position, player)
+	var web_3d = web_3d_scene.instantiate()
+	subviewport.add_child(web_3d)
+	web.launch(web_marker.global_position, player.global_position, player, camera_3d, web_3d)
 
 func _on_web_timer_timeout() -> void:
 	if is_trapped:

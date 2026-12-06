@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://e7w0jw5nes0c" path="res://assets/sprites/pearl_test_gold.png" id="2_q3oo7"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_lc11p"]
-radius = 24.0
+radius = 20.0
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_jxfqo"]
 animations = [{
@@ -22,6 +22,7 @@ scale = Vector2(2, 2)
 script = ExtResource("1_wmicq")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 5)
 shape = SubResource("CircleShape2D_lc11p")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
