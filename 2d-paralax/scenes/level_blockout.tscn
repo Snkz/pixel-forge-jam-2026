@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://bk7rioqsetpia" path="res://assets/models/mountains.glb" id="8_quwoo"]
 [ext_resource type="PackedScene" uid="uid://bbdi4gmk3uw7b" path="res://assets/models/skybox.glb" id="9_q3kbq"]
 [ext_resource type="PackedScene" uid="uid://b7yf05c11udf8" path="res://assets/models/terrain.glb" id="10_7622u"]
-[ext_resource type="PackedScene" path="res://scenes/effect_fish_group.tscn" id="10_eyq25"]
+[ext_resource type="PackedScene" uid="uid://cv50xtclr5nc" path="res://scenes/effect_fish_group.tscn" id="10_eyq25"]
 [ext_resource type="PackedScene" uid="uid://c7ci2xwrrtvfu" path="res://assets/models/tree_example.glb" id="11_agitd"]
 [ext_resource type="PackedScene" uid="uid://djvd3tt5mnrmm" path="res://assets/models/tree_backdrop.glb" id="11_jvwm1"]
 [ext_resource type="PackedScene" uid="uid://jvgko40t8b6x" path="res://assets/models/tree_variations_front.glb" id="12_cbc7j"]
@@ -256,45 +256,6 @@ transform = Transform3D(-2.5477, 0, -5.4158, 0, 5.79597, 0, 5.31745, 0, -2.59482
 
 [node name="CSGBox3D19" type="CSGBox3D" parent="blockout/Rocks"]
 transform = Transform3D(-2.5477, 0, -5.4158, 0, 5.79597, 0, 5.31745, 0, -2.59482, 64.9327, 0.484331, -88.5115)
-
-[node name="random details" type="CSGCombiner3D" parent="."]
-material_override = ExtResource("6_vwk5q")
-
-[node name="CSGCylinder3D5" type="CSGCylinder3D" parent="random details"]
-transform = Transform3D(0.0887405, 0, -0.046099, 0, 1.80473, 0, 0.046099, 0, 0.0887405, 0.778737, -0.476142, -5.32883)
-
-[node name="CSGCylinder3D6" type="CSGCylinder3D" parent="random details"]
-transform = Transform3D(0.0887405, 0, -0.046099, 0, 1.5, 0, 0.046099, 0, 0.0887405, 0.641939, -0.476142, -5.62719)
-
-[node name="CSGCylinder3D7" type="CSGCylinder3D" parent="random details"]
-transform = Transform3D(0.0883517, 0, -0.045897, 0, 1.3526, 0, 0.045897, 0, 0.0883517, 1.06224, -0.476142, -5.78372)
-
-[node name="CSGCylinder3D8" type="CSGCylinder3D" parent="random details"]
-transform = Transform3D(0.0887405, 0, -0.046099, 0, 1.15361, 0, 0.046099, 0, 0.0887405, 1.00297, -0.476143, -5.41807)
-
-[node name="CSGCylinder3D13" type="CSGCylinder3D" parent="random details"]
-transform = Transform3D(0.0924493, 0, 0.0381199, 0, 1.80473, 0, -0.0381199, 0, 0.0924493, 6.79864, -0.476142, -8.21303)
-
-[node name="CSGCylinder3D14" type="CSGCylinder3D" parent="random details"]
-transform = Transform3D(0.0924493, 0, 0.0381199, 0, 1.5, 0, -0.0381199, 0, 0.0924493, 6.48237, -0.476142, -8.3008)
-
-[node name="CSGCylinder3D15" type="CSGCylinder3D" parent="random details"]
-transform = Transform3D(0.0920442, 0, 0.0379529, 0, 1.3526, 0, -0.0379529, 0, 0.0920442, 6.63366, -0.476142, -8.72301)
-
-[node name="CSGCylinder3D16" type="CSGCylinder3D" parent="random details"]
-transform = Transform3D(0.0924493, 0, 0.03812, 0, 1.15361, 0, -0.03812, 0, 0.0924493, 6.87497, -0.476143, -8.44198)
-
-[node name="CSGCylinder3D17" type="CSGCylinder3D" parent="random details"]
-transform = Transform3D(0.0924493, 0, 0.0381199, 0, 1.80473, 0, -0.0381199, 0, 0.0924493, -4.04853, -0.476142, 12.3955)
-
-[node name="CSGCylinder3D18" type="CSGCylinder3D" parent="random details"]
-transform = Transform3D(0.0924493, 0, 0.0381199, 0, 1.5, 0, -0.0381199, 0, 0.0924493, -4.3648, -0.476142, 12.3078)
-
-[node name="CSGCylinder3D19" type="CSGCylinder3D" parent="random details"]
-transform = Transform3D(0.0920442, 0, 0.0379529, 0, 1.3526, 0, -0.0379529, 0, 0.0920442, -4.21351, -0.476142, 11.8856)
-
-[node name="CSGCylinder3D20" type="CSGCylinder3D" parent="random details"]
-transform = Transform3D(0.0924493, 0, 0.03812, 0, 1.15361, 0, -0.03812, 0, 0.0924493, -3.97219, -0.476143, 12.1666)
 
 [node name="tree_backdrop" parent="." instance=ExtResource("11_jvwm1")]
 
@@ -885,6 +846,51 @@ transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -3.84917, -0.834969, 2.
 
 [node name="bamboo_shoot3" parent="Bamboo Group" instance=ExtResource("16_qngus")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -3.58394, -0.626778, 3.06825)
+
+[node name="bamboo_shoot7" parent="Bamboo Group" instance=ExtResource("16_qngus")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.436782, -0.674706, -6.13543)
+
+[node name="bamboo_shoot8" parent="Bamboo Group" instance=ExtResource("16_qngus")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.278082, -0.834969, -5.941)
+
+[node name="bamboo_shoot9" parent="Bamboo Group" instance=ExtResource("16_qngus")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.543312, -0.626778, -5.76438)
+
+[node name="bamboo_shoot10" parent="Bamboo Group" instance=ExtResource("16_qngus")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 6.36052, -0.674706, -8.95508)
+
+[node name="bamboo_shoot11" parent="Bamboo Group" instance=ExtResource("16_qngus")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 6.20182, -0.834969, -8.76065)
+
+[node name="bamboo_shoot12" parent="Bamboo Group" instance=ExtResource("16_qngus")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 6.46705, -0.626778, -8.58403)
+
+[node name="bamboo_shoot13" parent="Bamboo Group" instance=ExtResource("16_qngus")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -4.13123, -0.674706, 12.0049)
+
+[node name="bamboo_shoot14" parent="Bamboo Group" instance=ExtResource("16_qngus")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -4.28993, -0.834969, 12.1993)
+
+[node name="bamboo_shoot15" parent="Bamboo Group" instance=ExtResource("16_qngus")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -4.0247, -0.626778, 12.3759)
+
+[node name="bamboo_shoot16" parent="Bamboo Group" instance=ExtResource("16_qngus")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -17.115, -0.674706, 1.53126)
+
+[node name="bamboo_shoot17" parent="Bamboo Group" instance=ExtResource("16_qngus")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -17.2737, -0.834969, 1.7257)
+
+[node name="bamboo_shoot18" parent="Bamboo Group" instance=ExtResource("16_qngus")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -17.0085, -0.626778, 1.90231)
+
+[node name="bamboo_shoot19" parent="Bamboo Group" instance=ExtResource("16_qngus")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 13.3266, -0.674706, 4.82292)
+
+[node name="bamboo_shoot20" parent="Bamboo Group" instance=ExtResource("16_qngus")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 13.1679, -0.834969, 5.01735)
+
+[node name="bamboo_shoot21" parent="Bamboo Group" instance=ExtResource("16_qngus")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 13.4332, -0.626778, 5.19397)
 
 [node name="bamboo_shoot4" parent="Bamboo Group" instance=ExtResource("16_qngus")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 2.89053, -0.674706, 3.72236)
