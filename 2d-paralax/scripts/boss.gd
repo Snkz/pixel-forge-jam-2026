@@ -86,11 +86,13 @@ func spawn_urchin(player: Node2D) -> void:
 	if (rando):
 		urchin.global_position = behind_boss_markerA.global_position
 		urchin.setup_attack(reentry_markerA.global_position, player, camera_3d, urchin_3d)
+		boss_3d.play("urchin_right")
 	else:
 		urchin.global_position = behind_boss_markerB.global_position
 		urchin.setup_attack(reentry_markerB.global_position, player, camera_3d, urchin_3d)
+		boss_3d.play("urchin_left")
 
-	boss_3d.play("urchin")
+
 
 func _on_urchin_timer_timeout() -> void:
 	if is_trapped:

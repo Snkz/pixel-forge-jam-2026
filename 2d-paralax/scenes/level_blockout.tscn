@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://cbiosbxo7t0vj"]
+[gd_scene load_steps=16 format=3 uid="uid://cbiosbxo7t0vj"]
 
 [ext_resource type="PackedScene" uid="uid://dma1kws4rvkqf" path="res://scenes/water_plane.tscn" id="2_gd2ro"]
 [ext_resource type="Material" uid="uid://b8gdhbo1hx2re" path="res://assets/materials/blockout_Mountain.material" id="4_edr2g"]
@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://bk7rioqsetpia" path="res://assets/models/mountains.glb" id="8_quwoo"]
 [ext_resource type="PackedScene" uid="uid://bbdi4gmk3uw7b" path="res://assets/models/skybox.glb" id="9_q3kbq"]
 [ext_resource type="PackedScene" uid="uid://b7yf05c11udf8" path="res://assets/models/terrain.glb" id="10_7622u"]
-[ext_resource type="PackedScene" uid="uid://cv50xtclr5nc" path="res://scenes/effect_fish_group.tscn" id="10_eyq25"]
+[ext_resource type="PackedScene" path="res://scenes/effect_fish_group.tscn" id="10_eyq25"]
 [ext_resource type="PackedScene" uid="uid://c7ci2xwrrtvfu" path="res://assets/models/tree_example.glb" id="11_agitd"]
 [ext_resource type="PackedScene" uid="uid://djvd3tt5mnrmm" path="res://assets/models/tree_backdrop.glb" id="11_jvwm1"]
 [ext_resource type="PackedScene" uid="uid://jvgko40t8b6x" path="res://assets/models/tree_variations_front.glb" id="12_cbc7j"]
@@ -494,6 +494,7 @@ transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0
 light_color = Color(0.899664, 0.864517, 0.949432, 1)
 light_energy = 0.353
 shadow_enabled = true
+
 [node name="Tree line West" type="Node3D" parent="."]
 transform = Transform3D(0.451688, 0, 0.892176, 0, 1, 0, 0.892176, 0, -0.451688, 0, 0, 0)
 
