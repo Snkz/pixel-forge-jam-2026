@@ -5,8 +5,8 @@ extends Area2D
 @export var windup_time: float = 0.1
 @export var canon_duration: float = 0.1
 @export var lifetime: float = 10.0
-@export var start_distance: float = 2.0 
-@export var end_distance: float = 4.0
+@export var start_distance: float = 1.0 
+@export var end_distance: float = 5.0
 @export var arc_height: float = 150.0
 var base_position = Vector2.ZERO
 var total_trip_distance: float = 1.0
