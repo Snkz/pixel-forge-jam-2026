@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://d332nekns1lcg"]
+[gd_scene load_steps=18 format=3 uid="uid://d332nekns1lcg"]
 
 [ext_resource type="Script" path="res://scripts/ready.gd" id="2_pd2do"]
 [ext_resource type="Texture2D" uid="uid://c1qsnl1mblbeq" path="res://assets/start screen/text_box.png" id="3_g55s6"]
@@ -11,6 +11,9 @@
 [ext_resource type="FontFile" uid="uid://dbcp2y4mulx5k" path="res://assets/Pixelify_Sans/PixelifySans-VariableFont_wght.ttf" id="6_tsfyj"]
 [ext_resource type="Texture2D" uid="uid://dvvw82xtb63o1" path="res://assets/start screen/dial/start_screen_dial1.png" id="7_mttey"]
 [ext_resource type="Texture2D" uid="uid://b8nviafu7smuy" path="res://assets/start screen/dial/start_screen_dial.png" id="8_yyppf"]
+[ext_resource type="Texture2D" uid="uid://crqhie47gfg6d" path="res://assets/sprites/pearl_test_red.png" id="12_ofqww"]
+[ext_resource type="Texture2D" uid="uid://dgkq6a50ydxfy" path="res://assets/sprites/pearl_test_2.png" id="13_xs7hi"]
+[ext_resource type="Texture2D" uid="uid://e7w0jw5nes0c" path="res://assets/sprites/pearl_test_gold.png" id="14_pjb0e"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_imkyq"]
 animations = [{
@@ -24,20 +27,6 @@ animations = [{
 "name": &"start",
 "speed": 5.0
 }]
-
-[sub_resource type="SystemFont" id="SystemFont_1wm0i"]
-font_italic = true
-subpixel_positioning = 0
-
-[sub_resource type="LabelSettings" id="LabelSettings_ghnjd"]
-line_spacing = 0.0
-font = SubResource("SystemFont_1wm0i")
-font_size = 24
-outline_size = 4
-outline_color = Color(0, 0, 0, 1)
-shadow_size = 10
-shadow_color = Color(0.104686, 5.01041e-05, 0.367052, 0)
-shadow_offset = Vector2(10, 1)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_cnv7e"]
 animations = [{
@@ -97,26 +86,17 @@ script = ExtResource("2_pd2do")
 [node name="Timer" type="Timer" parent="."]
 one_shot = true
 
-[node name="Label" type="Label" parent="."]
+[node name="Intro" type="Node2D" parent="."]
 visible = false
-offset_left = -870.0
-offset_top = 3390.0
-offset_right = -668.0
-offset_bottom = 3424.0
-scale = Vector2(10, 10)
-text = "Wait and Touch/Shift"
-label_settings = SubResource("LabelSettings_ghnjd")
 
-[node name="Node2D" type="Node2D" parent="."]
-
-[node name="Bobber" type="AnimatedSprite2D" parent="Node2D"]
+[node name="Bobber" type="AnimatedSprite2D" parent="Intro"]
 texture_filter = 1
 scale = Vector2(20, 20)
 sprite_frames = SubResource("SpriteFrames_cnv7e")
 autoplay = "default"
 frame_progress = 0.228073
 
-[node name="SpeedDial" type="AnimatedSprite2D" parent="Node2D"]
+[node name="SpeedDial" type="AnimatedSprite2D" parent="Intro"]
 texture_filter = 1
 position = Vector2(3900, -2700)
 scale = Vector2(15, 15)
@@ -124,25 +104,25 @@ sprite_frames = SubResource("SpriteFrames_7b8bl")
 autoplay = "default"
 frame_progress = 0.479799
 
-[node name="BaitIcon" type="Sprite2D" parent="Node2D"]
+[node name="BaitIcon" type="Sprite2D" parent="Intro"]
 texture_filter = 1
 position = Vector2(-3900, -2700)
 scale = Vector2(10, 10)
 texture = ExtResource("5_wjvhf")
 
-[node name="SpeedTextbox" type="Sprite2D" parent="Node2D"]
+[node name="SpeedTextbox" type="Sprite2D" parent="Intro"]
 texture_filter = 1
 position = Vector2(2700, -3000)
 scale = Vector2(11.65, 6.575)
 texture = ExtResource("3_g55s6")
 
-[node name="BiatTextbox" type="Sprite2D" parent="Node2D"]
+[node name="BiatTextbox" type="Sprite2D" parent="Intro"]
 texture_filter = 1
 position = Vector2(-2700, -3000)
 scale = Vector2(11.65, 6.575)
 texture = ExtResource("3_g55s6")
 
-[node name="Button" type="Button" parent="Node2D"]
+[node name="Button" type="Button" parent="Intro"]
 offset_left = -1560.0
 offset_top = 780.0
 offset_right = 1640.0
@@ -152,15 +132,36 @@ theme_override_font_sizes/font_size = 400
 text = "Cast your line!"
 flat = true
 
-[node name="Sprite2D" type="Sprite2D" parent="Node2D/Button"]
+[node name="Sprite2D" type="Sprite2D" parent="Intro/Button"]
 show_behind_parent = true
 texture_filter = 1
 position = Vector2(1630, 490)
 scale = Vector2(33.2, 11.35)
 texture = ExtResource("3_g55s6")
 
-[node name="test" type="Sprite2D" parent="Node2D"]
+[node name="test" type="Sprite2D" parent="Intro"]
 visible = false
 position = Vector2(1720, -550)
 scale = Vector2(20.7, 1.2)
 texture = ExtResource("3_g55s6")
+
+[node name="Game" type="Node2D" parent="."]
+visible = false
+
+[node name="Test" type="Sprite2D" parent="Game"]
+scale = Vector2(50, 50)
+texture = ExtResource("12_ofqww")
+
+[node name="Win" type="Node2D" parent="."]
+visible = false
+
+[node name="Test" type="Sprite2D" parent="Win"]
+scale = Vector2(50, 50)
+texture = ExtResource("13_xs7hi")
+
+[node name="Lose" type="Node2D" parent="."]
+visible = false
+
+[node name="Test" type="Sprite2D" parent="Lose"]
+scale = Vector2(50, 50)
+texture = ExtResource("14_pjb0e")

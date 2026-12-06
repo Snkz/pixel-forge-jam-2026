@@ -27,7 +27,6 @@ var playable_position = Vector2(0, 0)
 @export var fish_launch_position = Vector2(640, 0)
 var target_position = Vector2(0, 0)
 
-
 func _ready() -> void:
 	virtual_position = position
 	center_position = position
@@ -102,9 +101,6 @@ func _process(delta: float) -> void:
 func handle_shoot_input(delta: float) -> void:
 	if Input.is_action_just_pressed("shoot") and not is_trapped:
 		fire_at_mouse()
-		animator.play(&"attack")
-		await animator.animation_finished
-		animator.play(&"default")
 
 func fire_at_mouse() -> void:
 	var projectile = projectile_scene.instantiate()
@@ -118,13 +114,17 @@ func fire_at_mouse() -> void:
 	var projectile_3d = projectile_3d_scene.instantiate()
 	subviewport.add_child(projectile_3d)
 	get_parent().add_child(projectile)
-
+	animator.play(&"attack")
 	assert(camera_3d)
 	projectile.setup(mouse_position, camera_3d, projectile_3d)
 	is_trapped = true
 	get_parent().camera_shake.emit(0.015, 0.05)
-	await get_tree().create_timer(0.1).timeout
+	await get_tree().create_timer(0.6).timeout
 	is_trapped = false
+	var is_shooting = animator.is_playing() and animator.animation == &"attack"
+	if (is_shooting):
+		animator.play(&"default")
+
 
 func apply_canon(duration):
 	if is_fishing:

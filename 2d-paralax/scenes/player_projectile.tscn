@@ -49,6 +49,7 @@ material = SubResource("StandardMaterial3D_k0e71")
 
 [node name="player_projectile" type="AnimatedSprite3D"]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+cast_shadow = 0
 flip_v = true
 billboard = 1
 alpha_cut = 2

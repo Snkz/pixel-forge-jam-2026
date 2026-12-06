@@ -1,4 +1,4 @@
-[gd_scene load_steps=56 format=3 uid="uid://drmd7uhajtg3d"]
+[gd_scene load_steps=54 format=3 uid="uid://drmd7uhajtg3d"]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_wdrl1"]
 [ext_resource type="Texture2D" uid="uid://2xm6ox8nanlv" path="res://assets/texture/sea_floor_tile.png" id="2_0f4qm"]
@@ -49,15 +49,25 @@
 [ext_resource type="PackedScene" uid="uid://bklv5iojnmflb" path="res://scenes/net_3d.tscn" id="45_ld52i"]
 [ext_resource type="PackedScene" uid="uid://dgb3xixvawwtm" path="res://scenes/enemy_urchin.tscn" id="46_ne6wv"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ijsq6"]
-
-[sub_resource type="Sky" id="Sky_kmjb7"]
-sky_material = SubResource("ProceduralSkyMaterial_ijsq6")
-
-[sub_resource type="Environment" id="Environment_f740i"]
-background_mode = 1
-background_color = Color(0.605654, 0.709577, 0.844887, 1)
-sky = SubResource("Sky_kmjb7")
+[sub_resource type="Environment" id="Environment_w1gc4"]
+ambient_light_source = 2
+ambient_light_color = Color(0.546978, 0.536238, 0.700327, 1)
+ambient_light_energy = 1.79
+tonemap_mode = 2
+tonemap_exposure = 0.81
+tonemap_white = 1.16
+ssao_radius = 0.75
+glow_intensity = 1.64
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.52947, 0.795565, 0.928471, 1)
+fog_density = 1.0
+fog_depth_curve = 0.784584
+fog_depth_begin = 25.0
+fog_depth_end = 473.2
+adjustment_enabled = true
+adjustment_contrast = 1.15
+adjustment_saturation = 1.05
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_atylg"]
 albedo_texture = ExtResource("2_0f4qm")
@@ -90,7 +100,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("16_yated")
 }],
-"loop": false,
+"loop": true,
 "name": &"attack",
 "speed": 24.0
 }, {
@@ -199,8 +209,8 @@ render_target_update_mode = 4
 
 [node name="Background3D" type="Node3D" parent="Background/SubViewportContainer/SubViewport"]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="Background/SubViewportContainer/SubViewport/Background3D"]
-environment = SubResource("Environment_f740i")
+[node name="WorldEnvironment2" type="WorldEnvironment" parent="Background/SubViewportContainer/SubViewport/Background3D"]
+environment = SubResource("Environment_w1gc4")
 
 [node name="Camera3D" type="Camera3D" parent="Background/SubViewportContainer/SubViewport/Background3D"]
 transform = Transform3D(1, 0, 0, 0, 0.882948, 0.469472, 0, -0.469472, 0.882948, 0, 4.5, 8)
@@ -271,7 +281,7 @@ fish_launch_position = Vector2(640, -640)
 texture_filter = 5
 scale = Vector2(40, 40)
 sprite_frames = SubResource("SpriteFrames_myjvr")
-animation = &"hurt"
+animation = &"attack"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Character"]
 shape = SubResource("CapsuleShape2D_fkfav")

@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://b06f4c2hkypyw"]
+
+[ext_resource type="PackedScene" uid="uid://b6s35c3bmpl7x" path="res://assets/models/tree_variations_palm_a.glb" id="1_lpve2"]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="tree_variations_palm_a" parent="." instance=ExtResource("1_lpve2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0484345, 0, 0.359928)
