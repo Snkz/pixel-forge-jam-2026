@@ -47,11 +47,11 @@ func _ready() -> void:
 	target_position = boss_3d.position
 	start_position = target_position
 	
-func levelstart(level):
+func levelstart(v):
 	boss_3d.play("idle")
 	is_trapped = false
 	hit_count = 0
-	level = level
+	level = v
 	special_attack = false
 	$SpawnTimer.start()
 	$WebTimer.start()
@@ -144,6 +144,7 @@ func spawn_web(player: Node2D) -> void:
 	var target_position = player.global_position
 	var offset = Vector2(1.0, 0.0) * movement_axis * 700;
 	
+	boss_3d.play("net_throw")
 	web.launch(web_marker.global_position, target_position, player, camera_3d, web_3d, offset)
 
 func _on_web_timer_timeout() -> void:
@@ -156,7 +157,6 @@ func _on_web_timer_timeout() -> void:
 		spawn_web(player)
 		await get_tree().create_timer(special_attack_cooldown).timeout
 		special_attack = false
-
 
 var canon: Node2D = null
 enum ShotType { Normal, Fast, Hell, Track }
@@ -173,9 +173,12 @@ func spawn_canon(shot_type: ShotType, player: Node2D) -> void:
 	var shot_state = randi_range(0, ShotType.size() - 1)
 	var movement_axis = Input.get_axis("left", "right")
 	var target_position = player.global_position
-	var offset = Vector2(1.0, 0.25) * movement_axis * 0.5 * randf_range(-0.1, 0.1)
+	var offset = Vector2(0.0, 0.0)
 	if (level < 1):
 		shot_state = ShotType.Normal
+
+	if (shot_state != ShotType.Fast):
+		offset = Vector2(1.0, 0.25) * movement_axis * randf_range(-0.15, 0.15)
 
 	if (shot_state == ShotType.Track):
 		if (level < 2):

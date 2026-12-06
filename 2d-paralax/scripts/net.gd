@@ -1,7 +1,7 @@
 extends Area2D
 @onready var screen_notifier: VisibleOnScreenNotifier2D = $VisibleOnScreenNotifier2D
 @export var speed: float = 300.0
-@export var windup_time: float = 1
+@export var windup_time: float = 0.5
 @export var trap_duration: float = 2.0
 @export var lifetime: float = 8.0
 
@@ -39,16 +39,17 @@ func launch(start_pos, target_pos, player, cam_3d, mesh_3d, offset) -> void:
 	target_position = target_pos + offset
 	target_position.y += 10
 	target_player = player
-	target_virtual_position = player.virtual_position + offset
 	camera_3d = cam_3d
 	visual_3d = mesh_3d
 	visual_3d.hide()
 	visual_3d.rotate_object_local(Vector3(1,0,0), PI/2.0)
-
+	visible = false
+	await get_tree().create_timer(0.4).timeout
 	visible = true
 	base_position = start_pos
 
 	total_trip_distance = max(base_position.distance_to(target_position), 1.0)
+	target_virtual_position = player.virtual_position + offset
 
 	if windup_time > 0.0:
 		await get_tree().create_timer(windup_time).timeout
