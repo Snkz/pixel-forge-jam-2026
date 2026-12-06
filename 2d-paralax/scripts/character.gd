@@ -23,6 +23,7 @@ var is_grounded = true
 var is_trapped = true
 var is_fishing = false
 var is_shooting = false
+var is_caught = false
 var playable_position = Vector2(0, 0)
 var playable_scale = Vector2(0, 0)
 @export var fish_position = Vector2(640, 1000)
@@ -78,9 +79,11 @@ func prelevel():
 	position = fish_position
 	is_fishing = true
 	visible = false
+	is_caught = false
 	is_trapped = true
 	is_shooting = false
 	is_automoving = false
+	is_caught = false
 	scale = playable_scale
 
 func nextlevel():
@@ -138,9 +141,13 @@ func handle_movement_input(delta, actionable) -> void:
 	if not actionable:
 		return
 
+	var s = speed
+	if (is_caught):
+		s = s * 0.25
+
 	movement_axis = Input.get_axis("left", "right")
-	virtual_position.x += movement_axis * speed * delta
-	position.x += movement_axis * speed * delta;
+	virtual_position.x += movement_axis * s * delta
+	position.x += movement_axis * s * delta;
 	position.x = min(position.x, center_position.x + max_distance_from_center)
 	position.x = max(position.x, center_position.x - max_distance_from_center)
 
@@ -192,11 +199,11 @@ func apply_canon(duration):
 	on_damage(duration)
 
 
-func apply_net_trap(trap_duration):
-	if is_fishing:
-		return
-	
-	on_damage(trap_duration)
+func apply_net_trap():
+	is_caught = true
+
+func free_net_trap():
+	is_caught = false
 
 func apply_spawn_hit(spawn_duration):
 	if is_fishing:
@@ -213,11 +220,11 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func handle_jump_input(delta, actionable) -> void:
-	if Input.is_action_just_pressed("jump") and is_grounded and actionable:
+	if Input.is_action_just_pressed("jump") and is_grounded and actionable and not is_caught:
 		y_velocity = jump_force
 		is_grounded = false
 
-	if Input.is_action_just_released("jump") and y_velocity > 0.0 and actionable:
+	if Input.is_action_just_released("jump") and y_velocity > 0.0 and actionable and not is_caught:
 		y_velocity *= 0.5
 	
 	if actionable and not is_grounded and animator.is_playing() and animator.animation == &"run":

@@ -25,6 +25,8 @@ var camera_3d: Camera3D
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
+	body_exited.connect(_on_body_exited)
+
 	screen_notifier.screen_exited.connect(_on_screen_exited)
 	starting_scale = scale
 	$AnimatedSprite2D.play(&"windup")
@@ -43,8 +45,6 @@ func launch(start_pos, target_pos, player, cam_3d, mesh_3d, offset) -> void:
 	visual_3d = mesh_3d
 	visual_3d.hide()
 	visual_3d.rotate_object_local(Vector3(1,0,0), PI/2.0)
-	visible = false
-	await get_tree().create_timer(0.4).timeout
 	visible = true
 	base_position = start_pos
 
@@ -111,14 +111,19 @@ func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
 		has_hit = true
 		visual_3d.play("death")
-		set_deferred("monitoring", false)
 		if body.has_method("apply_net_trap"):
-			body.apply_net_trap(trap_duration)
+			body.apply_net_trap()
 
-		await get_tree().create_timer(trap_duration).timeout
-		if is_instance_valid(self):
-			destroy_projectile()
 
+func _on_body_exited(body) -> void:
+	if (not has_hit):
+		return
+
+	if body.is_in_group("player"):
+		has_hit = false
+		visual_3d.play("move")
+		if body.has_method("free_net_trap"):
+			body.free_net_trap()
 
 func update_3d_visual():
 	var prev_pos = visual_3d.global_position

@@ -27,7 +27,6 @@ var special_attack = false;
 var target_position = Vector3(0.0, 0.0, 0.0)
 var start_position = Vector3(0.0, 0.0, 0.0)
 
-
 signal bossnextstage()
 
 func _ready() -> void:
@@ -72,7 +71,7 @@ func _on_nextlevel(level):
 	levelstart(level)
 
 func _on_fishstart(wait):
-	boss_3d.play("attack")
+	boss_3d.play("rage")
 
 func _on_fishfight(wait):
 	boss_3d.play("rage")
