@@ -47,17 +47,21 @@ func _ready() -> void:
 	target_position = boss_3d.position
 	start_position = target_position
 	
-func levelstart(level):
+func levelstart(v):
 	boss_3d.play("idle")
 	is_trapped = false
 	hit_count = 0
-	level = level
+	level = v
 	special_attack = false
 	$SpawnTimer.start()
 	$WebTimer.start()
 	$CanonTimer.start()
 	target_position = start_position
 	boss_3d.modulate = Color(1.0, 1.0 - level * 0.15, 1.0 - level * 0.15)
+	$CanonTimer.wait_time = 1 - level * 0.1
+	$WebTimer.wait_time = 2.5 - level * 0.1
+	if (level < 1):
+		$SpawnTimer.stop();
 
 func _on_bosswins():
 	clear_boss()
@@ -140,6 +144,7 @@ func spawn_web(player: Node2D) -> void:
 	var target_position = player.global_position
 	var offset = Vector2(1.0, 0.0) * movement_axis * 700;
 	
+	boss_3d.play("net_throw")
 	web.launch(web_marker.global_position, target_position, player, camera_3d, web_3d, offset)
 
 func _on_web_timer_timeout() -> void:
@@ -153,9 +158,8 @@ func _on_web_timer_timeout() -> void:
 		await get_tree().create_timer(special_attack_cooldown).timeout
 		special_attack = false
 
-
 var canon: Node2D = null
-enum ShotType { Normal, Fast, Hell }
+enum ShotType { Normal, Fast, Hell, Track }
 func spawn_canon(shot_type: ShotType, player: Node2D) -> void:
 	if (special_attack):
 		return
@@ -168,9 +172,22 @@ func spawn_canon(shot_type: ShotType, player: Node2D) -> void:
 	
 	var shot_state = randi_range(0, ShotType.size() - 1)
 	var movement_axis = Input.get_axis("left", "right")
-	var target_position = player.global_position + Vector2(1.0, 0.25) * movement_axis * randi_range(-4, 4)
+	var target_position = player.global_position
+	var offset = Vector2(0.0, 0.0)
+	if (level < 1):
+		shot_state = ShotType.Normal
 
-	canon.launch(shot_state, canon_marker.global_position, target_position, player, camera_3d, projectile_3d)
+	if (shot_state != ShotType.Fast):
+		offset = Vector2(1.0, 0.25) * movement_axis * randf_range(-0.15, 0.15)
+
+	if (shot_state == ShotType.Track):
+		if (level < 2):
+			shot_state = ShotType.Hell
+		else:	
+			offset = Vector2(1.0, 0.0) * movement_axis * 2;
+
+	canon.launch(shot_state, canon_marker.global_position, target_position, player, camera_3d, projectile_3d, offset)
+
 
 func _on_canon_timer_timeout() -> void:
 	if is_trapped:

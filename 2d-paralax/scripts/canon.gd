@@ -20,6 +20,7 @@ var distance_traveled = 0.0
 var starting_scale = 1
 var direction = Vector2.ZERO
 var max_distance = 1000.0
+var target_offset = Vector2.ZERO
 
 
 var visual_3d: Node3D
@@ -35,23 +36,24 @@ func _ready() -> void:
 func _on_screen_exited() -> void:
 	destroy_projectile()
 	
-enum ShotType { Normal, Fast, Hell }
-func launch(shot_type, start_pos, target_pos, player, cam_3d, mesh_3d) -> void:
-	
+enum ShotType { Normal, Fast, Hell, Track}
+func launch(shot_type, start_pos, target_pos, player, cam_3d, mesh_3d, offset) -> void:
+	target_offset = offset
 	camera_3d = cam_3d
 	visual_3d = mesh_3d
 	global_position = start_pos
 	base_position = start_pos
 	target_player = player
-	target_virtual_position = player.virtual_position
-	var target_world_position = get_canvas_transform().affine_inverse() * target_pos
+	target_virtual_position = player.virtual_position + offset
+	target_position = target_pos + offset
+
+	var target_world_position = get_canvas_transform().affine_inverse() * target_position
 	max_distance = global_position.distance_to(target_world_position)
 	update_3d_visual()
 
 	if windup_time > 0.0:
 		await get_tree().create_timer(windup_time).timeout
 
-	target_position = player.global_position
 	target_position.y += 300
 	total_trip_distance = max(base_position.distance_to(target_position), 1.0)
 	direction = global_position.direction_to(target_position)
@@ -62,6 +64,9 @@ func launch(shot_type, start_pos, target_pos, player, cam_3d, mesh_3d) -> void:
 			arc_height = 100.0
 		ShotType.Hell:
 			arc_height = 500.0 
+		ShotType.Track:
+			arc_height = 200.0 
+			visual_3d.play("special")
 
 	if is_instance_valid(self):
 		is_moving = true
@@ -83,8 +88,8 @@ func _physics_process(delta: float) -> void:
 		var virtual_position = target_player.virtual_position - target_virtual_position
 		if has_woundup:
 			base_position.x -= virtual_position.x * (1.0 / 0.38)
-			target_position.x -= virtual_position.x * (1.0 / 0.38)
-			target_virtual_position = target_player.virtual_position
+			target_position.x -= virtual_position.x * (1.0 / 0.38) 
+			target_virtual_position = target_player.virtual_position + target_offset
 
 	if is_moving:
 		distance_traveled += speed * delta
