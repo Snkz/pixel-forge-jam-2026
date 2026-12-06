@@ -19,10 +19,8 @@ var current_depth = 0
 var max_distance = 1200
 var arc_height = 280
 
-
 var visual_3d: Node3D
 var camera_3d: Camera3D
-
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
@@ -63,7 +61,6 @@ func launch(start_pos, target_pos, player, cam_3d, mesh_3d) -> void:
 
 	$AnimatedSprite2D.play(&"move")
 
-
 func _start_lifetime_timer() -> void:
 	await get_tree().create_timer(lifetime).timeout
 	if is_instance_valid(self) and not has_hit:
@@ -97,7 +94,6 @@ func _physics_process(delta: float) -> void:
 		visual_3d.play("move")
 		visual_3d.pinch(false)
 
-		
 	update_3d_visual()
 	
 func _on_body_entered(body: Node2D) -> void:

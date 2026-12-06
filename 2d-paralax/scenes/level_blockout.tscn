@@ -1,4 +1,5 @@
-[gd_scene load_steps=19 format=3 uid="uid://cbiosbxo7t0vj"]
+
+[gd_scene load_steps=21 format=3 uid="uid://cbiosbxo7t0vj"]
 
 [ext_resource type="PackedScene" uid="uid://dma1kws4rvkqf" path="res://scenes/water_plane.tscn" id="2_gd2ro"]
 [ext_resource type="Material" uid="uid://b8gdhbo1hx2re" path="res://assets/materials/blockout_Mountain.material" id="4_edr2g"]
@@ -16,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://b6s35c3bmpl7x" path="res://assets/models/tree_variations_palm_a.glb" id="14_jccmk"]
 [ext_resource type="ArrayMesh" uid="uid://tjhakd8qklrh" path="res://assets/models/fish/fish_group_02.mesh" id="15_40wu0"]
 [ext_resource type="PackedScene" uid="uid://bose2yxfrenys" path="res://assets/models/bamboo_shoot.glb" id="16_qngus"]
+[ext_resource type="PackedScene" uid="uid://dyukkbw20bbew" path="res://assets/models/tree_variations_palm_b.glb" id="16_huwqj"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_olouf"]
 radial_segments = 12
@@ -893,3 +895,5 @@ transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 2.73182, -0.834969, 3.9
 
 [node name="bamboo_shoot6" parent="Bamboo Group" instance=ExtResource("16_qngus")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 2.99705, -0.626778, 4.0934)
+[node name="tree_variations_palm_b" parent="." instance=ExtResource("16_huwqj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 92.0083, 0, -8.87337)

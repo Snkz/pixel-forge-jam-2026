@@ -3,20 +3,20 @@ signal gamestart()
 signal gameover(duration)
 signal nextlevel(level)
 signal fishstart(wait)
+signal fishfight(wait)
 
 var game_started = true
 var start_tick = -1
 var level = 0
 
 func _ready() -> void:
-	self.play(&"start")
-	get_parent().get_node("Boss").connect("bossnextstage", _on_bossnextstage)
-	await get_tree().create_timer(1.5).timeout
-	game_started = false
 	$Intro.visible = true
 	$Game.visible = false
 	$Win.visible = false
 	$Lose.visible = false
+	get_parent().get_node("Boss").connect("bossnextstage", _on_bossnextstage)
+	await get_tree().create_timer(1.5).timeout
+	game_started = false
 
 func _on_timer_timeout():
 	gamestart.emit()
@@ -40,19 +40,25 @@ func _on_bossnextstage():
 		nextlevel.emit(level)
 
 func bossdied():
-	var duration = 1
-	gameover.emit(duration)
+	var duration = 4
+	gameover.emit(true, duration)
 	await get_tree().create_timer(duration).timeout
-	game_started = false
 	
 	$Intro.visible = false
 	$Game.visible = false
 	$Win.visible = true
 	$Lose.visible = false
+	await get_tree().create_timer(0.25).timeout
+	game_started = false
+
 	
 func startgame():
+	$Win.visible = false
+	$Lose.visible = false
 	var wait = 1.5
 	game_started = true
+	fishfight.emit(wait)
+	await get_tree().create_timer(wait).timeout
 	fishstart.emit(wait)
 	var timer = get_node("Timer")
 	timer.timeout.connect(_on_timer_timeout)
@@ -65,8 +71,6 @@ func startgame():
 	$Lose.visible = false
 	await get_tree().create_timer(2).timeout
 	$Game.visible = true
-
-	
 
 func _unhandled_input(event):
 	if event is InputEventKey or event is InputEventMouseButton:

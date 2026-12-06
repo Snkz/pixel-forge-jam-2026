@@ -1,19 +1,22 @@
-[gd_scene load_steps=18 format=3 uid="uid://d332nekns1lcg"]
+[gd_scene load_steps=21 format=3 uid="uid://d332nekns1lcg"]
 
 [ext_resource type="Script" path="res://scripts/ready.gd" id="2_pd2do"]
 [ext_resource type="Texture2D" uid="uid://c1qsnl1mblbeq" path="res://assets/start screen/text_box.png" id="3_g55s6"]
 [ext_resource type="Texture2D" uid="uid://b2wr7rntaqgwm" path="res://assets/start screen/start_screen_bobber1.png" id="3_q2wib"]
 [ext_resource type="Texture2D" uid="uid://1e3uo040vtar" path="res://assets/start screen/start_screen_bobber.png" id="4_62b3n"]
-[ext_resource type="Texture2D" uid="uid://dogsv4ofvyvjt" path="res://assets/start screen/dial/start_screen_dial2.png" id="4_pitby"]
-[ext_resource type="Texture2D" uid="uid://7alknscormwo" path="res://assets/start screen/dial/start_screen_dial3.png" id="5_d6jmm"]
-[ext_resource type="Texture2D" uid="uid://h85pllpu2y4y" path="res://assets/start screen/start_screen_bait.png" id="5_wjvhf"]
-[ext_resource type="Texture2D" uid="uid://b4d1sn6wj1s6u" path="res://assets/start screen/dial/start_screen_dial4.png" id="6_pvf83"]
+[ext_resource type="Texture2D" uid="uid://cmpw8x473gewx" path="res://assets/dial animation/dial4.png" id="4_jkq5l"]
+[ext_resource type="Texture2D" uid="uid://4niwoq4jkamc" path="res://assets/dial animation/dial2.png" id="5_kub7w"]
+[ext_resource type="Texture2D" uid="uid://b5yf144d434wr" path="res://assets/dial animation/dial1.png" id="6_22yu0"]
 [ext_resource type="FontFile" uid="uid://dbcp2y4mulx5k" path="res://assets/Pixelify_Sans/PixelifySans-VariableFont_wght.ttf" id="6_tsfyj"]
-[ext_resource type="Texture2D" uid="uid://dvvw82xtb63o1" path="res://assets/start screen/dial/start_screen_dial1.png" id="7_mttey"]
-[ext_resource type="Texture2D" uid="uid://b8nviafu7smuy" path="res://assets/start screen/dial/start_screen_dial.png" id="8_yyppf"]
+[ext_resource type="Texture2D" uid="uid://cxni3fwaw7ms" path="res://assets/dial animation/dial3.png" id="7_28rp8"]
+[ext_resource type="Texture2D" uid="uid://b7i37r66ofeqi" path="res://assets/dial animation/dial5.png" id="8_kssd5"]
+[ext_resource type="Texture2D" uid="uid://c6w1ld5eomsuw" path="res://assets/dial animation/dial6.png" id="9_q2thy"]
+[ext_resource type="Texture2D" uid="uid://d26nxlwwl5ep0" path="res://assets/dial animation/dial7.png" id="10_3rvu2"]
+[ext_resource type="Texture2D" uid="uid://b6rif5t7rn37f" path="res://assets/tacklebox.png" id="11_h425k"]
 [ext_resource type="Texture2D" uid="uid://crqhie47gfg6d" path="res://assets/sprites/pearl_test_red.png" id="12_ofqww"]
 [ext_resource type="Texture2D" uid="uid://dgkq6a50ydxfy" path="res://assets/sprites/pearl_test_2.png" id="13_xs7hi"]
 [ext_resource type="Texture2D" uid="uid://e7w0jw5nes0c" path="res://assets/sprites/pearl_test_gold.png" id="14_pjb0e"]
+[ext_resource type="Texture2D" uid="uid://b4d7s28dppswj" path="res://assets/dial animation/bossmad_1.png" id="15_c232f"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_imkyq"]
 animations = [{
@@ -46,31 +49,37 @@ animations = [{
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("4_pitby")
+"texture": ExtResource("4_jkq5l")
 }, {
 "duration": 1.0,
-"texture": ExtResource("5_d6jmm")
+"texture": ExtResource("5_kub7w")
 }, {
 "duration": 1.0,
-"texture": ExtResource("6_pvf83")
+"texture": ExtResource("6_22yu0")
 }, {
 "duration": 1.0,
-"texture": ExtResource("5_d6jmm")
+"texture": ExtResource("5_kub7w")
 }, {
 "duration": 1.0,
-"texture": ExtResource("4_pitby")
+"texture": ExtResource("7_28rp8")
 }, {
 "duration": 1.0,
-"texture": ExtResource("7_mttey")
+"texture": ExtResource("4_jkq5l")
 }, {
 "duration": 1.0,
-"texture": ExtResource("8_yyppf")
+"texture": ExtResource("8_kssd5")
 }, {
 "duration": 1.0,
-"texture": ExtResource("7_mttey")
+"texture": ExtResource("9_q2thy")
 }, {
 "duration": 1.0,
-"texture": ExtResource("4_pitby")
+"texture": ExtResource("10_3rvu2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_q2thy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_kssd5")
 }],
 "loop": true,
 "name": &"default",
@@ -87,6 +96,7 @@ script = ExtResource("2_pd2do")
 one_shot = true
 
 [node name="Intro" type="Node2D" parent="."]
+visible = false
 
 [node name="Bobber" type="AnimatedSprite2D" parent="Intro"]
 texture_filter = 1
@@ -101,13 +111,13 @@ position = Vector2(3900, -2700)
 scale = Vector2(15, 15)
 sprite_frames = SubResource("SpriteFrames_7b8bl")
 autoplay = "default"
-frame_progress = 0.479799
+frame_progress = 0.397921
 
 [node name="BaitIcon" type="Sprite2D" parent="Intro"]
 texture_filter = 1
 position = Vector2(-3900, -2700)
 scale = Vector2(10, 10)
-texture = ExtResource("5_wjvhf")
+texture = ExtResource("11_h425k")
 
 [node name="SpeedTextbox" type="Sprite2D" parent="Intro"]
 texture_filter = 1
@@ -145,11 +155,22 @@ scale = Vector2(20.7, 1.2)
 texture = ExtResource("3_g55s6")
 
 [node name="Game" type="Node2D" parent="."]
-visible = false
 
 [node name="Test" type="Sprite2D" parent="Game"]
+visible = false
 scale = Vector2(50, 50)
 texture = ExtResource("12_ofqww")
+
+[node name="bossdial" type="Sprite2D" parent="Game"]
+position = Vector2(3900, -2700)
+scale = Vector2(13, 13)
+texture = ExtResource("15_c232f")
+
+[node name="BaitIcon" type="Sprite2D" parent="Game"]
+texture_filter = 1
+position = Vector2(-3900, -2700)
+scale = Vector2(10, 10)
+texture = ExtResource("11_h425k")
 
 [node name="Win" type="Node2D" parent="."]
 visible = false

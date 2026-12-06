@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b8nviafu7smuy"
-path="res://.godot/imported/start_screen_dial.png-506c6db880fd41bfb6b2f03035179786.ctex"
+uid="uid://bogr06s5vf0b7"
+path="res://.godot/imported/netwip_3.png-f5565c7ae15cbc779f3b7297b3cc683e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/start screen/dial/start_screen_dial.png"
-dest_files=["res://.godot/imported/start_screen_dial.png-506c6db880fd41bfb6b2f03035179786.ctex"]
+source_file="res://assets/netwip/netwip_3.png"
+dest_files=["res://.godot/imported/netwip_3.png-f5565c7ae15cbc779f3b7297b3cc683e.ctex"]
 
 [params]
 

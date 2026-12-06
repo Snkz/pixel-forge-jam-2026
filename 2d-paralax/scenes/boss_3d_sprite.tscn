@@ -236,5 +236,5 @@ alpha_cut = 1
 alpha_antialiasing_mode = 2
 texture_filter = 0
 sprite_frames = SubResource("SpriteFrames_kdlfo")
-animation = &"urchin_right"
+animation = &"rage"
 autoplay = "idle"
