@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b4d1sn6wj1s6u"
-path="res://.godot/imported/start_screen_dial4.png-b855e01275727fd18468b4b57494fcba.ctex"
+uid="uid://cfdicdljc3rlb"
+path="res://.godot/imported/bossmadd_3.png-2efa0d90b8b6cfa3e5d1148e2b97d35d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/start screen/dial/start_screen_dial4.png"
-dest_files=["res://.godot/imported/start_screen_dial4.png-b855e01275727fd18468b4b57494fcba.ctex"]
+source_file="res://assets/dial animation/bossmadd_3.png"
+dest_files=["res://.godot/imported/bossmadd_3.png-2efa0d90b8b6cfa3e5d1148e2b97d35d.ctex"]
 
 [params]
 

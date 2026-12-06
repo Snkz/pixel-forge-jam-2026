@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dogsv4ofvyvjt"
-path="res://.godot/imported/start_screen_dial2.png-3b37308f4dc22b787c8b1258213b3a9c.ctex"
+uid="uid://c2f0vu4qihsmh"
+path="res://.godot/imported/tacklebox_onelife.png-360ae34ab6ff416dc2b2015e14525523.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/start screen/dial/start_screen_dial2.png"
-dest_files=["res://.godot/imported/start_screen_dial2.png-3b37308f4dc22b787c8b1258213b3a9c.ctex"]
+source_file="res://assets/tacklebox_onelife.png"
+dest_files=["res://.godot/imported/tacklebox_onelife.png-360ae34ab6ff416dc2b2015e14525523.ctex"]
 
 [params]
 
