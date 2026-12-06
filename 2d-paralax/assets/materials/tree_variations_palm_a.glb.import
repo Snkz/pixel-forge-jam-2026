@@ -35,7 +35,7 @@ _subresources={
 "materials": {
 "Palm_leaf": {
 "use_external/enabled": true,
-"use_external/path": "res://assets/materials/palm_tree_leaf.material"
+"use_external/path": "res://assets/materials/MAT_test_palm.material"
 }
 }
 }
