@@ -59,9 +59,9 @@ func launch(shot_type, start_pos, target_pos, player, cam_3d, mesh_3d) -> void:
 		ShotType.Normal:
 			arc_height = 280.0
 		ShotType.Fast:
-			arc_height = 60.0
+			arc_height = 100.0
 		ShotType.Hell:
-			arc_height = 400.0 
+			arc_height = 500.0 
 
 	if is_instance_valid(self):
 		is_moving = true

@@ -335,6 +335,7 @@ wait_time = 4.0
 wait_time = 2.5
 
 [node name="CanonTimer" type="Timer" parent="Boss"]
+wait_time = 0.9
 
 [node name="CanonMarker" type="Marker2D" parent="Boss"]
 position = Vector2(0, 60)

@@ -73,7 +73,7 @@ animations = [{
 }]
 
 [node name="net_3D" type="AnimatedSprite3D" groups=["spawn"]]
-transform = Transform3D(-1.09278e-08, 0.25, -1.09278e-08, 0, -1.09278e-08, -0.25, -0.25, -1.09278e-08, 4.77671e-16, 0, 0, 0)
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)
 no_depth_test = true
 alpha_antialiasing_mode = 1
 sprite_frames = SubResource("SpriteFrames_oo700")

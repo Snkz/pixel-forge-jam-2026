@@ -43,12 +43,14 @@ func _ready() -> void:
 	get_parent().get_node("Ready").connect("gameover", _on_gameover)
 	get_parent().get_node("Ready").connect("nextlevel", _on_nextlevel)
 	get_parent().get_node("Boss").connect("bossnextstage", _on_bossnextstage)
+
 	playable_position = position
 	playable_scale = scale
 	prelevel()
 
 func _on_bossnextstage():
 	prelevel()
+	
 	
 func _on_gameover(win, duration):
 	prelevel()
@@ -93,23 +95,39 @@ func _on_gamestart():
 func _on_nextlevel(level):
 	nextlevel()	
 
-func on_damage():
-	health -= 1
+func on_damage(duration):
+	if (is_fishing or health <= 0):
+		return
+
+	print("Called health", duration)
+	animator.play(&"hurt")
+	is_trapped = true
+	health = health - 1
 	get_parent().get_node("Ready").get_node("Game/BaitIcon").play(&"one_hp")
-
-	if (health < 0):
+	if (health <= 0):
 		get_parent().get_node("Ready").get_node("Game/BaitIcon").play(&"no_health")
+		duration = 2
 
-		animator.play(&"hurt")
-		is_fishing = true
-		is_trapped = true
+
+	get_parent().camera_shake.emit(0.025, 0.05)
+	await get_tree().create_timer(duration).timeout
+
+	if (health <= 0):
 		target_position = playable_position
+		is_fishing = true
+
 		bosswins.emit()
+	else:
+		is_trapped = false
+		if animator.is_playing() and animator.animation == &"hurt":
+			animator.play(&"default")
+
 
 func handle_movement_input(delta, actionable) -> void:
 	if is_automoving:
 		animator.play(&"run")
 		movement_axis = 1
+		animator.flip_h = false
 		virtual_position.x += movement_axis * speed * delta
 		position.x += movement_axis * speed * delta;
 		position.x = min(position.x, center_position.x + max_distance_from_center)
@@ -169,34 +187,20 @@ func apply_canon(duration):
 	if is_fishing:
 		return
 
-	animator.play(&"hurt")
-	is_trapped = true
-	get_parent().camera_shake.emit(0.025, 0.05)
-	await get_tree().create_timer(duration).timeout
-	is_trapped = false
-	on_damage()
+	on_damage(duration)
+
 
 func apply_net_trap(trap_duration):
 	if is_fishing:
 		return
 	
-	animator.play(&"hurt")
-	is_trapped = true
-	get_parent().camera_shake.emit(0.025, 0.05)
-	await get_tree().create_timer(trap_duration).timeout
-	is_trapped = false
-	on_damage()
+	on_damage(trap_duration)
 
 func apply_spawn_hit(spawn_duration):
 	if is_fishing:
 		return
 
-	animator.play(&"hurt")
-	is_trapped = true
-	get_parent().camera_shake.emit(0.025, 0.05)
-	await get_tree().create_timer(spawn_duration).timeout
-	is_trapped = false
-	on_damage()
+	on_damage(spawn_duration)
 
 func _physics_process(delta: float) -> void:
 	var is_shooting = animator.is_playing() and animator.animation == &"attack"
