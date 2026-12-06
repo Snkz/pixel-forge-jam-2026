@@ -1,6 +1,6 @@
-[gd_scene load_steps=7 format=3 uid="uid://cv50xtclr5nc"]
+[gd_scene load_steps=5 format=3 uid="uid://cv50xtclr5nc"]
 
-[ext_resource type="Texture2D" uid="uid://d25kwkuqas3s" path="res://assets/sprites/test_fish.png" id="1_0f345"]
+[ext_resource type="ArrayMesh" uid="uid://dji626e13ksik" path="res://assets/models/fish/fish_group_01.mesh" id="1_lvivn"]
 
 [sub_resource type="Curve" id="Curve_isbqh"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.231884, 1), 0.0, 0.0, 0, 0, Vector2(0.818841, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -13,8 +13,11 @@ curve = SubResource("Curve_isbqh")
 emission_shape_scale = Vector3(5, 0.5, 5)
 emission_shape = 3
 emission_box_extents = Vector3(1, 1, 1)
+angle_min = 1.07288e-05
+angle_max = 1.07288e-05
 inherit_velocity_ratio = 0.1
 velocity_pivot = Vector3(1, 0, 0)
+direction = Vector3(-1, 0, 0)
 spread = 0.0
 flatness = 1.0
 initial_velocity_min = 1.0
@@ -22,20 +25,9 @@ initial_velocity_max = 1.0
 gravity = Vector3(0, 0, 0)
 tangential_accel_min = 0.00999776
 tangential_accel_max = 0.00999776
-scale_min = 0.01
+scale_min = 0.1
 scale_max = 0.5
 alpha_curve = SubResource("CurveTexture_tn5el")
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uauos"]
-transparency = 1
-shading_mode = 0
-vertex_color_use_as_albedo = true
-albedo_texture = ExtResource("1_0f345")
-texture_filter = 0
-billboard_keep_scale = true
-
-[sub_resource type="QuadMesh" id="QuadMesh_w7s7c"]
-material = SubResource("StandardMaterial3D_uauos")
 
 [node name="effect_fish_group" type="GPUParticles3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.144914, 0)
@@ -45,4 +37,4 @@ speed_scale = 0.5
 randomness = 1.0
 visibility_aabb = AABB(-4, 0, -4, 8, 0.1, 8)
 process_material = SubResource("ParticleProcessMaterial_ustgt")
-draw_pass_1 = SubResource("QuadMesh_w7s7c")
+draw_pass_1 = ExtResource("1_lvivn")
