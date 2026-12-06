@@ -45,8 +45,6 @@ func launch(start_pos, target_pos, player, cam_3d, mesh_3d, offset) -> void:
 	visual_3d = mesh_3d
 	visual_3d.hide()
 	visual_3d.rotate_object_local(Vector3(1,0,0), PI/2.0)
-	visible = false
-	await get_tree().create_timer(0.4).timeout
 	visible = true
 	base_position = start_pos
 
