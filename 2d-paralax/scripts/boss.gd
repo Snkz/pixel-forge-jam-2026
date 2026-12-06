@@ -58,7 +58,7 @@ func levelstart(v):
 	$WebTimer.start()
 	$CanonTimer.start()
 	target_position = start_position
-	boss_3d.modulate = Color(1.0, 1.0 - level * 0.15, 1.0 - level * 0.15)
+	boss_3d.modulate = Color(1.0, 1.0 - level * 0.15 - (hit_count / 30.0) * 0.25, 1.0 - level * 0.15 - (hit_count / 30.0) * 0.25)
 	$CanonTimer.wait_time = 0.9 - level * 0.2
 	$WebTimer.wait_time = 2.5 - level * 0.2
 	if (level < 1):
@@ -94,6 +94,8 @@ func _process(delta: float) -> void:
 		decay_speed = 3
 
 	boss_3d.position = boss_3d.position.lerp(target_position, 1.0 - exp(-decay_speed * delta))
+	boss_3d.modulate = Color(1.0, 1.0 - level * 0.15 - (hit_count / 30.0) * 0.25, 1.0 - level * 0.15 - (hit_count / 30.0) * 0.25)
+
 
 func clear_boss():
 	is_trapped = true
@@ -207,7 +209,7 @@ func hit_boss():
 	hit_count += 1
 	var boss_3d = get_tree().get_first_node_in_group("boss_3d")
 	boss_3d.play("hurt")
-	if (hit_count == 10):
+	if (hit_count == 10 + 10 * level):
 		await get_tree().create_timer(0.25).timeout
 		clear_boss()
 		bossnextstage.emit()
