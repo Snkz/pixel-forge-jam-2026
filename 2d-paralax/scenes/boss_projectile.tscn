@@ -64,7 +64,7 @@ animations = [{
 }],
 "loop": true,
 "name": &"special",
-"speed": 5.0
+"speed": 24.0
 }]
 
 [node name="boss_projectile" type="AnimatedSprite3D" groups=["spawn"]]
@@ -73,5 +73,5 @@ no_depth_test = true
 alpha_cut = 1
 texture_filter = 0
 sprite_frames = SubResource("SpriteFrames_ajnrk")
-animation = &"death"
+animation = &"special"
 autoplay = "default"

@@ -52,8 +52,7 @@ func _ready() -> void:
 
 func _on_bossnextstage():
 	prelevel()
-	
-	
+
 func _on_gameover(win, duration):
 	prelevel()
 	if (win):
@@ -111,7 +110,6 @@ func on_damage(duration):
 	if (health <= 0):
 		get_parent().get_node("Ready").get_node("Game/BaitIcon").play(&"no_health")
 		duration = 2
-
 
 	get_parent().camera_shake.emit(0.025, 0.05)
 	await get_tree().create_timer(duration).timeout

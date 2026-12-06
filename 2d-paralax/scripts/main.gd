@@ -102,7 +102,7 @@ func _process(delta: float) -> void:
 	cam_3d.position.z = cos(angle_rad) * current_orbit
 	cam_3d.position.y = current_height
 	cam_3d.look_at(Vector3(0, 0, 0), Vector3.UP)
-	
+
 	if camera_shake_lifetime > 0:
 		do_camera_shake(camera_shake_strength)
 		camera_shake_lifetime -= delta
