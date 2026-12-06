@@ -5,8 +5,8 @@ extends Area2D
 @export var windup_time: float = 0.1
 @export var canon_duration: float = 0.1
 @export var lifetime: float = 10.0
-@export var start_distance: float = 2.0 
-@export var end_distance: float = 4.0
+@export var start_distance: float = 1.0 
+@export var end_distance: float = 5.0
 @export var arc_height: float = 150.0
 var base_position = Vector2.ZERO
 var total_trip_distance: float = 1.0
@@ -59,9 +59,9 @@ func launch(shot_type, start_pos, target_pos, player, cam_3d, mesh_3d) -> void:
 		ShotType.Normal:
 			arc_height = 280.0
 		ShotType.Fast:
-			arc_height = 60.0
+			arc_height = 100.0
 		ShotType.Hell:
-			arc_height = 400.0 
+			arc_height = 500.0 
 
 	if is_instance_valid(self):
 		is_moving = true

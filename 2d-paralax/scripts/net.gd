@@ -8,6 +8,7 @@ extends Area2D
 var target_player: Node2D = null
 var target_position = Vector2.ZERO
 var target_virtual_position = Vector2.ZERO
+var target_offset = Vector2.ZERO
 var is_moving = false
 var has_hit = false
 var has_woundup = false;
@@ -32,14 +33,18 @@ func _ready() -> void:
 func _on_screen_exited() -> void:
 	pass
 
-func launch(start_pos, target_pos, player, cam_3d, mesh_3d) -> void:
+func launch(start_pos, target_pos, player, cam_3d, mesh_3d, offset) -> void:
 	global_position = start_pos
-	target_position = target_pos
+	target_offset = offset
+	target_position = target_pos + offset
+	target_position.y += 10
 	target_player = player
-	target_virtual_position = player.virtual_position
+	target_virtual_position = player.virtual_position + offset
 	camera_3d = cam_3d
 	visual_3d = mesh_3d
 	visual_3d.hide()
+	visual_3d.rotate_object_local(Vector3(1,0,0), PI/2.0)
+
 	visible = true
 	base_position = start_pos
 
@@ -71,7 +76,7 @@ func _process(delta: float) -> void:
 	update_3d_visual()
 
 func _physics_process(delta: float) -> void:
-	var virtual_position = target_player.virtual_position - target_virtual_position
+	var virtual_position = target_player.virtual_position + target_offset - target_virtual_position
 	if has_woundup:
 		var scaler = 0.5
 		if not is_moving:
@@ -79,10 +84,11 @@ func _physics_process(delta: float) -> void:
 			
 		base_position.x -= virtual_position.x * (1.0 / scaler)
 		target_position.x -= virtual_position.x * (1.0 / scaler)
-		target_virtual_position = target_player.virtual_position
+		target_virtual_position = target_player.virtual_position + target_offset
 
-	distance_traveled += speed * delta
-	base_position = base_position.move_toward(target_position, speed * delta)
+	if (is_moving):
+		distance_traveled += speed * delta
+		base_position = base_position.move_toward(target_position, speed * delta)
 
 	var progress = clamp(distance_traveled / total_trip_distance, 0.0, 1.0)
 	var y_arc_offset = -4.0 * arc_height * progress * (1.0 - progress)
@@ -90,8 +96,9 @@ func _physics_process(delta: float) -> void:
 	global_position = base_position + Vector2(0, y_arc_offset)
 	if is_moving and global_position.is_equal_approx(target_position):
 		is_moving = false
-		$AnimatedSprite2D.play(&"idle")
-		visual_3d.play("move")
+		if (not has_hit):
+			$AnimatedSprite2D.play(&"idle")
+			visual_3d.play("move")
 		visual_3d.pinch(false)
 
 	update_3d_visual()
@@ -102,6 +109,7 @@ func _on_body_entered(body: Node2D) -> void:
 	
 	if body.is_in_group("player"):
 		has_hit = true
+		visual_3d.play("death")
 		set_deferred("monitoring", false)
 		if body.has_method("apply_net_trap"):
 			body.apply_net_trap(trap_duration)
@@ -112,6 +120,7 @@ func _on_body_entered(body: Node2D) -> void:
 
 
 func update_3d_visual():
+	var prev_pos = visual_3d.global_position
 	var screen_pos = get_canvas_transform() * global_position
 	visual_3d.global_position = camera_3d.project_position(screen_pos, 0.84)
 	

@@ -27,7 +27,7 @@ signal camera_shake(a, b)
 
 func do_camera_shake(strength) -> void:
 	var amount = pow(strength, 2)
-	rotation = max_camera_roll * amount * randf_range(-1.0, 1.0)
+	#rotation = max_camera_roll * amount * randf_range(-1.0, 1.0)
 	cam_3d.h_offset = max_camera_shake_offset.x * amount * randf_range(-1.0, 1.0)
 	cam_3d.v_offset = max_camera_shake_offset.y * amount * randf_range(-1.0, 1.0)
 

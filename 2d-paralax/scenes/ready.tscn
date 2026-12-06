@@ -225,7 +225,7 @@ texture_filter = 1
 position = Vector2(-3900, -2700)
 scale = Vector2(10, 10)
 sprite_frames = SubResource("SpriteFrames_x58m5")
-animation = &"no_health"
+animation = &"one_hp"
 
 [node name="Win" type="Node2D" parent="."]
 visible = false

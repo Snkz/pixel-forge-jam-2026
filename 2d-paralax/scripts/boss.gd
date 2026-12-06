@@ -136,7 +136,11 @@ func spawn_web(player: Node2D) -> void:
 	get_parent().add_child(web)
 	var web_3d = web_3d_scene.instantiate()
 	subviewport.add_child(web_3d)
-	web.launch(web_marker.global_position, player.global_position, player, camera_3d, web_3d)
+	var movement_axis = Input.get_axis("left", "right")
+	var target_position = player.global_position
+	var offset = Vector2(1.0, 0.0) * movement_axis * 700;
+	
+	web.launch(web_marker.global_position, target_position, player, camera_3d, web_3d, offset)
 
 func _on_web_timer_timeout() -> void:
 	if is_trapped:
@@ -163,7 +167,10 @@ func spawn_canon(shot_type: ShotType, player: Node2D) -> void:
 	subviewport.add_child(projectile_3d)
 	
 	var shot_state = randi_range(0, ShotType.size() - 1)
-	canon.launch(shot_state, canon_marker.global_position, player.global_position, player, camera_3d, projectile_3d)
+	var movement_axis = Input.get_axis("left", "right")
+	var target_position = player.global_position + Vector2(1.0, 0.25) * movement_axis * randi_range(-4, 4)
+
+	canon.launch(shot_state, canon_marker.global_position, target_position, player, camera_3d, projectile_3d)
 
 func _on_canon_timer_timeout() -> void:
 	if is_trapped:
