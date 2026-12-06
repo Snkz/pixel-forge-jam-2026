@@ -73,5 +73,3 @@ no_depth_test = true
 alpha_cut = 1
 texture_filter = 0
 sprite_frames = SubResource("SpriteFrames_ajnrk")
-animation = &"special"
-autoplay = "default"
