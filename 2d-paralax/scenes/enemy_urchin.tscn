@@ -1,11 +1,32 @@
-[gd_scene load_steps=5 format=3 uid="uid://dgb3xixvawwtm"]
+[gd_scene load_steps=9 format=3 uid="uid://dgb3xixvawwtm"]
 
+[ext_resource type="Texture2D" uid="uid://bf1bp8eoovq0v" path="res://assets/sprites/glow_sprite.png" id="1_8sq8k"]
 [ext_resource type="Texture2D" uid="uid://dlch8eqorfwet" path="res://assets/urchin/urchin_idle_0.png" id="1_txqfn"]
+[ext_resource type="Texture2D" uid="uid://d3eu1j0fgk4ml" path="res://assets/sprites/glow_sprite_1.png" id="2_0ul47"]
 [ext_resource type="Texture2D" uid="uid://ca6gchjf7qm38" path="res://assets/urchin/urchin_idle_1.png" id="2_7ipu7"]
 [ext_resource type="Texture2D" uid="uid://drpuhu23n3dn1" path="res://assets/urchin/urchin_idle_3.png" id="3_7his7"]
+[ext_resource type="Texture2D" uid="uid://2kp8o01qquhc" path="res://assets/sprites/glow_sprite_2.png" id="3_j8ex4"]
+[ext_resource type="Texture2D" uid="uid://dogkd1tehy1sj" path="res://assets/sprites/glow_sprite_3.png" id="4_4gskk"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_sacea"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_8sq8k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_0ul47")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_j8ex4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_4gskk")
+}],
+"loop": false,
+"name": &"death",
+"speed": 24.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_txqfn")
@@ -32,5 +53,5 @@ alpha_cut = 1
 alpha_antialiasing_mode = 1
 texture_filter = 4
 sprite_frames = SubResource("SpriteFrames_sacea")
+animation = &"death"
 autoplay = "default"
-frame_progress = 0.16119

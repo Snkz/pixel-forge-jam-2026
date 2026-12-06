@@ -96,8 +96,9 @@ func _physics_process(delta: float) -> void:
 	global_position = base_position + Vector2(0, y_arc_offset)
 	if is_moving and global_position.is_equal_approx(target_position):
 		is_moving = false
-		$AnimatedSprite2D.play(&"idle")
-		visual_3d.play("move")
+		if (not has_hit):
+			$AnimatedSprite2D.play(&"idle")
+			visual_3d.play("move")
 		visual_3d.pinch(false)
 
 	update_3d_visual()
@@ -108,6 +109,7 @@ func _on_body_entered(body: Node2D) -> void:
 	
 	if body.is_in_group("player"):
 		has_hit = true
+		visual_3d.play("death")
 		set_deferred("monitoring", false)
 		if body.has_method("apply_net_trap"):
 			body.apply_net_trap(trap_duration)

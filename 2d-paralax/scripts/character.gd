@@ -101,6 +101,7 @@ func _on_nextlevel(level):
 	nextlevel()	
 
 func on_damage(duration):
+	return
 	if (is_fishing or health <= 0 or is_trapped):
 		return
 

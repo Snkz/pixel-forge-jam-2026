@@ -53,6 +53,8 @@ func _on_hit(target: Node) -> void:
 
 	if target.is_in_group("player"):
 		has_hit = true
+		visual_3d.play("death")
+
 		var death_anim_duration = 0.25
 		set_deferred("monitoring", false)
 		if target.has_method("apply_spawn_hit"):

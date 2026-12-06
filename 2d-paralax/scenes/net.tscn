@@ -16,6 +16,20 @@ size = Vector2(360, 217)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("6_giuld")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_c0i4e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_a6df0")
+}],
+"loop": false,
+"name": &"death",
+"speed": 24.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": ExtResource("16_1dlxk")
 }],
 "loop": true,
@@ -62,7 +76,7 @@ shape = SubResource("RectangleShape2D_5v2ff")
 z_index = 3
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_jxfqo")
-animation = &"idle"
+animation = &"death"
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
 position = Vector2(0, 53.5)
