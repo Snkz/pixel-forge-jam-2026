@@ -1,4 +1,4 @@
-[gd_scene load_steps=55 format=3 uid="uid://drmd7uhajtg3d"]
+[gd_scene load_steps=57 format=3 uid="uid://drmd7uhajtg3d"]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_wdrl1"]
 [ext_resource type="Texture2D" uid="uid://2xm6ox8nanlv" path="res://assets/texture/sea_floor_tile.png" id="2_0f4qm"]
@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://c28cqgtaqncub" path="res://scenes/boardwalk_segmented_a.tscn" id="6_uc116"]
 [ext_resource type="PackedScene" uid="uid://p6xpdukvvh52" path="res://scenes/boss_3d_sprite.tscn" id="8_qd3kl"]
 [ext_resource type="Texture2D" uid="uid://dgptfhy63t3k1" path="res://assets/char_attack/char_attack_1.png" id="9_1j2u2"]
+[ext_resource type="Shader" path="res://assets/shader/postprocess.gdshader" id="9_nkyop"]
 [ext_resource type="Texture2D" uid="uid://cvsrjxq5rlqmy" path="res://assets/simple_run/char_idle_1.png" id="9_ua3ba"]
 [ext_resource type="Texture2D" uid="uid://djanf2km7ydgt" path="res://assets/char_attack/char_attack_2.png" id="10_3suw0"]
 [ext_resource type="Texture2D" uid="uid://weahpcw2se2a" path="res://assets/simple_run/char_run_1.png" id="10_bxha5"]
@@ -43,7 +44,7 @@
 [ext_resource type="Texture2D" uid="uid://j17dqshbwfoa" path="res://assets/char_hurt/char_hurt_8.png" id="28_d15on"]
 [ext_resource type="Texture2D" uid="uid://dwaepu0ocu7ra" path="res://assets/char_hurt/char_hurt_9.png" id="29_sh60v"]
 [ext_resource type="Texture2D" uid="uid://b7krw5n60qm0o" path="res://assets/char_hurt/char_hurt_10.png" id="30_0ykrp"]
-[ext_resource type="PackedScene" uid="uid://bmau3r1rknc4e" path="res://scenes/canon.tscn" id="31_nkru3"]
+[ext_resource type="PackedScene" uid="uid://bupcxfpmntc7e" path="res://scenes/canon.tscn" id="31_nkru3"]
 [ext_resource type="PackedScene" uid="uid://d332nekns1lcg" path="res://scenes/ready.tscn" id="34_g6ceh"]
 [ext_resource type="PackedScene" uid="uid://cidmorn5nx26x" path="res://scenes/boss_projectile.tscn" id="34_rx70g"]
 [ext_resource type="PackedScene" uid="uid://bklv5iojnmflb" path="res://scenes/net_3d.tscn" id="45_ld52i"]
@@ -71,6 +72,15 @@ adjustment_saturation = 1.05
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_atylg"]
 albedo_texture = ExtResource("2_0f4qm")
 uv1_scale = Vector3(50, 25, 2)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fkbrv"]
+shader = ExtResource("9_nkyop")
+shader_parameter/vignette_color = Color(0.316095, 0.161448, 0.201638, 1)
+shader_parameter/intensity = 0.684
+shader_parameter/radius = 6.235
+shader_parameter/softness = 0.757
+shader_parameter/chroma_offset = 7.213
+shader_parameter/colors = 16.0
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_vexxn"]
 viewport_path = NodePath("Background/SubViewportContainer/SubViewport")
@@ -271,6 +281,7 @@ transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 1.2, 0)
 animation = &"idle"
 
 [node name="TextureRect" type="TextureRect" parent="Background/SubViewportContainer"]
+material = SubResource("ShaderMaterial_fkbrv")
 layout_mode = 2
 texture = SubResource("ViewportTexture_vexxn")
 
