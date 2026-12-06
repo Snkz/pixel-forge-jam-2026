@@ -55,6 +55,7 @@ func levelstart(level):
 	$WebTimer.start()
 	$CanonTimer.start()
 	target_position = start_position
+	boss_3d.modulate = Color(1.0, 1.0 - level * 0.15, 1.0 - level * 0.15)
 
 func _on_nextlevel(level):
 	levelstart(level)
