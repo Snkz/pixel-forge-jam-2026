@@ -1,4 +1,4 @@
-[gd_scene load_steps=54 format=3 uid="uid://drmd7uhajtg3d"]
+[gd_scene load_steps=55 format=3 uid="uid://drmd7uhajtg3d"]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_wdrl1"]
 [ext_resource type="Texture2D" uid="uid://2xm6ox8nanlv" path="res://assets/texture/sea_floor_tile.png" id="2_0f4qm"]
@@ -71,6 +71,9 @@ adjustment_saturation = 1.05
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_atylg"]
 albedo_texture = ExtResource("2_0f4qm")
 uv1_scale = Vector3(50, 25, 2)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_vexxn"]
+viewport_path = NodePath("Background/SubViewportContainer/SubViewport")
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_myjvr"]
 animations = [{
@@ -266,6 +269,10 @@ visible = false
 [node name="Boss_3DSprite" parent="Background/SubViewportContainer/SubViewport/Background3D" instance=ExtResource("8_qd3kl")]
 transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 1.2, 0)
 animation = &"idle"
+
+[node name="TextureRect" type="TextureRect" parent="Background/SubViewportContainer"]
+layout_mode = 2
+texture = SubResource("ViewportTexture_vexxn")
 
 [node name="Character" type="CharacterBody2D" parent="."]
 position = Vector2(640, 640)
