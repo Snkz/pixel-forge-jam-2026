@@ -52,16 +52,23 @@ func _ready() -> void:
 	get_node("Ready").connect("nextlevel", _on_nextlevel)
 
 	get_node("Ready").connect("fishstart", _on_fishstart)
-	get_node("Boss").connect("bossnextstage", _on_bossnextstage)
+	get_node("Ready").connect("fishfight", _on_fishfight)
+
+	get_node("Boss").connect("bossnextstage", _on_bossnextstage)	
 
 func _on_bossnextstage():
 	target_height = start_height
 	target_orbit = 4.0
 	camera_shake.emit(0.035, 0.25)
 
-func _on_gameover(duration):
-	target_height = start_height
-	target_orbit = 4.0
+func _on_gameover(win, duration):
+	if (win):
+		target_orbit = 9.0
+		target_height = 4.0
+	else:
+		target_height = start_height
+		target_orbit = 4.0
+
 	camera_shake.emit(0.035, duration)
 
 func _on_gamestart():
@@ -76,6 +83,10 @@ func _on_nextlevel(level):
 		
 func _on_fishstart(wait):
 	target_height = camera_height + 2 
+	target_orbit = start_radius
+	camera_shake.emit(0.025, 0.15)
+	
+func _on_fishfight(wait):
 	camera_shake.emit(0.025, 0.15)
 	
 func _process(delta: float) -> void:

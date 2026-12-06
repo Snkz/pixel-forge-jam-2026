@@ -23,9 +23,11 @@ var is_grounded = true
 var is_trapped = true
 var is_fishing = false
 var playable_position = Vector2(0, 0)
+var playable_scale = Vector2(0, 0)
 @export var fish_position = Vector2(640, 1000)
 @export var fish_launch_position = Vector2(640, 0)
 var target_position = Vector2(0, 0)
+var is_automoving = false
 
 func _ready() -> void:
 	virtual_position = position
@@ -39,15 +41,23 @@ func _ready() -> void:
 	get_parent().get_node("Ready").connect("nextlevel", _on_nextlevel)
 	get_parent().get_node("Boss").connect("bossnextstage", _on_bossnextstage)
 	playable_position = position
+	playable_scale = scale
 	prelevel()
 
 func _on_bossnextstage():
 	prelevel()
 	
-func _on_gameover(duration):
+func _on_gameover(win, duration):
 	prelevel()
-	
+	if (win):
+		visible = true
+		is_automoving = true
+		position.y -= 10
+		scale *= 0.6
+
 func _on_fishstart(wait):
+	is_automoving = false
+	scale = playable_scale
 	is_fishing = true
 	visible = true
 	target_position = fish_launch_position
@@ -58,6 +68,9 @@ func prelevel():
 	is_fishing = true
 	visible = false
 	is_trapped = true
+	is_automoving = false
+	scale = playable_scale
+	
 
 func nextlevel():
 	target_position = playable_position
@@ -75,6 +88,14 @@ func _on_nextlevel(level):
 	nextlevel()	
 
 func handle_movement_input(delta, actionable) -> void:
+	if is_automoving:
+		animator.play(&"run")
+		movement_axis = 1
+		virtual_position.x += movement_axis * speed * delta
+		position.x += movement_axis * speed * delta;
+		position.x = min(position.x, center_position.x + max_distance_from_center)
+		position.x = max(position.x, center_position.x - max_distance_from_center)
+		
 	if not actionable:
 		return
 
@@ -95,7 +116,7 @@ func _process(delta: float) -> void:
 	handle_shoot_input(delta)
 	
 	var decay_speed = 10
-	if (is_fishing):
+	if (is_fishing and not is_automoving):
 		position = position.lerp(target_position, 1.0 - exp(-decay_speed * delta))
 
 func handle_shoot_input(delta: float) -> void:
@@ -119,12 +140,11 @@ func fire_at_mouse() -> void:
 	projectile.setup(mouse_position, camera_3d, projectile_3d)
 	is_trapped = true
 	get_parent().camera_shake.emit(0.015, 0.05)
-	await get_tree().create_timer(0.6).timeout
+	await get_tree().create_timer(0.65).timeout
 	is_trapped = false
 	var is_shooting = animator.is_playing() and animator.animation == &"attack"
 	if (is_shooting):
 		animator.play(&"default")
-
 
 func apply_canon(duration):
 	if is_fishing:
@@ -176,7 +196,7 @@ func handle_jump_input(delta, actionable) -> void:
 	if actionable and not is_grounded and animator.is_playing() and animator.animation == &"run":
 		animator.play(&"default")
 
-	if is_grounded:
+	if is_grounded or is_automoving:
 		return
 
 	var current_gravity = gravity
@@ -190,6 +210,6 @@ func handle_jump_input(delta, actionable) -> void:
 		y_height = 0.0
 		y_velocity = 0.0
 		is_grounded = true
-		
+
 	position.y = center_position.y - y_height
 	shadow.position.y = shadow_position.y + (((center_position.y - position.y) + y_height)/ shadow.scale.x)
