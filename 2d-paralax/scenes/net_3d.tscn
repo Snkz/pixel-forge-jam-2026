@@ -1,25 +1,19 @@
-[gd_scene load_steps=8 format=3 uid="uid://bklv5iojnmflb"]
+[gd_scene load_steps=13 format=3 uid="uid://bklv5iojnmflb"]
 
-[ext_resource type="Texture2D" uid="uid://dptqtv5jgk321" path="res://assets/net_idle_0.png" id="1_aae5g"]
 [ext_resource type="Texture2D" uid="uid://cl2q6fhpcgb1y" path="res://assets/net_windup_1.png" id="2_e3gi7"]
-[ext_resource type="Texture2D" uid="uid://dmd3sjr3sh6gt" path="res://assets/net_rough.png" id="2_tyva8"]
 [ext_resource type="Texture2D" uid="uid://cn6313wn4xiwm" path="res://assets/net_windup_2.png" id="3_k3oq2"]
 [ext_resource type="Texture2D" uid="uid://cbvgx3w0fat4y" path="res://assets/net_windup_3.png" id="4_ixi5g"]
+[ext_resource type="Texture2D" uid="uid://dveplopwno73k" path="res://assets/net_windup/net_windup_0.png" id="5_m3jd3"]
 [ext_resource type="Texture2D" uid="uid://2506dcpew0bi" path="res://assets/net_windup_4.png" id="5_ono8a"]
+[ext_resource type="Texture2D" uid="uid://cwxx77qikbo68" path="res://assets/net_windup/net_windup_1.png" id="6_u44ol"]
+[ext_resource type="Texture2D" uid="uid://cralshbajtcad" path="res://assets/net_windup/net_windup_2.png" id="7_3dgch"]
+[ext_resource type="Texture2D" uid="uid://csxd043h7bkou" path="res://assets/net_windup/net_windup_3.png" id="8_yy4e3"]
+[ext_resource type="Texture2D" uid="uid://dxj167m2hgo02" path="res://assets/net_windup/net_windup_4.png" id="9_sifgi"]
+[ext_resource type="Texture2D" uid="uid://bttbb6tj5f84p" path="res://assets/net_windup/net_windup_5.png" id="10_iager"]
+[ext_resource type="Script" path="res://scripts/net3d.gd" id="11_0m5vq"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_oo700"]
 animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_aae5g")
-}, {
-"duration": 1.0,
-"texture": ExtResource("2_tyva8")
-}],
-"loop": true,
-"name": &"idle",
-"speed": 24.0
-}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("3_k3oq2")
@@ -28,8 +22,8 @@ animations = [{
 "texture": ExtResource("2_e3gi7")
 }],
 "loop": true,
-"name": &"move",
-"speed": 8.0
+"name": &"idle",
+"speed": 24.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -39,10 +33,37 @@ animations = [{
 "texture": ExtResource("5_ono8a")
 }],
 "loop": true,
+"name": &"move",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("5_m3jd3")
+}, {
+"duration": 2.0,
+"texture": ExtResource("6_u44ol")
+}, {
+"duration": 2.0,
+"texture": ExtResource("7_3dgch")
+}, {
+"duration": 2.0,
+"texture": ExtResource("8_yy4e3")
+}, {
+"duration": 2.0,
+"texture": ExtResource("9_sifgi")
+}, {
+"duration": 2.0,
+"texture": ExtResource("10_iager")
+}],
+"loop": true,
 "name": &"windup",
 "speed": 5.0
 }]
 
 [node name="net_3D" type="AnimatedSprite3D" groups=["spawn"]]
+transform = Transform3D(0.25, 0, 0, 0, -1.09278e-08, -0.25, 0, 0.25, -1.09278e-08, 0, 0, 0)
+no_depth_test = true
+alpha_antialiasing_mode = 1
 sprite_frames = SubResource("SpriteFrames_oo700")
-animation = &"windup"
+animation = &"idle"
+script = ExtResource("11_0m5vq")

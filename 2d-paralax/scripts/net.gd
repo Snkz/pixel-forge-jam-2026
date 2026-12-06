@@ -3,7 +3,7 @@ extends Area2D
 @export var speed: float = 300.0
 @export var windup_time: float = 0.6
 @export var trap_duration: float = 2.0
-@export var lifetime: float = 4.0
+@export var lifetime: float = 8.0
 
 var target_player: Node2D = null
 var target_position = Vector2.ZERO
@@ -13,57 +13,92 @@ var has_hit = false
 var has_woundup = false;
 var distance_traveled = 0.0
 var starting_scale = 1
+var base_position = Vector2.ZERO
+var total_trip_distance = 1.0
+var current_depth = 0
+var max_distance = 1200
+var arc_height = 280
+
+
+var visual_3d: Node3D
+var camera_3d: Camera3D
+
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	screen_notifier.screen_exited.connect(_on_screen_exited)
 	starting_scale = scale
-	scale = starting_scale * clamp(0, 0.75, 1.0)
 	$AnimatedSprite2D.play(&"windup")
 	add_to_group("spawn")
 
 func _on_screen_exited() -> void:
-	queue_free()
+	pass
 
-func launch(start_pos: Vector2, target_pos: Vector2, player: Node2D) -> void:
+func launch(start_pos, target_pos, player, cam_3d, mesh_3d) -> void:
 	global_position = start_pos
 	target_position = target_pos
 	target_player = player
 	target_virtual_position = player.virtual_position
+	camera_3d = cam_3d
+	visual_3d = mesh_3d
+	visual_3d.hide()
+	visible = true
+	base_position = start_pos
+
+	total_trip_distance = max(base_position.distance_to(target_position), 1.0)
+
 	if windup_time > 0.0:
 		await get_tree().create_timer(windup_time).timeout
 
 	if is_instance_valid(self):
 		is_moving = true
 	
+	visible = false
 	has_woundup = true
+	visual_3d.show()
 	_start_lifetime_timer()
+	update_3d_visual()
+	visual_3d.play("move")
+	visual_3d.pinch(true)
+
 	$AnimatedSprite2D.play(&"move")
 
 
 func _start_lifetime_timer() -> void:
 	await get_tree().create_timer(lifetime).timeout
 	if is_instance_valid(self) and not has_hit:
-		queue_free()
+		destroy_projectile()
 
 func _process(delta: float) -> void:
 	var progress: float = clamp(distance_traveled / 300, 0.0, 1.0)
-	scale = starting_scale * clamp(progress, 0.75, 1.0)
+	update_3d_visual()
 
 func _physics_process(delta: float) -> void:
-	if is_instance_valid(target_player):
-		var virtual_position = target_player.virtual_position - target_virtual_position
-		if (has_woundup):
-			global_position.x -= virtual_position.x * (1 / 0.25)
-		target_position.x -= virtual_position.x * (1 / 0.25)
+	var virtual_position = target_player.virtual_position - target_virtual_position
+	if has_woundup:
+		var scaler = 0.5
+		if not is_moving:
+			scaler = 0.15
+			
+		base_position.x -= virtual_position.x * (1.0 / scaler)
+		target_position.x -= virtual_position.x * (1.0 / scaler)
 		target_virtual_position = target_player.virtual_position
 
-	if (is_moving):
-		distance_traveled += speed * delta
-		global_position = global_position.move_toward(target_position, speed * delta)
-		if global_position.is_equal_approx(target_position):
-			is_moving = false
-			$AnimatedSprite2D.play(&"idle")
+	distance_traveled += speed * delta
+	base_position = base_position.move_toward(target_position, speed * delta)
+
+	var progress = clamp(distance_traveled / total_trip_distance, 0.0, 1.0)
+	var y_arc_offset = -4.0 * arc_height * progress * (1.0 - progress)
+
+	global_position = base_position + Vector2(0, y_arc_offset)
+	if is_moving and global_position.is_equal_approx(target_position):
+		is_moving = false
+		$AnimatedSprite2D.play(&"idle")
+		visual_3d.play("move")
+		visual_3d.pinch(false)
+
+		
+	update_3d_visual()
 	
 func _on_body_entered(body: Node2D) -> void:
 	if has_hit:
@@ -77,4 +112,15 @@ func _on_body_entered(body: Node2D) -> void:
 
 		await get_tree().create_timer(trap_duration).timeout
 		if is_instance_valid(self):
-			queue_free()
+			destroy_projectile()
+
+
+func update_3d_visual():
+	var screen_pos = get_canvas_transform() * global_position
+	visual_3d.global_position = camera_3d.project_position(screen_pos, 0.84)
+	
+func destroy_projectile() -> void:
+	if (is_instance_valid(visual_3d)):
+		visual_3d.queue_free()
+	if (is_instance_valid(self)):
+		queue_free()

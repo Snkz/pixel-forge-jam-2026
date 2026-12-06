@@ -17,13 +17,12 @@ var visual_3d: Node3D
 var camera_3d: Camera3D
 @export var start_distance: float = 2.0 
 @export var end_distance: float = 4.0
-@export var arc_height: float = 150.0
 var base_position = Vector2.ZERO
-var total_trip_distance: float = 1.0
 var target_virtual_position = Vector2.ZERO
 var target_player: Node2D = null
 var target_position = Vector2.ZERO
 var distance_traveled = 0
+var total_trip_distance = 1.0
 var current_depth = 0
 var max_distance = 1200
 
