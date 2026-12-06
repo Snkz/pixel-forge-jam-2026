@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3 uid="uid://d332nekns1lcg"]
+[gd_scene load_steps=27 format=3 uid="uid://d332nekns1lcg"]
 
 [ext_resource type="Script" path="res://scripts/ready.gd" id="2_pd2do"]
 [ext_resource type="Texture2D" uid="uid://c1qsnl1mblbeq" path="res://assets/start screen/text_box.png" id="3_g55s6"]
@@ -20,6 +20,7 @@
 [ext_resource type="Texture2D" uid="uid://d34yscyrrvdht" path="res://assets/dial animation/bossmad_2.png" id="16_q612p"]
 [ext_resource type="Texture2D" uid="uid://cfdicdljc3rlb" path="res://assets/dial animation/bossmadd_3.png" id="17_b47ko"]
 [ext_resource type="Texture2D" uid="uid://c2f0vu4qihsmh" path="res://assets/tacklebox_onelife.png" id="18_2ffj0"]
+[ext_resource type="Texture2D" uid="uid://bk6pgjdbfxpit" path="res://assets/tacklebox_dead.png" id="18_i4ick"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_imkyq"]
 animations = [{
@@ -128,6 +129,14 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("18_i4ick")
+}],
+"loop": true,
+"name": &"no_health",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": ExtResource("18_2ffj0")
 }],
 "loop": true,
@@ -160,7 +169,7 @@ position = Vector2(3900, -2700)
 scale = Vector2(15, 15)
 sprite_frames = SubResource("SpriteFrames_7b8bl")
 autoplay = "default"
-frame_progress = 0.630124
+frame_progress = 0.0882094
 
 [node name="BaitIcon" type="Sprite2D" parent="Intro"]
 texture_filter = 1
@@ -221,7 +230,7 @@ texture_filter = 1
 position = Vector2(-3900, -2700)
 scale = Vector2(10, 10)
 sprite_frames = SubResource("SpriteFrames_x58m5")
-animation = &"one_hp"
+animation = &"no_health"
 
 [node name="Win" type="Node2D" parent="."]
 visible = false
