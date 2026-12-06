@@ -3,20 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cwxx77qikbo68"
-path.s3tc="res://.godot/imported/net_windup_1.png-251e9f0d164154f10a1ca59c0b761aa3.s3tc.ctex"
+path="res://.godot/imported/net_windup_1.png-251e9f0d164154f10a1ca59c0b761aa3.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://assets/net_windup/net_windup_1.png"
-dest_files=["res://.godot/imported/net_windup_1.png-251e9f0d164154f10a1ca59c0b761aa3.s3tc.ctex"]
+dest_files=["res://.godot/imported/net_windup_1.png-251e9f0d164154f10a1ca59c0b761aa3.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

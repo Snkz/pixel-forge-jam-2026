@@ -1,8 +1,8 @@
 extends Area2D
 
 @export var speed: float = 600.0
-@export var start_distance: float = 0
-@export var end_distance: float = 7
+@export var start_distance: float = 4
+@export var end_distance: float = 8
 
 var direction: Vector2 = Vector2.RIGHT
 var visual_3d: Node3D
