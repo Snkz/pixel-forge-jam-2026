@@ -5,7 +5,7 @@ extends Area2D
 @export var windup_time: float = 0.1
 @export var canon_duration: float = 0.1
 @export var lifetime: float = 10.0
-@export var start_distance: float = 1.0 
+@export var start_distance: float = 1.2 
 @export var end_distance: float = 5.0
 @export var arc_height: float = 150.0
 var base_position = Vector2.ZERO
@@ -87,8 +87,8 @@ func _physics_process(delta: float) -> void:
 	if is_instance_valid(target_player):
 		var virtual_position = target_player.virtual_position - target_virtual_position
 		if has_woundup:
-			base_position.x -= virtual_position.x * (1.0 / 0.38)
-			target_position.x -= virtual_position.x * (1.0 / 0.38) 
+			base_position.x -= virtual_position.x * (1.0 / 0.3)
+			target_position.x -= virtual_position.x * (1.0 / 0.3) 
 			target_virtual_position = target_player.virtual_position + target_offset
 
 	if is_moving:

@@ -15,6 +15,7 @@ extends CharacterBody2D
 @export var web_3d_scene: PackedScene
 @export var urchin_3d_scene: PackedScene
 
+@onready var audio = $"../Audio"
 @onready var subviewport: SubViewport = $"../Background/SubViewportContainer/SubViewport"
 @onready var camera_3d: Camera3D = $"../Background/SubViewportContainer/SubViewport/Background3D/Camera3D"
 
@@ -58,13 +59,16 @@ func levelstart(v):
 	$WebTimer.start()
 	$CanonTimer.start()
 	target_position = start_position
-	boss_3d.modulate = Color(1.0, 1.0 - level * 0.15, 1.0 - level * 0.15)
-	$CanonTimer.wait_time = 1 - level * 0.1
-	$WebTimer.wait_time = 2.5 - level * 0.1
+	boss_3d.modulate = Color(1.0, 1.0 - level * 0.15 - (hit_count / 30.0) * 0.25, 1.0 - level * 0.15 - (hit_count / 30.0) * 0.25)
+	$CanonTimer.wait_time = 0.9 - level * 0.2
+	$WebTimer.wait_time = 2.5 - level * 0.2
 	if (level < 1):
 		$SpawnTimer.stop();
 
 func _on_bosswins():
+	audio.get_node("Splash").play()
+	audio.get_node("Ambient").play()
+
 	clear_boss()
 	
 func _on_nextlevel(level):
@@ -74,7 +78,7 @@ func _on_fishstart(wait):
 	boss_3d.play("rage")
 
 func _on_fishfight(wait):
-	boss_3d.play("rage")
+	boss_3d.play("attack")
 
 func _on_gamestart():
 	levelstart(0)
@@ -84,6 +88,9 @@ func _on_gameover(win, duration):
 		target_position -= Vector3(0, 10, 0)
 	
 	clear_boss()
+	
+	if (not win):
+		boss_3d.play("start")
 
 func _process(delta: float) -> void:
 	var decay_speed = 0.1
@@ -91,6 +98,8 @@ func _process(delta: float) -> void:
 		decay_speed = 3
 
 	boss_3d.position = boss_3d.position.lerp(target_position, 1.0 - exp(-decay_speed * delta))
+	boss_3d.modulate = Color(1.0, 1.0 - level * 0.15 - (hit_count / 30.0) * 0.25, 1.0 - level * 0.15 - (hit_count / 30.0) * 0.25)
+
 
 func clear_boss():
 	is_trapped = true
@@ -122,6 +131,7 @@ func spawn_urchin(player: Node2D) -> void:
 		urchin.setup_attack(reentry_markerB.global_position, player, camera_3d, urchin_3d)
 		boss_3d.play("urchin_left")
 
+	audio.get_node("Bin").play()
 
 
 func _on_urchin_timer_timeout() -> void:
@@ -147,6 +157,8 @@ func spawn_web(player: Node2D) -> void:
 	
 	boss_3d.play("net_throw")
 	web.launch(web_marker.global_position, target_position, player, camera_3d, web_3d, offset)
+	await get_tree().create_timer(0.4).timeout
+	audio.get_node("Toss").play()
 
 func _on_web_timer_timeout() -> void:
 	if is_trapped:
@@ -165,6 +177,7 @@ func spawn_canon(shot_type: ShotType, player: Node2D) -> void:
 	if (special_attack):
 		return
 	
+	audio.get_node("Canon").play()
 	boss_3d.play("cannon")
 	canon = canon_scene.instantiate()
 	get_parent().add_child(canon)
@@ -187,6 +200,7 @@ func spawn_canon(shot_type: ShotType, player: Node2D) -> void:
 		else:	
 			offset = Vector2(1.0, 0.0) * movement_axis * 2;
 
+	audio.get_node("Canon").play()
 	canon.launch(shot_state, canon_marker.global_position, target_position, player, camera_3d, projectile_3d, offset)
 
 
@@ -204,7 +218,9 @@ func hit_boss():
 	hit_count += 1
 	var boss_3d = get_tree().get_first_node_in_group("boss_3d")
 	boss_3d.play("hurt")
-	if (hit_count == 10):
+	audio.get_node("Lightning").play()
+
+	if (hit_count == 10 + 10 * level):
 		await get_tree().create_timer(0.25).timeout
 		clear_boss()
 		bossnextstage.emit()

@@ -1,15 +1,15 @@
-[gd_scene load_steps=55 format=3 uid="uid://drmd7uhajtg3d"]
+[gd_scene load_steps=70 format=3 uid="uid://drmd7uhajtg3d"]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_wdrl1"]
 [ext_resource type="Texture2D" uid="uid://2xm6ox8nanlv" path="res://assets/texture/sea_floor_tile.png" id="2_0f4qm"]
 [ext_resource type="Script" path="res://scripts/character.gd" id="2_v7doi"]
 [ext_resource type="PackedScene" uid="uid://cah00hktxd7p2" path="res://scenes/projectile.tscn" id="4_hs4q7"]
-[ext_resource type="PackedScene" uid="uid://bf46w7gyrra8i" path="res://scenes/background_primitive.tscn" id="4_hvslp"]
+[ext_resource type="PackedScene" path="res://scenes/background_primitive.tscn" id="4_hvslp"]
 [ext_resource type="PackedScene" uid="uid://bgqj1v6e5ylha" path="res://scenes/boardwalk_deck.tscn" id="5_aj6tq"]
 [ext_resource type="Script" path="res://scripts/boss.gd" id="6_0qwer"]
 [ext_resource type="PackedScene" uid="uid://cbiosbxo7t0vj" path="res://scenes/level_blockout.tscn" id="6_fcqka"]
 [ext_resource type="PackedScene" uid="uid://cven8hetlu0pi" path="res://scenes/boardwalk_primitive.tscn" id="6_jhxiu"]
-[ext_resource type="PackedScene" uid="uid://c28cqgtaqncub" path="res://scenes/boardwalk_segmented_a.tscn" id="6_uc116"]
+[ext_resource type="PackedScene" path="res://scenes/boardwalk_segmented_a.tscn" id="6_uc116"]
 [ext_resource type="PackedScene" uid="uid://p6xpdukvvh52" path="res://scenes/boss_3d_sprite.tscn" id="8_qd3kl"]
 [ext_resource type="Texture2D" uid="uid://dgptfhy63t3k1" path="res://assets/char_attack/char_attack_1.png" id="9_1j2u2"]
 [ext_resource type="Texture2D" uid="uid://cvsrjxq5rlqmy" path="res://assets/simple_run/char_idle_1.png" id="9_ua3ba"]
@@ -48,6 +48,21 @@
 [ext_resource type="PackedScene" uid="uid://cidmorn5nx26x" path="res://scenes/boss_projectile.tscn" id="34_rx70g"]
 [ext_resource type="PackedScene" uid="uid://bklv5iojnmflb" path="res://scenes/net_3d.tscn" id="45_ld52i"]
 [ext_resource type="PackedScene" uid="uid://dgb3xixvawwtm" path="res://scenes/enemy_urchin.tscn" id="46_ne6wv"]
+[ext_resource type="AudioStream" uid="uid://6n78csljme65" path="res://sounds/ambient.mp3" id="49_kg83q"]
+[ext_resource type="AudioStream" uid="uid://cgefrxoh18rnb" path="res://sounds/splash.mp3" id="50_rvvf1"]
+[ext_resource type="AudioStream" uid="uid://byfxbnowiku0g" path="res://sounds/toss.mp3" id="51_7uc8t"]
+[ext_resource type="AudioStream" uid="uid://bs4xa2upd7uq8" path="res://sounds/alt_splash.mp3" id="51_hikbo"]
+[ext_resource type="AudioStream" uid="uid://pdlpm55t4v3u" path="res://sounds/canon.mp3" id="52_4lxcd"]
+[ext_resource type="AudioStream" uid="uid://b32oj0hq6ao4w" path="res://sounds/pullline.mp3" id="52_lx056"]
+[ext_resource type="AudioStream" uid="uid://tsih1pxmm716" path="res://sounds/bin.mp3" id="52_vlht6"]
+[ext_resource type="AudioStream" uid="uid://bvhlg27sbjnfw" path="res://sounds/lightning.mp3" id="53_s7qmw"]
+[ext_resource type="AudioStream" uid="uid://d3dxa4i8fenor" path="res://sounds/running.mp3" id="54_5feah"]
+[ext_resource type="AudioStream" uid="uid://dnb8ht8dr2b0c" path="res://sounds/sinking.mp3" id="55_8xlvn"]
+[ext_resource type="AudioStream" uid="uid://bqummuehwqg5g" path="res://sounds/hit.mp3" id="57_q6sow"]
+[ext_resource type="AudioStream" uid="uid://b1fwybwbx8jcc" path="res://sounds/factory.wav" id="58_2oi8n"]
+[ext_resource type="AudioStream" uid="uid://bm88n56emllv4" path="res://sounds/reel.mp3" id="59_diouo"]
+[ext_resource type="AudioStream" uid="uid://5hveab17orhm" path="res://sounds/horn.mp3" id="60_f5k76"]
+[ext_resource type="AudioStream" uid="uid://bobh7vkw6losl" path="res://sounds/goop.mp3" id="63_tteys"]
 
 [sub_resource type="Environment" id="Environment_w1gc4"]
 ambient_light_source = 2
@@ -335,7 +350,7 @@ position = Vector2(-5000, 1650)
 position = Vector2(5000, 1650)
 
 [node name="SpawnTimer" type="Timer" parent="Boss"]
-wait_time = 4.0
+wait_time = 3.0
 
 [node name="WebTimer" type="Timer" parent="Boss"]
 wait_time = 2.5
@@ -355,3 +370,63 @@ offset = Vector2(640, 360)
 [node name="Ready" parent="." instance=ExtResource("34_g6ceh")]
 position = Vector2(640, 540)
 scale = Vector2(0.2, 0.2)
+
+[node name="Audio" type="Node2D" parent="."]
+
+[node name="Ambient" type="AudioStreamPlayer2D" parent="Audio"]
+stream = ExtResource("49_kg83q")
+volume_db = -10.0
+
+[node name="Splash" type="AudioStreamPlayer2D" parent="Audio"]
+stream = ExtResource("50_rvvf1")
+volume_db = 4.0
+
+[node name="AltSplash" type="AudioStreamPlayer2D" parent="Audio"]
+stream = ExtResource("51_hikbo")
+volume_db = 4.0
+
+[node name="PullReel" type="AudioStreamPlayer2D" parent="Audio"]
+stream = ExtResource("52_lx056")
+volume_db = -5.0
+
+[node name="Toss" type="AudioStreamPlayer2D" parent="Audio"]
+stream = ExtResource("51_7uc8t")
+
+[node name="Bin" type="AudioStreamPlayer2D" parent="Audio"]
+stream = ExtResource("52_vlht6")
+volume_db = 5.0
+
+[node name="Canon" type="AudioStreamPlayer2D" parent="Audio"]
+stream = ExtResource("52_4lxcd")
+volume_db = 5.0
+
+[node name="Lightning" type="AudioStreamPlayer2D" parent="Audio"]
+stream = ExtResource("53_s7qmw")
+
+[node name="Running" type="AudioStreamPlayer2D" parent="Audio"]
+stream = ExtResource("54_5feah")
+volume_db = -1.0
+pitch_scale = 2.0
+
+[node name="Music" type="AudioStreamPlayer2D" parent="Audio"]
+stream = ExtResource("58_2oi8n")
+
+[node name="Sinking" type="AudioStreamPlayer2D" parent="Audio"]
+stream = ExtResource("55_8xlvn")
+volume_db = 3.0
+
+[node name="Hit" type="AudioStreamPlayer2D" parent="Audio"]
+stream = ExtResource("57_q6sow")
+
+[node name="Reel" type="AudioStreamPlayer2D" parent="Audio"]
+stream = ExtResource("59_diouo")
+volume_db = 2.0
+
+[node name="Horn" type="AudioStreamPlayer2D" parent="Audio"]
+stream = ExtResource("60_f5k76")
+volume_db = -5.0
+pitch_scale = 2.0
+
+[node name="Goop" type="AudioStreamPlayer2D" parent="Audio"]
+stream = ExtResource("63_tteys")
+pitch_scale = 2.0
