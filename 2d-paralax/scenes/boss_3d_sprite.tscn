@@ -44,7 +44,7 @@
 [ext_resource type="Texture2D" uid="uid://chnka8jg4pqkb" path="res://assets/bigboss_attack_urchin_left/bigboss_attack_urchin_left_10.png" id="23_b8jfa"]
 [ext_resource type="Texture2D" uid="uid://hw6uxwbwubj2" path="res://assets/bigboss_attack_net/bigboss_attack_net_10.png" id="23_p2875"]
 [ext_resource type="Texture2D" uid="uid://byhffrabvj5a5" path="res://assets/bigboss_attack_urchin_left/bigboss_attack_urchin_left_11.png" id="24_hmxt8"]
-[ext_resource type="Texture2D" uid="uid://clmuebyxkw5a1" path="res://assets/bigboss_pull/bigboss_pull_0001.png" id="24_jxtqj"]
+[ext_resource type="Texture2D" uid="uid://cpbauiwnytfyn" path="res://assets/bigboss_pull/bigboss_pull_0001.png" id="24_jxtqj"]
 [ext_resource type="Texture2D" uid="uid://u1mclfqc4ak6" path="res://assets/bigboss_rage/bigboss_rage_11.png" id="24_mfjno"]
 [ext_resource type="Texture2D" uid="uid://ccbx6olg28dnq" path="res://assets/bigboss_rage/bigboss_rage_12.png" id="25_abytw"]
 [ext_resource type="Texture2D" uid="uid://bb1oscj32c88s" path="res://assets/bigboss_pull/bigboss_pull_0002.png" id="25_g4t28"]
