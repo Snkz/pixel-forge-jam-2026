@@ -1,4 +1,4 @@
-[gd_scene load_steps=49 format=3 uid="uid://d332nekns1lcg"]
+[gd_scene load_steps=54 format=3 uid="uid://d332nekns1lcg"]
 
 [ext_resource type="Script" path="res://scripts/ready.gd" id="2_pd2do"]
 [ext_resource type="Texture2D" uid="uid://c1qsnl1mblbeq" path="res://assets/start screen/text_box.png" id="3_g55s6"]
@@ -42,6 +42,10 @@
 [ext_resource type="Texture2D" uid="uid://hubrpse4r5p5" path="res://assets/tacklebox_dmg1.png" id="39_i56op"]
 [ext_resource type="Texture2D" uid="uid://cqoiuhy80sa2s" path="res://assets/tacklebox_dmg2.png" id="40_nsy88"]
 [ext_resource type="Texture2D" uid="uid://4bkmxnci05yy" path="res://assets/catch of the day pic.png" id="42_qa4l8"]
+[ext_resource type="Texture2D" uid="uid://bf1bp8eoovq0v" path="res://assets/sprites/glow_sprite.png" id="43_6uvdw"]
+[ext_resource type="Texture2D" uid="uid://d3eu1j0fgk4ml" path="res://assets/sprites/glow_sprite_1.png" id="44_p2tfj"]
+[ext_resource type="Texture2D" uid="uid://2kp8o01qquhc" path="res://assets/sprites/glow_sprite_2.png" id="45_ud5o2"]
+[ext_resource type="Texture2D" uid="uid://dogkd1tehy1sj" path="res://assets/sprites/glow_sprite_3.png" id="46_2lm7g"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_imkyq"]
 animations = [{
@@ -253,6 +257,26 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_jsp3b"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("43_6uvdw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("44_p2tfj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_ud5o2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("46_2lm7g")
+}],
+"loop": false,
+"name": &"default",
+"speed": 5.0
+}]
+
 [node name="Ready" type="AnimatedSprite2D"]
 scale = Vector2(0.1, 0.1)
 sprite_frames = SubResource("SpriteFrames_imkyq")
@@ -371,3 +395,8 @@ scale = Vector2(20, 20)
 sprite_frames = SubResource("SpriteFrames_cnv7e")
 autoplay = "default"
 frame_progress = 0.228073
+
+[node name="Flash" type="AnimatedSprite2D" parent="Lose"]
+position = Vector2(-1200, -2200)
+scale = Vector2(140, 140)
+sprite_frames = SubResource("SpriteFrames_jsp3b")

@@ -1,4 +1,4 @@
-[gd_scene load_steps=71 format=3 uid="uid://drmd7uhajtg3d"]
+[gd_scene load_steps=72 format=3 uid="uid://drmd7uhajtg3d"]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_wdrl1"]
 [ext_resource type="CompressedTexture3D" uid="uid://cau1f5etmdrbm" path="res://assets/texture/LUT_test3.png" id="2_s15vb"]
@@ -64,6 +64,7 @@
 [ext_resource type="AudioStream" uid="uid://bm88n56emllv4" path="res://sounds/reel.mp3" id="59_diouo"]
 [ext_resource type="AudioStream" uid="uid://5hveab17orhm" path="res://sounds/horn.mp3" id="60_f5k76"]
 [ext_resource type="AudioStream" uid="uid://bobh7vkw6losl" path="res://sounds/goop.mp3" id="63_tteys"]
+[ext_resource type="AudioStream" uid="uid://bv4xjxcdgmf2i" path="res://sounds/camera.mp3" id="65_e3tcw"]
 
 [sub_resource type="Environment" id="Environment_w1gc4"]
 ambient_light_source = 2
@@ -441,3 +442,7 @@ pitch_scale = 2.0
 [node name="Goop" type="AudioStreamPlayer2D" parent="Audio"]
 stream = ExtResource("63_tteys")
 pitch_scale = 2.0
+
+[node name="Flash" type="AudioStreamPlayer2D" parent="Audio"]
+stream = ExtResource("65_e3tcw")
+volume_db = 1.0
