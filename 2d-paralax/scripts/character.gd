@@ -17,6 +17,9 @@ extends CharacterBody2D
 @export var fall_multiplier: float = 1.4
 @onready var shadow = $Shadow
 @export var shadow_position = Vector2(0.0, 0.0)
+
+@onready var audio = $"../Audio"
+
 var y_height = 0.0
 var y_velocity = 0.0
 var is_grounded = true
@@ -101,11 +104,14 @@ func _on_gamestart():
 	
 func _on_nextlevel(level):
 	nextlevel()	
+	audio.get_node("AltSplash").play()
+
 
 func on_damage(duration):
 	if (is_fishing or health <= 0 or is_trapped):
 		return
 
+	audio.get_node("Hit").play()
 	animator.play(&"hurt")
 	is_trapped = true
 	health = health - 1
@@ -113,14 +119,18 @@ func on_damage(duration):
 	if (health <= 0):
 		get_parent().get_node("Ready").get_node("Game/BaitIcon").play(&"no_health")
 		duration = 2
+		audio.get_node("PullReel").play()
+		audio.get_node("Music").stop()
+
+
 
 	get_parent().camera_shake.emit(0.025, 0.05)
 	await get_tree().create_timer(duration).timeout
 
 	if (health <= 0):
 		target_position = playable_position
+		audio.get_node("Reel").play()
 		is_fishing = true
-
 		bosswins.emit()
 	else:
 		is_trapped = false
@@ -130,6 +140,7 @@ func on_damage(duration):
 
 func handle_movement_input(delta, actionable) -> void:
 	if is_automoving:
+		audio.get_node("Running").play()
 		animator.play(&"run")
 		movement_axis = 1
 		animator.flip_h = false
@@ -154,8 +165,16 @@ func handle_movement_input(delta, actionable) -> void:
 	if (movement_axis != 0.0):
 		animator.play(&"run")
 		animator.flip_h = (movement_axis < 0.0)
+		if (is_grounded):
+			if (not audio.get_node("Running").is_playing()):
+				audio.get_node("Running").play()
+		else:
+			audio.get_node("Running").stop()
 	elif animator.is_playing() and animator.animation == &"run":
 		animator.play(&"default")
+	else:
+		audio.get_node("Running").stop()
+
 	
 func _process(delta: float) -> void:
 	# Should this be blocked while jumping
@@ -182,11 +201,13 @@ func fire_at_mouse() -> void:
 	subviewport.add_child(projectile_3d)
 	get_parent().add_child(projectile)
 	animator.play(&"attack")
+
 	assert(camera_3d)
 	projectile.setup(mouse_position, camera_3d, projectile_3d)
 	is_shooting = true
 	get_parent().camera_shake.emit(0.015, 0.05)
-	await get_tree().create_timer(0.05).timeout
+
+	await get_tree().create_timer(0.5).timeout
 	is_shooting = false
 	var is_animating = animator.is_playing() and animator.animation == &"attack"
 	if (is_animating):
@@ -201,9 +222,13 @@ func apply_canon(duration):
 
 func apply_net_trap():
 	is_caught = true
+	if (not audio.get_node("Goop").is_playing()):
+		audio.get_node("Goop").play()
 
 func free_net_trap():
 	is_caught = false
+	if (audio.get_node("Goop").is_playing()):
+		audio.get_node("Goop").stop()
 
 func apply_spawn_hit(spawn_duration):
 	if is_fishing:
