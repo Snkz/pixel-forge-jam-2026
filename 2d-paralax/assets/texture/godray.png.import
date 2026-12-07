@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b07yebf42q7xt"
-path.s3tc="res://.godot/imported/godray_gradient.png-083b860512b9d971c936423bf6e42ee3.s3tc.ctex"
+uid="uid://x3hgk0frr6h"
+path.s3tc="res://.godot/imported/godray.png-dff4f56ef5ce789d5a575d0437650c66.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/texture/godray_gradient.png"
-dest_files=["res://.godot/imported/godray_gradient.png-083b860512b9d971c936423bf6e42ee3.s3tc.ctex"]
+source_file="res://assets/texture/godray.png"
+dest_files=["res://.godot/imported/godray.png-dff4f56ef5ce789d5a575d0437650c66.s3tc.ctex"]
 
 [params]
 

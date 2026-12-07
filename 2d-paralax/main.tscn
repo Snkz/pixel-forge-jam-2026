@@ -1,8 +1,6 @@
-
 [gd_scene load_steps=70 format=3 uid="uid://drmd7uhajtg3d"]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_wdrl1"]
-[ext_resource type="Texture2D" uid="uid://2xm6ox8nanlv" path="res://assets/texture/sea_floor_tile.png" id="2_0f4qm"]
 [ext_resource type="Script" path="res://scripts/character.gd" id="2_v7doi"]
 [ext_resource type="PackedScene" uid="uid://cah00hktxd7p2" path="res://scenes/projectile.tscn" id="4_hs4q7"]
 [ext_resource type="PackedScene" uid="uid://bf46w7gyrra8i" path="res://scenes/background_primitive.tscn" id="4_hvslp"]
@@ -84,10 +82,6 @@ fog_depth_end = 473.2
 adjustment_enabled = true
 adjustment_contrast = 1.15
 adjustment_saturation = 1.05
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_atylg"]
-albedo_texture = ExtResource("2_0f4qm")
-uv1_scale = Vector3(50, 25, 2)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3c0y3"]
 shader = ExtResource("9_dr0ga")
@@ -251,8 +245,8 @@ light_energy = 0.515
 shadow_enabled = true
 
 [node name="TestFloor" type="CSGBox3D" parent="Background/SubViewportContainer/SubViewport/Background3D"]
+visible = false
 size = Vector3(50, 0.2, 100)
-material = SubResource("StandardMaterial3D_atylg")
 
 [node name="background_primitive" parent="Background/SubViewportContainer/SubViewport/Background3D" instance=ExtResource("4_hvslp")]
 visible = false
