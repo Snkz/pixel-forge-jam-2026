@@ -1,7 +1,7 @@
-[gd_scene load_steps=24 format=3 uid="uid://cbiosbxo7t0vj"]
+[gd_scene load_steps=28 format=3 uid="uid://cbiosbxo7t0vj"]
 
 [ext_resource type="PackedScene" uid="uid://dma1kws4rvkqf" path="res://scenes/water_plane.tscn" id="2_gd2ro"]
-[ext_resource type="PackedScene" path="res://scenes/floor_plane.tscn" id="2_i537e"]
+[ext_resource type="PackedScene" uid="uid://dgmjrmyvylmq7" path="res://scenes/floor_plane.tscn" id="2_i537e"]
 [ext_resource type="Material" uid="uid://b8gdhbo1hx2re" path="res://assets/materials/blockout_Mountain.material" id="4_edr2g"]
 [ext_resource type="Material" uid="uid://dji1rt4siuhug" path="res://assets/materials/blockout_rock.material" id="5_5ll0d"]
 [ext_resource type="Material" uid="uid://nhm8aoy8e807" path="res://assets/materials/blockout_grass.material" id="6_vwk5q"]
@@ -21,6 +21,10 @@
 [ext_resource type="PackedScene" uid="uid://dur46u0b5074q" path="res://assets/materials/tree_variations_palm_a.glb" id="18_ngvkq"]
 [ext_resource type="PackedScene" uid="uid://cq4tu088ih8u4" path="res://assets/materials/tree_variations_palm_b.glb" id="19_64u4q"]
 [ext_resource type="PackedScene" uid="uid://cq8h1fnsgi6nb" path="res://assets/models/godray2.glb" id="19_e272j"]
+[ext_resource type="PackedScene" uid="uid://mo7l4dy7wcn6" path="res://assets/models/lilypads/lilypad_bowl.glb" id="22_t2uin"]
+[ext_resource type="PackedScene" uid="uid://dvslxhbe8ffld" path="res://assets/models/lilypads/lilypad_flower.glb" id="23_i5rdo"]
+[ext_resource type="PackedScene" uid="uid://0yawuh6h777t" path="res://assets/models/lilypads/lilypad_flower_lip.glb" id="24_jn3rn"]
+[ext_resource type="PackedScene" uid="uid://4dlr22n18pl8" path="res://assets/models/lilypads/lilypad_flat_lip.glb" id="25_4kaop"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_olouf"]
 radial_segments = 12
@@ -1024,3 +1028,45 @@ transform = Transform3D(-0.149535, 0, -0.988756, 0, 1, 0, 0.988756, 0, -0.149535
 
 [node name="godray2" parent="." instance=ExtResource("19_e272j")]
 transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, -0.606324, 0)
+
+[node name="Lilypads" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.53143, 0)
+
+[node name="lilypad_bowl2" parent="Lilypads" instance=ExtResource("22_t2uin")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, -1.78915, 0, -0.0763378)
+
+[node name="lilypad_bowl4" parent="Lilypads" instance=ExtResource("22_t2uin")]
+transform = Transform3D(0.311205, 0, 0, 0, 0.311205, 0, 0, 0, 0.311205, -2.55392, 0, 1.51241)
+
+[node name="lilypad_bowl3" parent="Lilypads" instance=ExtResource("22_t2uin")]
+transform = Transform3D(-0.052549, 0, -0.192973, 0, 0.2, 0, 0.192973, 0, -0.052549, 3.86937, 0, -1.20667)
+
+[node name="lilypad_bowl5" parent="Lilypads" instance=ExtResource("22_t2uin")]
+transform = Transform3D(0.253011, 0, -0.133488, 0, 0.286066, 0, 0.133488, 0, 0.253011, 4.95353, -2.38419e-07, -0.946883)
+
+[node name="lilypad_flower2" parent="Lilypads" instance=ExtResource("23_i5rdo")]
+transform = Transform3D(0.175154, 0, -0.192148, 0, 0.26, 0, 0.192148, 0, 0.175154, 3.4697, 0, 3.00244)
+
+[node name="lilypad_flower_lip2" parent="Lilypads" instance=ExtResource("24_jn3rn")]
+transform = Transform3D(0.0963475, 0, 0.284108, 0, 0.3, 0, -0.284108, 0, 0.0963475, 1.10855, 0, -4.09528)
+
+[node name="lilypad_flat_lip2" parent="Lilypads" instance=ExtResource("25_4kaop")]
+transform = Transform3D(-0.257382, 0, -0.154125, 0, 0.3, 0, 0.154125, 0, -0.257382, -1.85074, 0, 1.23272)
+
+[node name="lilypad_flat_lip3" parent="Lilypads" instance=ExtResource("25_4kaop")]
+transform = Transform3D(-0.19647, 0, -0.226715, 0, 0.3, 0, 0.226715, 0, -0.19647, -2.6805, 0, 0.598818)
+
+[node name="lilypad_flat_lip4" parent="Lilypads" instance=ExtResource("25_4kaop")]
+transform = Transform3D(0.227112, 0, -0.19601, 0, 0.3, 0, 0.19601, 0, 0.227112, 4.10423, 0, -0.519474)
+
+[node name="lilypad_flat_lip5" parent="Lilypads" instance=ExtResource("25_4kaop")]
+transform = Transform3D(-0.0229739, 0, 0.299119, 0, 0.3, 0, -0.299119, 0, -0.0229739, 1.88033, 0, -3.94666)
+
+[node name="lilypad_flat_lip6" parent="Lilypads" instance=ExtResource("25_4kaop")]
+transform = Transform3D(-0.0229739, 0, 0.299119, 0, 0.3, 0, -0.299119, 0, -0.0229739, 0.452971, 2.38419e-07, -3.6647)
+
+[node name="lilypad_flat_lip7" parent="Lilypads" instance=ExtResource("25_4kaop")]
+transform = Transform3D(0.182199, 0, 0.104816, 0, 0.210197, 0, -0.104816, 0, 0.182199, 3.94043, 0, 2.43174)
+
+[node name="lilypad_flat_lip8" parent="Lilypads" instance=ExtResource("25_4kaop")]
+transform = Transform3D(-0.0157787, 0, -0.209604, 0, 0.210197, 0, 0.209604, 0, -0.0157787, 2.88188, 4.76837e-07, 3.32666)
