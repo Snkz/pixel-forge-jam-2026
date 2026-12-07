@@ -13,6 +13,8 @@ extends Node2D
 @export var max_camera_shake_offset = Vector2(100, 75) 
 @export var max_camera_roll = 0.1 
 
+@onready var audio = $Audio
+
 var rng = RandomNumberGenerator.new()
 var game_time = 0.0
 var camera_shake_lifetime = 0
@@ -54,27 +56,37 @@ func _ready() -> void:
 	get_node("Ready").connect("fishstart", _on_fishstart)
 	get_node("Ready").connect("fishfight", _on_fishfight)
 
-	get_node("Boss").connect("bossnextstage", _on_bossnextstage)	
+	get_node("Boss").connect("bossnextstage", _on_bossnextstage)
+	audio.get_node("Ambient").play()
 
 func _on_bossnextstage():
 	target_height = start_height
 	target_orbit = 4.0
 	camera_shake.emit(0.035, 0.25)
+	audio.get_node("Horn").play()
+
 
 func _on_gameover(win, duration):
 	if (win):
 		target_orbit = 9.0
 		target_height = 4.0
 		camera_shake.emit(0.035, duration)
+		audio.get_node("Sinking").play()
+
 	else:
 		target_height = start_height
 		target_orbit = 4.0
+		audio.get_node("AltSplash").play()
+
 
 
 func _on_gamestart():
 	target_orbit = orbit_radius
 	target_height = camera_height
 	camera_shake.emit(0.035, 0.25)
+	if (not audio.get_node("Music").is_playing()):
+			audio.get_node("Music").play()
+
 
 func _on_nextlevel(level):
 	target_orbit = orbit_radius
@@ -85,9 +97,17 @@ func _on_fishstart(wait):
 	target_height = camera_height + 2 
 	target_orbit = start_radius
 	camera_shake.emit(0.025, 0.15)
+	audio.get_node("Ambient").stop()
+	if (not audio.get_node("Music").is_playing()):
+		audio.get_node("Music").play()
+
 	
 func _on_fishfight(wait):
+	audio.get_node("Reel").play()
 	camera_shake.emit(0.025, 0.15)
+	await get_tree().create_timer(1.25).timeout
+	audio.get_node("Splash").play()
+
 	
 func _process(delta: float) -> void:
 	var decay_speed = 5
