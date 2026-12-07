@@ -3,20 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://nfsallalx2ud"
-path.s3tc="res://.godot/imported/displacement_map.png-1ffe95c11368cb3cc0139c9fe778e4ae.s3tc.ctex"
+path="res://.godot/imported/displacement_map.png-1ffe95c11368cb3cc0139c9fe778e4ae.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://assets/texture/displacement_map.png"
-dest_files=["res://.godot/imported/displacement_map.png-1ffe95c11368cb3cc0139c9fe778e4ae.s3tc.ctex"]
+dest_files=["res://.godot/imported/displacement_map.png-1ffe95c11368cb3cc0139c9fe778e4ae.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1
