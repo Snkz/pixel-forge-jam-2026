@@ -90,8 +90,9 @@ func bossdied():
 	
 func startgame():
 	game_started = true
-
+	
 	$Game/bossdial.play(&"boss_level_1")
+	$Intro/SpeedDial.play(&"caught")
 	$Game/BaitIcon.play(&"full_health")
 
 	$Win.visible = false

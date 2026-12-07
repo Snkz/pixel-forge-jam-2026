@@ -1,4 +1,4 @@
-[gd_scene load_steps=32 format=3 uid="uid://d332nekns1lcg"]
+[gd_scene load_steps=48 format=3 uid="uid://d332nekns1lcg"]
 
 [ext_resource type="Script" path="res://scripts/ready.gd" id="2_pd2do"]
 [ext_resource type="Texture2D" uid="uid://c1qsnl1mblbeq" path="res://assets/start screen/text_box.png" id="3_g55s6"]
@@ -12,20 +12,36 @@
 [ext_resource type="Texture2D" uid="uid://b7i37r66ofeqi" path="res://assets/dial animation/dial5.png" id="8_kssd5"]
 [ext_resource type="Texture2D" uid="uid://c6w1ld5eomsuw" path="res://assets/dial animation/dial6.png" id="9_q2thy"]
 [ext_resource type="Texture2D" uid="uid://d26nxlwwl5ep0" path="res://assets/dial animation/dial7.png" id="10_3rvu2"]
+[ext_resource type="Texture2D" uid="uid://datc3p1oy1skh" path="res://assets/dial animation/dial8.png" id="11_4ijuh"]
 [ext_resource type="Texture2D" uid="uid://b6rif5t7rn37f" path="res://assets/tacklebox.png" id="11_h425k"]
+[ext_resource type="Texture2D" uid="uid://cgtsphgmf7w0t" path="res://assets/dial animation/dial9.png" id="12_5hqrb"]
+[ext_resource type="Texture2D" uid="uid://is2dketev5yu" path="res://assets/dial animation/dial10.png" id="13_ub4vb"]
 [ext_resource type="Texture2D" uid="uid://dgkq6a50ydxfy" path="res://assets/sprites/pearl_test_2.png" id="13_xs7hi"]
 [ext_resource type="Texture2D" uid="uid://dqlwe7lklm7yl" path="res://assets/dial animation/bossmadd_3-1.png" id="14_ebbly"]
 [ext_resource type="Texture2D" uid="uid://e7w0jw5nes0c" path="res://assets/sprites/pearl_test_gold.png" id="14_pjb0e"]
+[ext_resource type="Texture2D" uid="uid://c2ge082dpy8ag" path="res://assets/dial animation/dial11.png" id="14_qt8am"]
 [ext_resource type="Texture2D" uid="uid://bcw1bse78misr" path="res://assets/dial animation/bossmadd_3-2.png" id="15_3y7kj"]
+[ext_resource type="Texture2D" uid="uid://bi1hbfn5q606u" path="res://assets/dial animation/dial12.png" id="15_62818"]
+[ext_resource type="Texture2D" uid="uid://plpm5irq86qe" path="res://assets/dial animation/dial13.png" id="16_bbnqn"]
 [ext_resource type="Texture2D" uid="uid://bu46bpq1gsdd7" path="res://assets/dial animation/bossmadd_3-3.png" id="16_qnh2i"]
 [ext_resource type="Texture2D" uid="uid://c48ucifq62txx" path="res://assets/dial animation/bossmad_2-1.png" id="17_64llt"]
+[ext_resource type="Texture2D" uid="uid://rbdfjxp53mqe" path="res://assets/dial animation/bossmad_1-4.png" id="17_880jd"]
+[ext_resource type="Texture2D" uid="uid://bj03evdcyut31" path="res://assets/dial animation/dial14.png" id="17_mcilq"]
 [ext_resource type="Texture2D" uid="uid://c2f0vu4qihsmh" path="res://assets/tacklebox_onelife.png" id="18_2ffj0"]
 [ext_resource type="Texture2D" uid="uid://qmfrr0d1da2f" path="res://assets/dial animation/bossmad_2-2.png" id="18_avhpj"]
 [ext_resource type="Texture2D" uid="uid://bk6pgjdbfxpit" path="res://assets/tacklebox_dead.png" id="18_i4ick"]
+[ext_resource type="Texture2D" uid="uid://bmbnyeutn5flv" path="res://assets/dial animation/dial15.png" id="18_rl4od"]
+[ext_resource type="Texture2D" uid="uid://c8f486baxwyj0" path="res://assets/dial animation/dial16.png" id="19_nsyue"]
 [ext_resource type="Texture2D" uid="uid://bn5hf4egjv81u" path="res://assets/dial animation/bossmad_2-3.png" id="19_pcne5"]
 [ext_resource type="Texture2D" uid="uid://dew3xpan0mnjc" path="res://assets/dial animation/bossmad_1-1.png" id="20_h2mj0"]
+[ext_resource type="Texture2D" uid="uid://br0prypegnj4w" path="res://assets/dial animation/bossmad_2-4.png" id="21_8ef0s"]
 [ext_resource type="Texture2D" uid="uid://cebbr4ribpon5" path="res://assets/dial animation/bossmad_1-2.png" id="21_yat0p"]
 [ext_resource type="Texture2D" uid="uid://dyg0yqsxj507h" path="res://assets/dial animation/bossmad_1-3.png" id="22_rw03x"]
+[ext_resource type="Texture2D" uid="uid://dqovx5el5or5c" path="res://assets/dial animation/bossmadd_3-4.png" id="25_1vqhm"]
+[ext_resource type="Texture2D" uid="uid://5daefkleldg7" path="res://assets/tacklebox_onelife_dmg1.png" id="36_pl7oe"]
+[ext_resource type="Texture2D" uid="uid://ghh15ad5b76w" path="res://assets/tacklebox_onelife_dmg2.png" id="37_dp5f1"]
+[ext_resource type="Texture2D" uid="uid://hubrpse4r5p5" path="res://assets/tacklebox_dmg1.png" id="39_i56op"]
+[ext_resource type="Texture2D" uid="uid://cqoiuhy80sa2s" path="res://assets/tacklebox_dmg2.png" id="40_nsy88"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_imkyq"]
 animations = [{
@@ -58,11 +74,13 @@ animations = [{
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("4_jkq5l")
+"texture": ExtResource("8_kssd5")
+}],
+"loop": true,
+"name": &"caught",
+"speed": 5.0
 }, {
-"duration": 1.0,
-"texture": ExtResource("5_kub7w")
-}, {
+"frames": [{
 "duration": 1.0,
 "texture": ExtResource("6_22yu0")
 }, {
@@ -85,33 +103,54 @@ animations = [{
 "texture": ExtResource("10_3rvu2")
 }, {
 "duration": 1.0,
-"texture": ExtResource("9_q2thy")
+"texture": ExtResource("11_4ijuh")
 }, {
 "duration": 1.0,
-"texture": ExtResource("8_kssd5")
+"texture": ExtResource("12_5hqrb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_ub4vb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_qt8am")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_62818")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_bbnqn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_mcilq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_rl4od")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_nsyue")
 }],
 "loop": true,
 "name": &"default",
-"speed": 5.0
+"speed": 10.0
 }]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_vp0qk"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("14_ebbly")
+"texture": ExtResource("20_h2mj0")
 }, {
 "duration": 1.0,
-"texture": ExtResource("15_3y7kj")
+"texture": ExtResource("21_yat0p")
 }, {
 "duration": 1.0,
-"texture": ExtResource("16_qnh2i")
+"texture": ExtResource("22_rw03x")
 }, {
 "duration": 1.0,
-"texture": ExtResource("15_3y7kj")
+"texture": ExtResource("17_880jd")
 }, {
 "duration": 1.0,
-"texture": ExtResource("14_ebbly")
+"texture": ExtResource("20_h2mj0")
 }],
 "loop": true,
 "name": &"boss_level_1",
@@ -128,7 +167,7 @@ animations = [{
 "texture": ExtResource("19_pcne5")
 }, {
 "duration": 1.0,
-"texture": ExtResource("18_avhpj")
+"texture": ExtResource("21_8ef0s")
 }, {
 "duration": 1.0,
 "texture": ExtResource("17_64llt")
@@ -139,19 +178,19 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("20_h2mj0")
+"texture": ExtResource("14_ebbly")
 }, {
 "duration": 1.0,
-"texture": ExtResource("21_yat0p")
+"texture": ExtResource("15_3y7kj")
 }, {
 "duration": 1.0,
-"texture": ExtResource("22_rw03x")
+"texture": ExtResource("16_qnh2i")
 }, {
 "duration": 1.0,
-"texture": ExtResource("21_yat0p")
+"texture": ExtResource("25_1vqhm")
 }, {
 "duration": 1.0,
-"texture": ExtResource("20_h2mj0")
+"texture": ExtResource("14_ebbly")
 }],
 "loop": true,
 "name": &"boss_level_3",
@@ -170,17 +209,35 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("18_2ffj0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_pl7oe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_dp5f1")
+}, {
+"duration": 1.0,
 "texture": ExtResource("18_i4ick")
 }],
-"loop": true,
+"loop": false,
 "name": &"no_health",
 "speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("11_h425k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_i56op")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_nsy88")
+}, {
+"duration": 1.0,
 "texture": ExtResource("18_2ffj0")
 }],
-"loop": true,
+"loop": false,
 "name": &"one_hp",
 "speed": 5.0
 }]
@@ -209,26 +266,15 @@ texture_filter = 1
 position = Vector2(3900, -3181.25)
 scale = Vector2(10, 10)
 sprite_frames = SubResource("SpriteFrames_7b8bl")
+animation = &"caught"
 autoplay = "default"
-frame_progress = 0.0882094
+frame_progress = 0.396572
 
 [node name="BaitIcon" type="Sprite2D" parent="Intro"]
 texture_filter = 1
 position = Vector2(-3900, -3181.25)
 scale = Vector2(10, 10)
 texture = ExtResource("11_h425k")
-
-[node name="SpeedTextbox" type="Sprite2D" parent="Intro"]
-texture_filter = 1
-position = Vector2(2700, -3481.25)
-scale = Vector2(11.65, 6.575)
-texture = ExtResource("3_g55s6")
-
-[node name="BiatTextbox" type="Sprite2D" parent="Intro"]
-texture_filter = 1
-position = Vector2(-2700, -3481.25)
-scale = Vector2(11.65, 6.575)
-texture = ExtResource("3_g55s6")
 
 [node name="Button" type="Button" parent="Intro"]
 offset_left = -1340.0
@@ -238,7 +284,7 @@ offset_bottom = 1400.0
 scale = Vector2(0.8, 0.8)
 theme_override_fonts/font = ExtResource("6_tsfyj")
 theme_override_font_sizes/font_size = 400
-text = "Cast your line!"
+text = "Reel it in!"
 flat = true
 
 [node name="Sprite2D" type="Sprite2D" parent="Intro/Button"]
@@ -257,12 +303,13 @@ texture = ExtResource("3_g55s6")
 [node name="Game" type="Node2D" parent="."]
 
 [node name="bossdial" type="AnimatedSprite2D" parent="Game"]
+texture_filter = 1
 position = Vector2(3900, -3181.25)
 scale = Vector2(10, 10)
 sprite_frames = SubResource("SpriteFrames_vp0qk")
-animation = &"boss_level_1"
+animation = &"boss_level_3"
 autoplay = "boss_level_1"
-frame_progress = 0.30319
+frame_progress = 0.464428
 
 [node name="BaitIcon" type="AnimatedSprite2D" parent="Game"]
 texture_filter = 1
@@ -270,6 +317,8 @@ position = Vector2(-3900, -3181.25)
 scale = Vector2(10, 10)
 sprite_frames = SubResource("SpriteFrames_x58m5")
 animation = &"one_hp"
+frame = 3
+frame_progress = 1.0
 
 [node name="Win" type="Node2D" parent="."]
 visible = false
