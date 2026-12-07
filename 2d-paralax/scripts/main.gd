@@ -79,11 +79,12 @@ func _on_gameover(win, duration):
 		audio.get_node("AltSplash").play()
 
 
-
 func _on_gamestart():
 	target_orbit = orbit_radius
 	target_height = camera_height
 	camera_shake.emit(0.035, 0.25)
+	audio.get_node("Ambient").stop()
+
 	if (not audio.get_node("Music").is_playing()):
 			audio.get_node("Music").play()
 

@@ -67,6 +67,8 @@ func levelstart(v):
 
 func _on_bosswins():
 	audio.get_node("Splash").play()
+	audio.get_node("Ambient").play()
+
 	clear_boss()
 	
 func _on_nextlevel(level):
