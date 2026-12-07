@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dkj1f604e3u8p"
-path.s3tc="res://.godot/imported/godray.png-8826ded6e5825ea6b99904b9843892e2.s3tc.ctex"
+uid="uid://clmuebyxkw5a1"
+path.s3tc="res://.godot/imported/bigboss_pull_0001.png-373ccc3adf6122b21e6306f7aa61d292.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/godray.png"
-dest_files=["res://.godot/imported/godray.png-8826ded6e5825ea6b99904b9843892e2.s3tc.ctex"]
+source_file="res://assets/bigboss_pull/bigboss_pull_0001.png"
+dest_files=["res://.godot/imported/bigboss_pull_0001.png-373ccc3adf6122b21e6306f7aa61d292.s3tc.ctex"]
 
 [params]
 

@@ -104,10 +104,7 @@ func _on_fishstart(wait):
 
 	
 func _on_fishfight(wait):
-	audio.get_node("Reel").play()
 	camera_shake.emit(0.025, 0.15)
-	await get_tree().create_timer(1.25).timeout
-	audio.get_node("Splash").play()
 
 	
 func _process(delta: float) -> void:

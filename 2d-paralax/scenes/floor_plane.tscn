@@ -1,0 +1,523 @@
+[gd_scene load_steps=3 format=3 uid="uid://dgmjrmyvylmq7"]
+
+[ext_resource type="Material" uid="uid://wlha6jfv40uc" path="res://assets/materials/MAT_seafloor.material" id="1_x616r"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_a32n5"]
+material = ExtResource("1_x616r")
+size = Vector2(5, 5)
+subdivide_width = 5
+subdivide_depth = 5
+
+[node name="water_plane" type="Node3D"]
+
+[node name="square" type="Node3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="square"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, 0.000192881)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="square"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.92229, 0.0332994, 0.000192881)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="square"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10.0777, 0.0332994, 0.000192881)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="square"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10.0777, 0.0332994, 10.0002)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="square"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, 10.0002)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="square"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.92229, 0.0332994, 10.0002)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="square"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10.0777, 0.0332994, -9.99981)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="square"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, -9.99981)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="square"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.92229, 0.0332994, -9.99981)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="square2" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="square2"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, 0.000192881)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="square2"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.92229, 0.0332994, 0.000192881)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="square2"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10.0777, 0.0332994, 0.000192881)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="square2"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10.0777, 0.0332994, 10.0002)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="square2"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, 10.0002)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="square2"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.92229, 0.0332994, 10.0002)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="square2"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10.0777, 0.0332994, -9.99981)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="square2"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, -9.99981)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="square2"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.92229, 0.0332994, -9.99981)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="square3" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="square3"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, 0.000192881)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="square3"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.92229, 0.0332994, 0.000192881)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="square3"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10.0777, 0.0332994, 0.000192881)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="square3"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10.0777, 0.0332994, 10.0002)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="square3"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, 10.0002)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="square3"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.92229, 0.0332994, 10.0002)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="square3"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10.0777, 0.0332994, -9.99981)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="square3"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, -9.99981)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="square3"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.92229, 0.0332994, -9.99981)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="square4" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, 30)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="square4"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, 0.000192881)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="square4"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.92229, 0.0332994, 0.000192881)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="square4"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10.0777, 0.0332994, 0.000192881)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="square4"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10.0777, 0.0332994, 10.0002)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="square4"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, 10.0002)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="square4"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.92229, 0.0332994, 10.0002)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="square4"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10.0777, 0.0332994, -9.99981)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="square4"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, -9.99981)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="square4"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.92229, 0.0332994, -9.99981)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="square5" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 30)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="square5"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, 0.000192881)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="square5"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.92229, 0.0332994, 0.000192881)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="square5"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10.0777, 0.0332994, 0.000192881)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="square5"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10.0777, 0.0332994, 10.0002)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="square5"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, 10.0002)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="square5"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.92229, 0.0332994, 10.0002)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="square5"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10.0777, 0.0332994, -9.99981)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="square5"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, -9.99981)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="square5"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.92229, 0.0332994, -9.99981)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="square6" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, 30)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="square6"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, 0.000192881)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="square6"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.92229, 0.0332994, 0.000192881)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="square6"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10.0777, 0.0332994, 0.000192881)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="square6"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10.0777, 0.0332994, 10.0002)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="square6"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, 10.0002)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="square6"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.92229, 0.0332994, 10.0002)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="square6"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10.0777, 0.0332994, -9.99981)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="square6"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, -9.99981)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="square6"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.92229, 0.0332994, -9.99981)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="square7" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, -30)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="square7"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, 0.000192881)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="square7"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.92229, 0.0332994, 0.000192881)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="square7"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10.0777, 0.0332994, 0.000192881)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="square7"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10.0777, 0.0332994, 10.0002)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="square7"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, 10.0002)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="square7"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.92229, 0.0332994, 10.0002)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="square7"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10.0777, 0.0332994, -9.99981)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="square7"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, -9.99981)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="square7"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.92229, 0.0332994, -9.99981)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="square8" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -30)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="square8"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, 0.000192881)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="square8"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.92229, 0.0332994, 0.000192881)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="square8"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10.0777, 0.0332994, 0.000192881)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="square8"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10.0777, 0.0332994, 10.0002)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="square8"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, 10.0002)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="square8"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.92229, 0.0332994, 10.0002)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="square8"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10.0777, 0.0332994, -9.99981)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="square8"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, -9.99981)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="square8"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.92229, 0.0332994, -9.99981)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="square9" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, -30)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="square9"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, 0.000192881)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="square9"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.92229, 0.0332994, 0.000192881)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="square9"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10.0777, 0.0332994, 0.000192881)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="square9"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10.0777, 0.0332994, 10.0002)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="square9"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, 10.0002)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="square9"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.92229, 0.0332994, 10.0002)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="square9"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10.0777, 0.0332994, -9.99981)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="square9"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0777063, 0.0332994, -9.99981)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="square9"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.92229, 0.0332994, -9.99981)
+mesh = SubResource("PlaneMesh_a32n5")
+skeleton = NodePath("../..")
+metadata/_edit_group_ = true

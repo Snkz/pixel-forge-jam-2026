@@ -96,7 +96,7 @@ func startgame():
 
 	$Win.visible = false
 	$Lose.visible = false
-	var wait = 1.5
+	var wait = 1
 	fishfight.emit(wait)
 	await get_tree().create_timer(wait).timeout
 	fishstart.emit(wait)

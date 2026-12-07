@@ -78,7 +78,11 @@ func _on_fishstart(wait):
 	boss_3d.play("rage")
 
 func _on_fishfight(wait):
-	boss_3d.play("attack")
+	await get_tree().create_timer(0.5).timeout
+	boss_3d.play("pull")
+	audio.get_node("Reel").play()
+	await get_tree().create_timer(0.4).timeout
+	audio.get_node("Splash").play()
 
 func _on_gamestart():
 	levelstart(0)

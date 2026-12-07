@@ -206,7 +206,7 @@ frame_progress = 0.228073
 
 [node name="SpeedDial" type="AnimatedSprite2D" parent="Intro"]
 texture_filter = 1
-position = Vector2(3900, -2700)
+position = Vector2(3900, -3181.25)
 scale = Vector2(10, 10)
 sprite_frames = SubResource("SpriteFrames_7b8bl")
 autoplay = "default"
@@ -214,19 +214,19 @@ frame_progress = 0.0882094
 
 [node name="BaitIcon" type="Sprite2D" parent="Intro"]
 texture_filter = 1
-position = Vector2(-3900, -2700)
+position = Vector2(-3900, -3181.25)
 scale = Vector2(10, 10)
 texture = ExtResource("11_h425k")
 
 [node name="SpeedTextbox" type="Sprite2D" parent="Intro"]
 texture_filter = 1
-position = Vector2(2700, -3000)
+position = Vector2(2700, -3481.25)
 scale = Vector2(11.65, 6.575)
 texture = ExtResource("3_g55s6")
 
 [node name="BiatTextbox" type="Sprite2D" parent="Intro"]
 texture_filter = 1
-position = Vector2(-2700, -3000)
+position = Vector2(-2700, -3481.25)
 scale = Vector2(11.65, 6.575)
 texture = ExtResource("3_g55s6")
 
@@ -255,10 +255,9 @@ scale = Vector2(20.7, 1.2)
 texture = ExtResource("3_g55s6")
 
 [node name="Game" type="Node2D" parent="."]
-visible = false
 
 [node name="bossdial" type="AnimatedSprite2D" parent="Game"]
-position = Vector2(3900, -2700)
+position = Vector2(3900, -3181.25)
 scale = Vector2(10, 10)
 sprite_frames = SubResource("SpriteFrames_vp0qk")
 animation = &"boss_level_1"
@@ -267,7 +266,7 @@ frame_progress = 0.30319
 
 [node name="BaitIcon" type="AnimatedSprite2D" parent="Game"]
 texture_filter = 1
-position = Vector2(-3900, -2700)
+position = Vector2(-3900, -3181.25)
 scale = Vector2(10, 10)
 sprite_frames = SubResource("SpriteFrames_x58m5")
 animation = &"one_hp"

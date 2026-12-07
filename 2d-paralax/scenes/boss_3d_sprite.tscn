@@ -1,4 +1,4 @@
-[gd_scene load_steps=79 format=3 uid="uid://p6xpdukvvh52"]
+[gd_scene load_steps=98 format=3 uid="uid://p6xpdukvvh52"]
 
 [ext_resource type="Texture2D" uid="uid://bdfqmbkk5biei" path="res://assets/bigboss_attack_cannon/bigboss_attack_cannon_1.png" id="2_cerfr"]
 [ext_resource type="Texture2D" uid="uid://2papxjwqwa07" path="res://assets/bigboss_attack_cannon/bigboss_attack_cannon_2.png" id="3_e8c0v"]
@@ -44,20 +44,39 @@
 [ext_resource type="Texture2D" uid="uid://chnka8jg4pqkb" path="res://assets/bigboss_attack_urchin_left/bigboss_attack_urchin_left_10.png" id="23_b8jfa"]
 [ext_resource type="Texture2D" uid="uid://hw6uxwbwubj2" path="res://assets/bigboss_attack_net/bigboss_attack_net_10.png" id="23_p2875"]
 [ext_resource type="Texture2D" uid="uid://byhffrabvj5a5" path="res://assets/bigboss_attack_urchin_left/bigboss_attack_urchin_left_11.png" id="24_hmxt8"]
+[ext_resource type="Texture2D" uid="uid://clmuebyxkw5a1" path="res://assets/bigboss_pull/bigboss_pull_0001.png" id="24_jxtqj"]
 [ext_resource type="Texture2D" uid="uid://u1mclfqc4ak6" path="res://assets/bigboss_rage/bigboss_rage_11.png" id="24_mfjno"]
 [ext_resource type="Texture2D" uid="uid://ccbx6olg28dnq" path="res://assets/bigboss_rage/bigboss_rage_12.png" id="25_abytw"]
+[ext_resource type="Texture2D" uid="uid://bb1oscj32c88s" path="res://assets/bigboss_pull/bigboss_pull_0002.png" id="25_g4t28"]
+[ext_resource type="Texture2D" uid="uid://b1hs6ly343lu" path="res://assets/bigboss_pull/bigboss_pull_0003.png" id="26_ctcc1"]
+[ext_resource type="Texture2D" uid="uid://wywgjisv1t03" path="res://assets/bigboss_pull/bigboss_pull_0004.png" id="27_td0wi"]
+[ext_resource type="Texture2D" uid="uid://c1fypbjdlal4o" path="res://assets/bigboss_pull/bigboss_pull_0005.png" id="28_swe7g"]
+[ext_resource type="Texture2D" uid="uid://df4ugysn2mlb7" path="res://assets/bigboss_pull/bigboss_pull_0006.png" id="29_ruhpk"]
+[ext_resource type="Texture2D" uid="uid://ca2yf4yu748hu" path="res://assets/bigboss_pull/bigboss_pull_0007.png" id="30_tccbi"]
+[ext_resource type="Texture2D" uid="uid://bodrsw21cfpu4" path="res://assets/bigboss_pull/bigboss_pull_0008.png" id="31_dsjcy"]
+[ext_resource type="Texture2D" uid="uid://bv3exytccqtjq" path="res://assets/bigboss_pull/bigboss_pull_0009.png" id="32_e68ib"]
+[ext_resource type="Texture2D" uid="uid://cf81g20uunkju" path="res://assets/bigboss_pull/bigboss_pull_0010.png" id="33_24y6r"]
+[ext_resource type="Texture2D" uid="uid://clba8ec6cuerd" path="res://assets/bigboss_pull/bigboss_pull_0011.png" id="34_usc3g"]
+[ext_resource type="Texture2D" uid="uid://dn6qe4l24h5qf" path="res://assets/bigboss_pull/bigboss_pull_0012.png" id="35_2jqdr"]
 [ext_resource type="Texture2D" uid="uid://cj3gvekjpj4nd" path="res://assets/bigboss_relax/bigboss_relax_0001.png" id="36_qb0o7"]
+[ext_resource type="Texture2D" uid="uid://fl34v0wn0epv" path="res://assets/bigboss_pull/bigboss_pull_0013.png" id="36_wgwmq"]
 [ext_resource type="Texture2D" uid="uid://pydkaf06ap43" path="res://assets/bigboss_attack_urchin_right/bigboss_attack_urchin_right_1.png" id="37_b7jlo"]
+[ext_resource type="Texture2D" uid="uid://br7udydhmbprj" path="res://assets/bigboss_pull/bigboss_pull_0014.png" id="37_b8w2e"]
 [ext_resource type="Texture2D" uid="uid://iag1nno3oton" path="res://assets/bigboss_relax/bigboss_relax_0002.png" id="37_e7w7w"]
 [ext_resource type="Texture2D" uid="uid://dffnv2g5dapx4" path="res://assets/bigboss_attack_urchin_right/bigboss_attack_urchin_right_2.png" id="38_iexgj"]
 [ext_resource type="Texture2D" uid="uid://xlqmls2assq2" path="res://assets/bigboss_relax/bigboss_relax_0003.png" id="38_k2s31"]
+[ext_resource type="Texture2D" uid="uid://xrdg7vpk57ae" path="res://assets/bigboss_pull/bigboss_pull_0015.png" id="38_w702r"]
 [ext_resource type="Texture2D" uid="uid://d1ujpbesgpe16" path="res://assets/bigboss_relax/bigboss_relax_0004.png" id="39_ch4e5"]
 [ext_resource type="Texture2D" uid="uid://doic6n58w5vt5" path="res://assets/bigboss_attack_urchin_right/bigboss_attack_urchin_right_3.png" id="39_jlkie"]
+[ext_resource type="Texture2D" uid="uid://do8w8y12e2fd3" path="res://assets/bigboss_pull/bigboss_pull_0016.png" id="39_t2dwl"]
+[ext_resource type="Texture2D" uid="uid://bc27rkjjk1hwp" path="res://assets/bigboss_pull/bigboss_pull_0017.png" id="40_2k2xm"]
 [ext_resource type="Texture2D" uid="uid://caao04bjc2b8s" path="res://assets/bigboss_relax/bigboss_relax_0005.png" id="40_8urpe"]
 [ext_resource type="Texture2D" uid="uid://biateciyvdreg" path="res://assets/bigboss_attack_urchin_right/bigboss_attack_urchin_right_4.png" id="40_mpvop"]
+[ext_resource type="Texture2D" uid="uid://cf2bc746f7xfj" path="res://assets/bigboss_pull/bigboss_pull_0018.png" id="41_1s7fq"]
 [ext_resource type="Texture2D" uid="uid://blqkv31nbhrog" path="res://assets/bigboss_attack_urchin_right/bigboss_attack_urchin_right_5.png" id="41_pgm40"]
 [ext_resource type="Texture2D" uid="uid://cl1o4np0bwn0r" path="res://assets/bigboss_relax/bigboss_relax_0006.png" id="41_uvbsm"]
 [ext_resource type="Texture2D" uid="uid://bq4gmo4inu4dt" path="res://assets/bigboss_attack_urchin_right/bigboss_attack_urchin_right_6.png" id="42_ts6yd"]
+[ext_resource type="Texture2D" uid="uid://dq8360texjekf" path="res://assets/bigboss_pull/bigboss_pull_0019.png" id="42_v8v44"]
 [ext_resource type="Texture2D" uid="uid://bb8wi1jq4y1no" path="res://assets/bigboss_relax/bigboss_relax_0007.png" id="42_yvrk8"]
 [ext_resource type="Texture2D" uid="uid://3ijyipxnrm53" path="res://assets/bigboss_attack_urchin_right/bigboss_attack_urchin_right_7.png" id="43_0gu6m"]
 [ext_resource type="Texture2D" uid="uid://bg6rbxqh8h87r" path="res://assets/bigboss_relax/bigboss_relax_0008.png" id="43_b7xy5"]
@@ -176,6 +195,68 @@ animations = [{
 "loop": false,
 "name": &"net_throw",
 "speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("24_jxtqj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_g4t28")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_ctcc1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_td0wi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_swe7g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_ruhpk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_tccbi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_dsjcy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_e68ib")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_24y6r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_usc3g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_2jqdr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_wgwmq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_b8w2e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_w702r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_t2dwl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_2k2xm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_1s7fq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_v8v44")
+}],
+"loop": false,
+"name": &"pull",
+"speed": 24.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -366,5 +447,5 @@ alpha_cut = 1
 alpha_antialiasing_mode = 2
 texture_filter = 0
 sprite_frames = SubResource("SpriteFrames_kdlfo")
-animation = &"start"
+animation = &"pull"
 autoplay = "idle"

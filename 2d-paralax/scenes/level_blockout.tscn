@@ -1,6 +1,7 @@
-[gd_scene load_steps=23 format=3 uid="uid://cbiosbxo7t0vj"]
+[gd_scene load_steps=24 format=3 uid="uid://cbiosbxo7t0vj"]
 
 [ext_resource type="PackedScene" uid="uid://dma1kws4rvkqf" path="res://scenes/water_plane.tscn" id="2_gd2ro"]
+[ext_resource type="PackedScene" path="res://scenes/floor_plane.tscn" id="2_i537e"]
 [ext_resource type="Material" uid="uid://b8gdhbo1hx2re" path="res://assets/materials/blockout_Mountain.material" id="4_edr2g"]
 [ext_resource type="Material" uid="uid://dji1rt4siuhug" path="res://assets/materials/blockout_rock.material" id="5_5ll0d"]
 [ext_resource type="Material" uid="uid://nhm8aoy8e807" path="res://assets/materials/blockout_grass.material" id="6_vwk5q"]
@@ -50,6 +51,9 @@ adjustment_saturation = 1.05
 
 [node name="water_plane" parent="." instance=ExtResource("2_gd2ro")]
 transform = Transform3D(1.9, 0, 0, 0, 1.9, 0, 0, 0, 1.9, 0, 0.379, 0)
+
+[node name="floor_plane" parent="." instance=ExtResource("2_i537e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
 
 [node name="blockout" type="Node3D" parent="."]
 
@@ -1019,4 +1023,4 @@ transform = Transform3D(0.98405, 0, -0.177892, 0, 1, 0, 0.177892, 0, 0.98405, 58
 transform = Transform3D(-0.149535, 0, -0.988756, 0, 1, 0, 0.988756, 0, -0.149535, 12.791, 0, 100.612)
 
 [node name="godray2" parent="." instance=ExtResource("19_e272j")]
-transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0, -2.10324, 0)
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, -0.606324, 0)

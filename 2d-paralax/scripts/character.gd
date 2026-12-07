@@ -63,7 +63,8 @@ func _on_gameover(win, duration):
 		visible = true
 		is_automoving = true
 		position.y -= 10
-		scale *= 0.6
+		target_position.y -= 10
+		scale *= 0.55
 	else:
 		visible = false
 		is_automoving = true
@@ -96,6 +97,8 @@ func nextlevel():
 	is_shooting = false
 	visible = true
 	is_fishing = false
+	position = playable_position
+
 	
 func _on_gamestart():
 	position = fish_position
