@@ -64,13 +64,17 @@ func _on_bosswins():
 
 	var duration = 4
 	gameover.emit(false, duration)
-	await get_tree().create_timer(duration).timeout
-	
+	$Lose/Button.visible = false
+
+	await get_tree().create_timer(0.25).timeout
+
 	$Intro.visible = false
 	$Game.visible = false
 	$Win.visible = false
 	$Lose.visible = true
-	await get_tree().create_timer(0.25).timeout
+	await get_tree().create_timer(duration).timeout
+	$Lose/Button.visible = true
+
 	game_started = false
 	
 func bossdied():
