@@ -268,7 +268,7 @@ scale = Vector2(10, 10)
 sprite_frames = SubResource("SpriteFrames_7b8bl")
 animation = &"caught"
 autoplay = "default"
-frame_progress = 0.396572
+frame_progress = 0.471984
 
 [node name="BaitIcon" type="Sprite2D" parent="Intro"]
 texture_filter = 1
@@ -309,7 +309,7 @@ scale = Vector2(10, 10)
 sprite_frames = SubResource("SpriteFrames_vp0qk")
 animation = &"boss_level_3"
 autoplay = "boss_level_1"
-frame_progress = 0.464428
+frame_progress = 0.53984
 
 [node name="BaitIcon" type="AnimatedSprite2D" parent="Game"]
 texture_filter = 1
