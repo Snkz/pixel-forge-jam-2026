@@ -3,20 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://e4v8ww55odb7"
-path.s3tc="res://.godot/imported/sea_foam_tile.png-75ec194e915c451b070ab0dc69768b3d.s3tc.ctex"
+path="res://.godot/imported/sea_foam_tile.png-75ec194e915c451b070ab0dc69768b3d.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://assets/texture/sea_foam_tile.png"
-dest_files=["res://.godot/imported/sea_foam_tile.png-75ec194e915c451b070ab0dc69768b3d.s3tc.ctex"]
+dest_files=["res://.godot/imported/sea_foam_tile.png-75ec194e915c451b070ab0dc69768b3d.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

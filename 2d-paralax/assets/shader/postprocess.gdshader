@@ -18,10 +18,10 @@ void fragment() {
 	centered.x *= aspect;
 	float d = length(centered);
     vec4 col = texture(TEXTURE, uv);
-	
+
 	float r = radius * (1.0 - intensity * 0.5) * 0.15 * intensity;
 	float edge = smoothstep(r, r + softness, d) * intensity;
-	
+
 	vec2 off = centered / max(d, 0.0001) * SCREEN_PIXEL_SIZE * chroma_offset * edge;
 	vec3 col_vignette;
 	col_vignette.r = texture(screen_texture, uv + off).r;
@@ -30,7 +30,7 @@ void fragment() {
 
 	float grey = dot(col_vignette, vec3(0.299, 0.587, 0.114));
 	col_vignette = mix(col_vignette, vignette_color.rgb, clamp(edge * vignette_color.a, 0.0, 1.0));
-		
+
 	vec4 final_col = vec4(col_vignette, 1.0);
 
     COLOR = final_col;

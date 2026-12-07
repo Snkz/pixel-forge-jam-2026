@@ -3,20 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://drpuhu23n3dn1"
-path.s3tc="res://.godot/imported/urchin_idle_3.png-02161f36f8e91e838286cbbeda2d5758.s3tc.ctex"
+path="res://.godot/imported/urchin_idle_3.png-02161f36f8e91e838286cbbeda2d5758.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://assets/urchin/urchin_idle_3.png"
-dest_files=["res://.godot/imported/urchin_idle_3.png-02161f36f8e91e838286cbbeda2d5758.s3tc.ctex"]
+dest_files=["res://.godot/imported/urchin_idle_3.png-02161f36f8e91e838286cbbeda2d5758.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

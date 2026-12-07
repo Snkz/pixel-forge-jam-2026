@@ -3,20 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bd0f6e43pvtkj"
-path.s3tc="res://.godot/imported/lightning_3.png-957771c3b4e17afa358d284dfcc6f073.s3tc.ctex"
+path="res://.godot/imported/lightning_3.png-957771c3b4e17afa358d284dfcc6f073.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://assets/lightning/lightning_3.png"
-dest_files=["res://.godot/imported/lightning_3.png-957771c3b4e17afa358d284dfcc6f073.s3tc.ctex"]
+dest_files=["res://.godot/imported/lightning_3.png-957771c3b4e17afa358d284dfcc6f073.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1
