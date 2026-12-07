@@ -1,4 +1,4 @@
-[gd_scene load_steps=48 format=3 uid="uid://d332nekns1lcg"]
+[gd_scene load_steps=55 format=3 uid="uid://d332nekns1lcg"]
 
 [ext_resource type="Script" path="res://scripts/ready.gd" id="2_pd2do"]
 [ext_resource type="Texture2D" uid="uid://c1qsnl1mblbeq" path="res://assets/start screen/text_box.png" id="3_g55s6"]
@@ -18,7 +18,6 @@
 [ext_resource type="Texture2D" uid="uid://is2dketev5yu" path="res://assets/dial animation/dial10.png" id="13_ub4vb"]
 [ext_resource type="Texture2D" uid="uid://dgkq6a50ydxfy" path="res://assets/sprites/pearl_test_2.png" id="13_xs7hi"]
 [ext_resource type="Texture2D" uid="uid://dqlwe7lklm7yl" path="res://assets/dial animation/bossmadd_3-1.png" id="14_ebbly"]
-[ext_resource type="Texture2D" uid="uid://e7w0jw5nes0c" path="res://assets/sprites/pearl_test_gold.png" id="14_pjb0e"]
 [ext_resource type="Texture2D" uid="uid://c2ge082dpy8ag" path="res://assets/dial animation/dial11.png" id="14_qt8am"]
 [ext_resource type="Texture2D" uid="uid://bcw1bse78misr" path="res://assets/dial animation/bossmadd_3-2.png" id="15_3y7kj"]
 [ext_resource type="Texture2D" uid="uid://bi1hbfn5q606u" path="res://assets/dial animation/dial12.png" id="15_62818"]
@@ -42,6 +41,12 @@
 [ext_resource type="Texture2D" uid="uid://ghh15ad5b76w" path="res://assets/tacklebox_onelife_dmg2.png" id="37_dp5f1"]
 [ext_resource type="Texture2D" uid="uid://hubrpse4r5p5" path="res://assets/tacklebox_dmg1.png" id="39_i56op"]
 [ext_resource type="Texture2D" uid="uid://cqoiuhy80sa2s" path="res://assets/tacklebox_dmg2.png" id="40_nsy88"]
+[ext_resource type="Texture2D" uid="uid://4bkmxnci05yy" path="res://assets/catch of the day pic.png" id="42_qa4l8"]
+[ext_resource type="Texture2D" uid="uid://d0p7usm0iiise" path="res://assets/winscreen_frame.png" id="42_steow"]
+[ext_resource type="Texture2D" uid="uid://bf1bp8eoovq0v" path="res://assets/sprites/glow_sprite.png" id="43_6uvdw"]
+[ext_resource type="Texture2D" uid="uid://d3eu1j0fgk4ml" path="res://assets/sprites/glow_sprite_1.png" id="44_p2tfj"]
+[ext_resource type="Texture2D" uid="uid://2kp8o01qquhc" path="res://assets/sprites/glow_sprite_2.png" id="45_ud5o2"]
+[ext_resource type="Texture2D" uid="uid://dogkd1tehy1sj" path="res://assets/sprites/glow_sprite_3.png" id="46_2lm7g"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_imkyq"]
 animations = [{
@@ -242,6 +247,37 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_yl0c3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("42_qa4l8")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jsp3b"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("43_6uvdw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("44_p2tfj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_ud5o2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("46_2lm7g")
+}],
+"loop": false,
+"name": &"default",
+"speed": 5.0
+}]
+
 [node name="Ready" type="AnimatedSprite2D"]
 scale = Vector2(0.1, 0.1)
 sprite_frames = SubResource("SpriteFrames_imkyq")
@@ -252,6 +288,7 @@ script = ExtResource("2_pd2do")
 one_shot = true
 
 [node name="Intro" type="Node2D" parent="."]
+visible = false
 
 [node name="Bobber" type="AnimatedSprite2D" parent="Intro"]
 texture_filter = 1
@@ -321,15 +358,53 @@ frame = 3
 frame_progress = 1.0
 
 [node name="Win" type="Node2D" parent="."]
-visible = false
 
 [node name="Test" type="Sprite2D" parent="Win"]
+visible = false
 scale = Vector2(50, 50)
 texture = ExtResource("13_xs7hi")
 
-[node name="Lose" type="Node2D" parent="."]
-visible = false
-
-[node name="Test" type="Sprite2D" parent="Lose"]
+[node name="Sprite2D" type="Sprite2D" parent="Win"]
+texture_filter = 1
+position = Vector2(0, -1500)
 scale = Vector2(50, 50)
-texture = ExtResource("14_pjb0e")
+texture = ExtResource("42_steow")
+
+[node name="Lose" type="Node2D" parent="."]
+
+[node name="Catch" type="AnimatedSprite2D" parent="Lose"]
+position = Vector2(-1220, -2120)
+scale = Vector2(8, 8)
+sprite_frames = SubResource("SpriteFrames_yl0c3")
+autoplay = "default"
+
+[node name="Button" type="Button" parent="Lose"]
+offset_left = -1340.0
+offset_top = 470.0
+offset_right = 1860.0
+offset_bottom = 1400.0
+scale = Vector2(0.8, 0.8)
+theme_override_fonts/font = ExtResource("6_tsfyj")
+theme_override_font_sizes/font_size = 400
+text = "Reel it in!"
+flat = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Lose/Button"]
+show_behind_parent = true
+texture_filter = 1
+position = Vector2(1630, 490)
+scale = Vector2(35, 11)
+texture = ExtResource("3_g55s6")
+
+[node name="Bobber" type="AnimatedSprite2D" parent="Lose"]
+texture_filter = 1
+position = Vector2(0, -100)
+scale = Vector2(20, 20)
+sprite_frames = SubResource("SpriteFrames_cnv7e")
+autoplay = "default"
+frame_progress = 0.228073
+
+[node name="Flash" type="AnimatedSprite2D" parent="Lose"]
+position = Vector2(-1200, -2200)
+scale = Vector2(140, 140)
+sprite_frames = SubResource("SpriteFrames_jsp3b")

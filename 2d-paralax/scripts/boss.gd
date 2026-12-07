@@ -43,6 +43,8 @@ func _ready() -> void:
 	get_parent().get_node("Ready").connect("gameover", _on_gameover)
 	get_parent().get_node("Ready").connect("nextlevel", _on_nextlevel)
 	get_parent().get_node("Character").connect("bosswins", _on_bosswins)
+	get_parent().get_node("Character").connect("fishstruggle", _on_fishstruggle)
+
 	
 	boss_3d.play("start")
 
@@ -65,6 +67,11 @@ func levelstart(v):
 	if (level < 1):
 		$SpawnTimer.stop();
 
+func _on_fishstruggle():
+	clear_boss()
+	boss_3d.play("pull")
+
+	
 func _on_bosswins():
 	audio.get_node("Splash").play()
 	audio.get_node("Ambient").play()
@@ -224,7 +231,8 @@ func hit_boss():
 	boss_3d.play("hurt")
 	audio.get_node("Lightning").play()
 
-	if (hit_count == 10 + 10 * level):
+	#if (hit_count == 10 + 10 * level):
+	if (hit_count == 1):
 		await get_tree().create_timer(0.25).timeout
 		clear_boss()
 		bossnextstage.emit()

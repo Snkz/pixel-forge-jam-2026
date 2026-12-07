@@ -1,4 +1,4 @@
-[gd_scene load_steps=71 format=3 uid="uid://drmd7uhajtg3d"]
+[gd_scene load_steps=72 format=3 uid="uid://drmd7uhajtg3d"]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_wdrl1"]
 [ext_resource type="CompressedTexture3D" uid="uid://cau1f5etmdrbm" path="res://assets/texture/LUT_test3.png" id="2_s15vb"]
@@ -44,7 +44,7 @@
 [ext_resource type="Texture2D" uid="uid://j17dqshbwfoa" path="res://assets/char_hurt/char_hurt_8.png" id="28_d15on"]
 [ext_resource type="Texture2D" uid="uid://dwaepu0ocu7ra" path="res://assets/char_hurt/char_hurt_9.png" id="29_sh60v"]
 [ext_resource type="Texture2D" uid="uid://b7krw5n60qm0o" path="res://assets/char_hurt/char_hurt_10.png" id="30_0ykrp"]
-[ext_resource type="PackedScene" uid="uid://bmau3r1rknc4e" path="res://scenes/canon.tscn" id="31_nkru3"]
+[ext_resource type="PackedScene" path="res://scenes/canon.tscn" id="31_nkru3"]
 [ext_resource type="PackedScene" uid="uid://d332nekns1lcg" path="res://scenes/ready.tscn" id="34_g6ceh"]
 [ext_resource type="PackedScene" uid="uid://cidmorn5nx26x" path="res://scenes/boss_projectile.tscn" id="34_rx70g"]
 [ext_resource type="PackedScene" uid="uid://bklv5iojnmflb" path="res://scenes/net_3d.tscn" id="45_ld52i"]
@@ -64,6 +64,7 @@
 [ext_resource type="AudioStream" uid="uid://bm88n56emllv4" path="res://sounds/reel.mp3" id="59_diouo"]
 [ext_resource type="AudioStream" uid="uid://5hveab17orhm" path="res://sounds/horn.mp3" id="60_f5k76"]
 [ext_resource type="AudioStream" uid="uid://bobh7vkw6losl" path="res://sounds/goop.mp3" id="63_tteys"]
+[ext_resource type="AudioStream" uid="uid://bv4xjxcdgmf2i" path="res://sounds/camera.mp3" id="65_e3tcw"]
 
 [sub_resource type="Environment" id="Environment_w1gc4"]
 ambient_light_source = 2
@@ -441,3 +442,7 @@ pitch_scale = 2.0
 [node name="Goop" type="AudioStreamPlayer2D" parent="Audio"]
 stream = ExtResource("63_tteys")
 pitch_scale = 2.0
+
+[node name="Flash" type="AudioStreamPlayer2D" parent="Audio"]
+stream = ExtResource("65_e3tcw")
+volume_db = 1.0

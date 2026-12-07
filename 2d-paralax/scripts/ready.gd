@@ -5,6 +5,8 @@ signal nextlevel(level)
 signal fishstart(wait)
 signal fishfight(wait)
 
+@onready var audio = $"../Audio"
+
 var game_started = true
 var start_tick = -1
 var level = 0
@@ -60,17 +62,30 @@ func _on_bosswins():
 	$Game.visible = false
 	$Win.visible = false
 	$Lose.visible = false
-	await get_tree().create_timer(1.5).timeout
+
+	await get_tree().create_timer(1).timeout
 
 	var duration = 4
 	gameover.emit(false, duration)
-	await get_tree().create_timer(duration).timeout
-	
+	$Lose/Button.visible = false
+	$Lose/Flash.visible = true
+
+	await get_tree().create_timer(0.25).timeout
+
+	$Lose.visible = true
 	$Intro.visible = false
 	$Game.visible = false
 	$Win.visible = false
-	$Lose.visible = true
-	await get_tree().create_timer(0.25).timeout
+	
+	
+	$Lose/Flash.play(&"default")
+	audio.get_node("Flash").play()
+	await get_tree().create_timer(0.1).timeout
+	$Lose/Flash.visible = false
+
+	await get_tree().create_timer(duration).timeout
+	$Lose/Button.visible = true
+
 	game_started = false
 	
 func bossdied():
