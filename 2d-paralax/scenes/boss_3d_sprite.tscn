@@ -254,7 +254,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("42_v8v44")
 }],
-"loop": false,
+"loop": true,
 "name": &"pull",
 "speed": 24.0
 }, {

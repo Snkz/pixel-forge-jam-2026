@@ -37,6 +37,7 @@ var start_health = 2
 var health = start_health
 
 signal bosswins()
+signal fishstruggle()
 
 func _ready() -> void:
 	virtual_position = position
@@ -124,14 +125,14 @@ func on_damage(duration):
 		duration = 2
 		audio.get_node("PullReel").play()
 		audio.get_node("Music").stop()
-
-
+		fishstruggle.emit()
 
 	get_parent().camera_shake.emit(0.025, 0.05)
 	await get_tree().create_timer(duration).timeout
 
 	if (health <= 0):
-		target_position = playable_position
+		target_position = fish_launch_position
+		audio.get_node("PullReel").stop()
 		audio.get_node("Reel").play()
 		is_fishing = true
 		bosswins.emit()
