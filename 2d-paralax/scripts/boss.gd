@@ -74,7 +74,7 @@ func _on_fishstart(wait):
 	boss_3d.play("rage")
 
 func _on_fishfight(wait):
-	boss_3d.play("rage")
+	boss_3d.play("attack")
 
 func _on_gamestart():
 	levelstart(0)

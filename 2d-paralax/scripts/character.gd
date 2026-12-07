@@ -186,7 +186,7 @@ func fire_at_mouse() -> void:
 	projectile.setup(mouse_position, camera_3d, projectile_3d)
 	is_shooting = true
 	get_parent().camera_shake.emit(0.015, 0.05)
-	await get_tree().create_timer(0.05).timeout
+	await get_tree().create_timer(0.5).timeout
 	is_shooting = false
 	var is_animating = animator.is_playing() and animator.animation == &"attack"
 	if (is_animating):
