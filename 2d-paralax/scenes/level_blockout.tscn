@@ -8,7 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://bk7rioqsetpia" path="res://assets/models/mountains.glb" id="8_quwoo"]
 [ext_resource type="PackedScene" uid="uid://bbdi4gmk3uw7b" path="res://assets/models/skybox.glb" id="9_q3kbq"]
 [ext_resource type="PackedScene" uid="uid://b7yf05c11udf8" path="res://assets/models/terrain.glb" id="10_7622u"]
-[ext_resource type="PackedScene" uid="uid://cv50xtclr5nc" path="res://scenes/effect_fish_group.tscn" id="10_eyq25"]
+[ext_resource type="PackedScene" uid="uid://cv50xtclr5nc" path="res://scenes/vfx/effect_fish_group.tscn" id="10_eyq25"]
 [ext_resource type="PackedScene" uid="uid://c7ci2xwrrtvfu" path="res://assets/models/tree_example.glb" id="11_agitd"]
 [ext_resource type="PackedScene" uid="uid://djvd3tt5mnrmm" path="res://assets/models/tree_backdrop.glb" id="11_jvwm1"]
 [ext_resource type="PackedScene" uid="uid://jvgko40t8b6x" path="res://assets/models/tree_variations_front.glb" id="12_cbc7j"]

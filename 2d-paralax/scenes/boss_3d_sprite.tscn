@@ -1,4 +1,4 @@
-[gd_scene load_steps=98 format=3 uid="uid://p6xpdukvvh52"]
+[gd_scene load_steps=99 format=3 uid="uid://p6xpdukvvh52"]
 
 [ext_resource type="Texture2D" uid="uid://bdfqmbkk5biei" path="res://assets/bigboss_attack_cannon/bigboss_attack_cannon_1.png" id="2_cerfr"]
 [ext_resource type="Texture2D" uid="uid://2papxjwqwa07" path="res://assets/bigboss_attack_cannon/bigboss_attack_cannon_2.png" id="3_e8c0v"]
@@ -96,6 +96,7 @@
 [ext_resource type="Texture2D" uid="uid://dokulg2yuec8n" path="res://assets/bigboss_relax/bigboss_relax_0018.png" id="53_ed7wj"]
 [ext_resource type="Texture2D" uid="uid://hm3c1pc2js74" path="res://assets/bigboss_relax/bigboss_relax_0019.png" id="54_ak6j6"]
 [ext_resource type="Texture2D" uid="uid://cscdftysnjjln" path="res://assets/bigboss_relax/bigboss_relax_0020.png" id="55_hny1p"]
+[ext_resource type="PackedScene" uid="uid://bqfkk0oodsphn" path="res://scenes/vfx/vfx_boss_smoke.tscn" id="97_hjrh2"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_kdlfo"]
 animations = [{
@@ -449,3 +450,6 @@ texture_filter = 0
 sprite_frames = SubResource("SpriteFrames_kdlfo")
 animation = &"pull"
 autoplay = "idle"
+
+[node name="VFX_boss_smoke" parent="." instance=ExtResource("97_hjrh2")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0.372483, 0)

@@ -1,0 +1,65 @@
+[gd_scene load_steps=11 format=3 uid="uid://c2lmvqnl3gpfv"]
+
+[ext_resource type="Texture2D" uid="uid://yl50ggtkvmrf" path="res://assets/texture/test_smoke.png" id="1_x8a47"]
+
+[sub_resource type="Curve" id="Curve_iursk"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.0869565, 1), 0.0, 0.0, 0, 0, Vector2(0.731884, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_13do7"]
+curve = SubResource("Curve_iursk")
+
+[sub_resource type="Gradient" id="Gradient_dbhkw"]
+offsets = PackedFloat32Array(0, 0.545455)
+colors = PackedColorArray(0.233925, 0.233925, 0.233925, 1, 0.843184, 0.843184, 0.843184, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_bcfw8"]
+gradient = SubResource("Gradient_dbhkw")
+
+[sub_resource type="Curve" id="Curve_22d23"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.736264), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_bp2tg"]
+curve = SubResource("Curve_22d23")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_2uaoe"]
+angle_min = 1.07288e-05
+angle_max = 360.0
+direction = Vector3(0, 1, 0)
+spread = 21.145
+initial_velocity_min = 0.2
+initial_velocity_max = 0.6
+gravity = Vector3(0, 1, 0)
+damping_min = 1.0
+damping_max = 2.0
+scale_min = 0.35
+scale_max = 0.5
+scale_curve = SubResource("CurveTexture_bp2tg")
+color_initial_ramp = SubResource("GradientTexture1D_bcfw8")
+alpha_curve = SubResource("CurveTexture_13do7")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7iig0"]
+transparency = 1
+depth_draw_mode = 2
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 1, 1, 0.694118)
+albedo_texture = ExtResource("1_x8a47")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_g6mtp"]
+material = SubResource("StandardMaterial3D_7iig0")
+
+[node name="VFX_cannon_smoke" type="GPUParticles3D"]
+emitting = false
+amount = 10
+lifetime = 0.6
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_2uaoe")
+draw_pass_1 = SubResource("QuadMesh_g6mtp")

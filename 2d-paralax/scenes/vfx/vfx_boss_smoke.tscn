@@ -1,0 +1,46 @@
+[gd_scene load_steps=9 format=3 uid="uid://bqfkk0oodsphn"]
+
+[ext_resource type="ArrayMesh" uid="uid://733m36ovlkys" path="res://assets/models/vfx_boss_smoke_plane.mesh" id="1_oe56o"]
+
+[sub_resource type="Curve" id="Curve_iursk"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.0869565, 1), 0.0, 0.0, 0, 0, Vector2(0.731884, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_13do7"]
+curve = SubResource("Curve_iursk")
+
+[sub_resource type="Gradient" id="Gradient_dbhkw"]
+offsets = PackedFloat32Array(0, 0.545455)
+colors = PackedColorArray(0.233925, 0.233925, 0.233925, 1, 0.843184, 0.843184, 0.843184, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_bcfw8"]
+gradient = SubResource("Gradient_dbhkw")
+
+[sub_resource type="Curve" id="Curve_22d23"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.736264), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_bp2tg"]
+curve = SubResource("Curve_22d23")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_2uaoe"]
+direction = Vector3(0, 1, 0)
+spread = 21.145
+initial_velocity_min = 0.2
+initial_velocity_max = 0.6
+gravity = Vector3(0, 1, 0)
+damping_min = 1.0
+damping_max = 2.0
+scale_min = 0.1
+scale_max = 0.3
+scale_curve = SubResource("CurveTexture_bp2tg")
+color_initial_ramp = SubResource("GradientTexture1D_bcfw8")
+alpha_curve = SubResource("CurveTexture_13do7")
+
+[node name="VFX_boss_smoke" type="GPUParticles3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.372483, 0)
+amount = 10
+lifetime = 0.6
+explosiveness = 0.25
+process_material = SubResource("ParticleProcessMaterial_2uaoe")
+draw_pass_1 = ExtResource("1_oe56o")
