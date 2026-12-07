@@ -1,4 +1,4 @@
-[gd_scene load_steps=69 format=3 uid="uid://drmd7uhajtg3d"]
+[gd_scene load_steps=70 format=3 uid="uid://drmd7uhajtg3d"]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_wdrl1"]
 [ext_resource type="Texture2D" uid="uid://2xm6ox8nanlv" path="res://assets/texture/sea_floor_tile.png" id="2_0f4qm"]
@@ -62,6 +62,7 @@
 [ext_resource type="AudioStream" uid="uid://b1fwybwbx8jcc" path="res://sounds/factory.wav" id="58_2oi8n"]
 [ext_resource type="AudioStream" uid="uid://bm88n56emllv4" path="res://sounds/reel.mp3" id="59_diouo"]
 [ext_resource type="AudioStream" uid="uid://5hveab17orhm" path="res://sounds/horn.mp3" id="60_f5k76"]
+[ext_resource type="AudioStream" uid="uid://bobh7vkw6losl" path="res://sounds/goop.mp3" id="63_tteys"]
 
 [sub_resource type="Environment" id="Environment_w1gc4"]
 ambient_light_source = 2
@@ -424,4 +425,8 @@ volume_db = 2.0
 [node name="Horn" type="AudioStreamPlayer2D" parent="Audio"]
 stream = ExtResource("60_f5k76")
 volume_db = -5.0
+pitch_scale = 2.0
+
+[node name="Goop" type="AudioStreamPlayer2D" parent="Audio"]
+stream = ExtResource("63_tteys")
 pitch_scale = 2.0

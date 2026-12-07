@@ -127,7 +127,6 @@ func on_damage(duration):
 	get_parent().camera_shake.emit(0.025, 0.05)
 	await get_tree().create_timer(duration).timeout
 
-
 	if (health <= 0):
 		target_position = playable_position
 		audio.get_node("Reel").play()
@@ -223,9 +222,13 @@ func apply_canon(duration):
 
 func apply_net_trap():
 	is_caught = true
+	if (not audio.get_node("Goop").is_playing()):
+		audio.get_node("Goop").play()
 
 func free_net_trap():
 	is_caught = false
+	if (audio.get_node("Goop").is_playing()):
+		audio.get_node("Goop").stop()
 
 func apply_spawn_hit(spawn_duration):
 	if is_fishing:
