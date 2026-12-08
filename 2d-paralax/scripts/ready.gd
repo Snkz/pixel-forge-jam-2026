@@ -233,7 +233,7 @@ func _on_button_pressed():
 		startgame()
 	
 func _unhandled_input(event):
-	if $Intro.visible == true:
+	if $Intro.visible == true or $Lose.visible == true:
 		return
 
 	if event is InputEventKey or event is InputEventMouseButton:
