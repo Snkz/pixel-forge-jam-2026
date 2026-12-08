@@ -372,6 +372,7 @@ frame = 3
 frame_progress = 1.0
 
 [node name="Win" type="Node2D" parent="."]
+visible = false
 
 [node name="Test" type="Sprite2D" parent="Win"]
 visible = false
@@ -414,10 +415,9 @@ text = "-Lightning Strikes: 12334
 label_settings = SubResource("LabelSettings_1w27w")
 
 [node name="Lose" type="Node2D" parent="."]
-visible = false
 
 [node name="Catch" type="AnimatedSprite2D" parent="Lose"]
-position = Vector2(-1220, -2120)
+position = Vector2(-1400, -2000)
 scale = Vector2(8, 8)
 sprite_frames = SubResource("SpriteFrames_yl0c3")
 autoplay = "default"

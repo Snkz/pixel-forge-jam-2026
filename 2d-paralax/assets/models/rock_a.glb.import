@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://cq4tu088ih8u4"
-path="res://.godot/imported/tree_variations_palm_b.glb-050c8ffac9b139d032cf88d750545f20.scn"
+uid="uid://b5afpvlb8goqh"
+path="res://.godot/imported/rock_a.glb-e764e15eb3a75246183c2206d744f204.scn"
 
 [deps]
 
-source_file="res://assets/materials/tree_variations_palm_b.glb"
-dest_files=["res://.godot/imported/tree_variations_palm_b.glb-050c8ffac9b139d032cf88d750545f20.scn"]
+source_file="res://assets/models/rock_a.glb"
+dest_files=["res://.godot/imported/rock_a.glb-e764e15eb3a75246183c2206d744f204.scn"]
 
 [params]
 
@@ -31,13 +31,6 @@ animation/trimming=false
 animation/remove_immutable_tracks=true
 animation/import_rest_as_RESET=false
 import_script/path=""
-_subresources={
-"materials": {
-"Palm_leaf": {
-"use_external/enabled": true,
-"use_external/path": "res://assets/materials/MAT_test_palm.material"
-}
-}
-}
+_subresources={}
 gltf/naming_version=1
 gltf/embedded_image_handling=1
