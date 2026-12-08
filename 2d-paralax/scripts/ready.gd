@@ -11,6 +11,14 @@ var game_started = true
 var start_tick = -1
 var level = 0
 var visible_ratio = 0
+var stats = {
+	strikes = 0,
+	canon = 0,
+	web = 0,
+	urchin = 0,
+	attempt = 0,
+	time = 0,
+}
 
 @export var duration_seconds: float = 0.4
 
@@ -24,7 +32,6 @@ func _process(delta: float) -> void:
 	var wu = $Win/Urchin.visible and $Win/Urchin.visible_ratio < 1.0
 	var ws = $Win/Strikes.visible and $Win/Strikes.visible_ratio < 1.0
 	var ww = $Win/Web.visible and $Win/Web.visible_ratio < 1.0
-
 
 	if (ws):
 		$Win/Strikes.visible_ratio = visible_ratio
@@ -50,10 +57,18 @@ func _ready() -> void:
 
 	await get_tree().create_timer(1.5).timeout
 	game_started = false
+	
+	stats.time = 0
+	stats.strikes = 0
+	stats.canon = 0
+	stats.web = 0
+	stats.urchin = 0
+	stats.attempt = 1
 
 func _on_timer_timeout():
 	gamestart.emit()
 	start_tick = Time.get_ticks_msec()	
+	stats.time = start_tick
 
 func _on_bossnextstage():
 	for spawned in  get_tree().get_nodes_in_group("spawn"):
@@ -114,6 +129,7 @@ func _on_bosswins():
 	await get_tree().create_timer(1).timeout
 	$Lose/Button.visible = true
 
+	stats.attempt = stats.attempt + 1
 	game_started = false
 	
 func bossdied():
@@ -146,29 +162,42 @@ func bossdied():
 	
 	visible_ratio = 0.0
 	$Win/Strikes.visible = true;
+	$Win/Strikes.text = "Lightning Strikes: " + String.num(stats.strikes, 0)
 	await get_tree().create_timer(0.5).timeout
 
 	visible_ratio = 0.0
 	$Win/Canon.visible = true;
+	$Win/Canon.text = "Canon Dodges: " + String.num(stats.canon, 0)
 	await get_tree().create_timer(0.5).timeout
 
 	visible_ratio = 0.0
 	$Win/Web.visible = true;
+	$Win/Web.text = "Nets evaded: " + String.num(stats.web, 0)
 	await get_tree().create_timer(0.5).timeout
 
 	visible_ratio = 0.0
 	$Win/Urchin.visible = true;
+	$Win/Urchin.text = "Urchins jumped: " + String.num(stats.urchin, 0)
 	await get_tree().create_timer(0.5).timeout
 	
 	visible_ratio = 0.0
 	$Win/Attempts.visible = true;
+	$Win/Attempts.text = "Jellyfish Lost: " + String.num(stats.attempt, 0)
 	await get_tree().create_timer(0.5).timeout
 
 	visible_ratio = 0.0
 	$Win/Time.visible = true;
+	$Win/Time.text = "Time: " + String.num(Time.get_ticks_msec() - stats.time, 2)
+
 	await get_tree().create_timer(0.5).timeout
 
 	game_started = false
+	stats.time = 0
+	stats.strikes = 0
+	stats.canon = 0
+	stats.web = 0
+	stats.urchin = 0
+	stats.attempt = 0
 	
 func startgame():
 	game_started = true
