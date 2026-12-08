@@ -1,4 +1,4 @@
-[gd_scene load_steps=58 format=3 uid="uid://d332nekns1lcg"]
+[gd_scene load_steps=57 format=3 uid="uid://d332nekns1lcg"]
 
 [ext_resource type="Script" path="res://scripts/ready.gd" id="2_pd2do"]
 [ext_resource type="Texture2D" uid="uid://c1qsnl1mblbeq" path="res://assets/start screen/text_box.png" id="3_g55s6"]
@@ -16,7 +16,6 @@
 [ext_resource type="Texture2D" uid="uid://b6rif5t7rn37f" path="res://assets/tacklebox.png" id="11_h425k"]
 [ext_resource type="Texture2D" uid="uid://cgtsphgmf7w0t" path="res://assets/dial animation/dial9.png" id="12_5hqrb"]
 [ext_resource type="Texture2D" uid="uid://is2dketev5yu" path="res://assets/dial animation/dial10.png" id="13_ub4vb"]
-[ext_resource type="Texture2D" uid="uid://dgkq6a50ydxfy" path="res://assets/sprites/pearl_test_2.png" id="13_xs7hi"]
 [ext_resource type="Texture2D" uid="uid://dqlwe7lklm7yl" path="res://assets/dial animation/bossmadd_3-1.png" id="14_ebbly"]
 [ext_resource type="Texture2D" uid="uid://c2ge082dpy8ag" path="res://assets/dial animation/dial11.png" id="14_qt8am"]
 [ext_resource type="Texture2D" uid="uid://bcw1bse78misr" path="res://assets/dial animation/bossmadd_3-2.png" id="15_3y7kj"]
@@ -374,18 +373,13 @@ frame_progress = 1.0
 [node name="Win" type="Node2D" parent="."]
 visible = false
 
-[node name="Test" type="Sprite2D" parent="Win"]
-visible = false
-scale = Vector2(50, 50)
-texture = ExtResource("13_xs7hi")
-
 [node name="Sprite2D" type="Sprite2D" parent="Win"]
 texture_filter = 1
 position = Vector2(0, -1800)
 scale = Vector2(60, 45)
 texture = ExtResource("42_steow")
 
-[node name="Label" type="Label" parent="Win"]
+[node name="Win" type="Label" parent="Win"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -400,18 +394,65 @@ theme_override_font_sizes/font_size = 550
 text = "Winner"
 label_settings = SubResource("LabelSettings_50lcs")
 
-[node name="Label2" type="Label" parent="Win"]
+[node name="Strikes" type="Label" parent="Win"]
 offset_left = -2350.0
 offset_top = -2400.0
 offset_right = 2350.0
-offset_bottom = -588.0
+offset_bottom = -2100.0
 theme_override_fonts/font = ExtResource("43_oqpkn")
 theme_override_font_sizes/font_size = 300
-text = "-Lightning Strikes: 12334
--Canon Shots Dodged: 12343432
--Webs Evaded: 1232
--Urchins Jumped: fdfd
--Game Time: 21434.001212"
+text = "Lightning Strikes: 12334"
+label_settings = SubResource("LabelSettings_1w27w")
+
+[node name="Canon" type="Label" parent="Win"]
+offset_left = -2350.0
+offset_top = -2100.0
+offset_right = 2350.0
+offset_bottom = -1800.0
+theme_override_fonts/font = ExtResource("43_oqpkn")
+theme_override_font_sizes/font_size = 300
+text = "Canon Shots Dodged: 12343432"
+label_settings = SubResource("LabelSettings_1w27w")
+
+[node name="Web" type="Label" parent="Win"]
+offset_left = -2350.0
+offset_top = -1800.0
+offset_right = 2350.0
+offset_bottom = -1500.0
+theme_override_fonts/font = ExtResource("43_oqpkn")
+theme_override_font_sizes/font_size = 300
+text = "Webs Evaded: 1232
+"
+label_settings = SubResource("LabelSettings_1w27w")
+
+[node name="Urchin" type="Label" parent="Win"]
+offset_left = -2350.0
+offset_top = -1500.0
+offset_right = 2350.0
+offset_bottom = -1200.0
+theme_override_fonts/font = ExtResource("43_oqpkn")
+theme_override_font_sizes/font_size = 300
+text = "Urchins Jumped: fsdff"
+label_settings = SubResource("LabelSettings_1w27w")
+
+[node name="Attempts" type="Label" parent="Win"]
+offset_left = -2350.0
+offset_top = -1200.0
+offset_right = 2350.0
+offset_bottom = -900.0
+theme_override_fonts/font = ExtResource("43_oqpkn")
+theme_override_font_sizes/font_size = 300
+text = "Attempts: 3"
+label_settings = SubResource("LabelSettings_1w27w")
+
+[node name="Time" type="Label" parent="Win"]
+offset_left = 200.0
+offset_top = -600.0
+offset_right = 2700.0
+offset_bottom = -300.0
+theme_override_fonts/font = ExtResource("43_oqpkn")
+theme_override_font_sizes/font_size = 300
+text = "Game Time: 120"
 label_settings = SubResource("LabelSettings_1w27w")
 
 [node name="Lose" type="Node2D" parent="."]
@@ -430,7 +471,7 @@ offset_bottom = 1400.0
 scale = Vector2(0.8, 0.8)
 theme_override_fonts/font = ExtResource("6_tsfyj")
 theme_override_font_sizes/font_size = 400
-text = "Reel it in!"
+text = "Reel again?"
 flat = true
 
 [node name="Sprite2D" type="Sprite2D" parent="Lose/Button"]

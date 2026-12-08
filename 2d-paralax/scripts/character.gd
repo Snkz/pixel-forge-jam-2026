@@ -191,6 +191,7 @@ func _process(delta: float) -> void:
 func handle_shoot_input(delta: float) -> void:
 	if Input.is_action_just_pressed("shoot") and not is_trapped and not is_shooting and not is_caught:
 		fire_at_mouse()
+		get_parent().get_node("Ready").stats.strikes += 1
 
 func fire_at_mouse() -> void:
 	var projectile = projectile_scene.instantiate()
@@ -223,8 +224,9 @@ func apply_canon(duration):
 
 	on_damage(duration)
 
-
 func apply_net_trap():
+	get_parent().get_node("Ready").stats.web += 1
+
 	is_caught = true
 	if (not audio.get_node("Goop").is_playing()):
 		audio.get_node("Goop").play()

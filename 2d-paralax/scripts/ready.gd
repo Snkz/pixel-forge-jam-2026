@@ -10,8 +10,44 @@ signal fishfight(wait)
 var game_started = true
 var start_tick = -1
 var level = 0
+var visible_ratio = 0
+var stats = {
+	strikes = 0,
+	canon = 0,
+	web = 0,
+	urchin = 0,
+	attempt = 0,
+	time = 0,
+}
+
+@export var duration_seconds: float = 0.4
+
+func _process(delta: float) -> void:
+	if visible_ratio < 1.0:
+		visible_ratio += delta / duration_seconds
+	
+	var wt = $Win/Time.visible and $Win/Time.visible_ratio < 1.0
+	var wa = $Win/Attempts.visible and $Win/Attempts.visible_ratio < 1.0
+	var wc = $Win/Canon.visible and $Win/Canon.visible_ratio < 1.0
+	var wu = $Win/Urchin.visible and $Win/Urchin.visible_ratio < 1.0
+	var ws = $Win/Strikes.visible and $Win/Strikes.visible_ratio < 1.0
+	var ww = $Win/Web.visible and $Win/Web.visible_ratio < 1.0
+
+	if (ws):
+		$Win/Strikes.visible_ratio = visible_ratio
+	if (wc):
+		$Win/Canon.visible_ratio = visible_ratio
+	if (ww):
+		$Win/Web.visible_ratio = visible_ratio
+	if (wu):
+		$Win/Urchin.visible_ratio = visible_ratio
+	if (wa):
+		$Win/Attempts.visible_ratio = visible_ratio
+	if (wt):
+		$Win/Time.visible_ratio = visible_ratio
 
 func _ready() -> void:
+	visible_ratio = 0.0
 	$Intro.visible = true
 	$Game.visible = false
 	$Win.visible = false
@@ -21,10 +57,18 @@ func _ready() -> void:
 
 	await get_tree().create_timer(1.5).timeout
 	game_started = false
+	
+	stats.time = 0
+	stats.strikes = 0
+	stats.canon = 0
+	stats.web = 0
+	stats.urchin = 0
+	stats.attempt = 0
 
 func _on_timer_timeout():
 	gamestart.emit()
 	start_tick = Time.get_ticks_msec()	
+	stats.time = start_tick
 
 func _on_bossnextstage():
 	for spawned in  get_tree().get_nodes_in_group("spawn"):
@@ -77,7 +121,6 @@ func _on_bosswins():
 	$Game.visible = false
 	$Win.visible = false
 	
-	
 	$Lose/Flash.play(&"default")
 	audio.get_node("Flash").play()
 	await get_tree().create_timer(0.1).timeout
@@ -86,11 +129,26 @@ func _on_bosswins():
 	await get_tree().create_timer(1).timeout
 	$Lose/Button.visible = true
 
+	stats.attempt = stats.attempt + 1
 	game_started = false
 	
 func bossdied():
 	if not game_started:
 		return
+
+	$Win/Strikes.visible_ratio = 0;
+	$Win/Canon.visible_ratio = 0;
+	$Win/Web.visible_ratio = 0;
+	$Win/Urchin.visible_ratio = 0;
+	$Win/Attempts.visible_ratio = 0;
+	$Win/Time.visible_ratio = 0;
+	
+	$Win/Strikes.visible = false;
+	$Win/Canon.visible = false;
+	$Win/Web.visible = false;
+	$Win/Urchin.visible = false;
+	$Win/Attempts.visible = false;
+	$Win/Time.visible = false;
 
 	var duration = 4
 	gameover.emit(true, duration)
@@ -101,7 +159,45 @@ func bossdied():
 	$Win.visible = true
 	$Lose.visible = false
 	await get_tree().create_timer(0.25).timeout
+	
+	visible_ratio = 0.0
+	$Win/Strikes.visible = true;
+	$Win/Strikes.text = "Lightning Strikes: " + String.num(stats.strikes, 0)
+	await get_tree().create_timer(0.5).timeout
+
+	visible_ratio = 0.0
+	$Win/Canon.visible = true;
+	$Win/Canon.text = "Canon Dodges: " + String.num(stats.canon, 0)
+	await get_tree().create_timer(0.5).timeout
+
+	visible_ratio = 0.0
+	$Win/Web.visible = true;
+	$Win/Web.text = "Nets caught in: " + String.num(stats.web, 0)
+	await get_tree().create_timer(0.5).timeout
+
+	visible_ratio = 0.0
+	$Win/Urchin.visible = true;
+	$Win/Urchin.text = "Urchins jumped: " + String.num(stats.urchin, 0)
+	await get_tree().create_timer(0.5).timeout
+	
+	visible_ratio = 0.0
+	$Win/Attempts.visible = true;
+	$Win/Attempts.text = "Jellyfish Lost: " + String.num(stats.attempt, 0)
+	await get_tree().create_timer(0.5).timeout
+
+	visible_ratio = 0.0
+	$Win/Time.visible = true;
+	$Win/Time.text = "Time: " + String.num(Time.get_ticks_msec() - stats.time, 2)
+
+	await get_tree().create_timer(0.5).timeout
+
 	game_started = false
+	stats.time = 0
+	stats.strikes = 0
+	stats.canon = 0
+	stats.web = 0
+	stats.urchin = 0
+	stats.attempt = 0
 	
 func startgame():
 	game_started = true
