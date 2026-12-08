@@ -371,6 +371,7 @@ frame = 3
 frame_progress = 1.0
 
 [node name="Win" type="Node2D" parent="."]
+visible = false
 
 [node name="Sprite2D" type="Sprite2D" parent="Win"]
 texture_filter = 1
@@ -455,10 +456,9 @@ text = "Game Time: 120"
 label_settings = SubResource("LabelSettings_1w27w")
 
 [node name="Lose" type="Node2D" parent="."]
-visible = false
 
 [node name="Catch" type="AnimatedSprite2D" parent="Lose"]
-position = Vector2(-1220, -2120)
+position = Vector2(-1400, -2000)
 scale = Vector2(8, 8)
 sprite_frames = SubResource("SpriteFrames_yl0c3")
 autoplay = "default"
