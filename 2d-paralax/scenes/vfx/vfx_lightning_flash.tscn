@@ -1,0 +1,36 @@
+[gd_scene load_steps=7 format=3 uid="uid://cknghcdbi1hbl"]
+
+[ext_resource type="Texture2D" uid="uid://cwj4yk80e0ir1" path="res://assets/texture/test_lightning_glow.png" id="1_jspue"]
+
+[sub_resource type="Curve" id="Curve_3cioq"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.355072, 0.703297), 0.0, 0.0, 0, 0, Vector2(0.731884, 0.659341), 0.0, 0.0, 0, 0, Vector2(1, 0.010989), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_yhrfk"]
+curve = SubResource("Curve_3cioq")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_kk3mv"]
+gravity = Vector3(0, 0, 0)
+scale_min = 15.0
+scale_max = 15.0
+alpha_curve = SubResource("CurveTexture_yhrfk")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xay8b"]
+render_priority = 1
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_jspue")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_8km6a"]
+material = SubResource("StandardMaterial3D_xay8b")
+
+[node name="vfx_lightning_flash" type="GPUParticles3D"]
+amount = 1
+process_material = SubResource("ParticleProcessMaterial_kk3mv")
+draw_pass_1 = SubResource("QuadMesh_8km6a")
