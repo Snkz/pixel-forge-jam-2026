@@ -14,6 +14,8 @@ gravity = Vector3(0, 0, 0)
 scale_min = 15.0
 scale_max = 15.0
 alpha_curve = SubResource("CurveTexture_yhrfk")
+sub_emitter_mode = 2
+sub_emitter_amount_at_end = 1
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xay8b"]
 render_priority = 1
@@ -32,5 +34,6 @@ material = SubResource("StandardMaterial3D_xay8b")
 
 [node name="vfx_lightning_flash" type="GPUParticles3D"]
 amount = 1
+lifetime = 0.8
 process_material = SubResource("ParticleProcessMaterial_kk3mv")
 draw_pass_1 = SubResource("QuadMesh_8km6a")
