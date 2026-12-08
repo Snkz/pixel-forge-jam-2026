@@ -442,7 +442,7 @@ animations = [{
 "speed": 24.0
 }]
 
-[node name="Boss_3DSprite" type="AnimatedSprite3D" groups=["boss_3d"]]
+[node name="boss_sprite" type="AnimatedSprite3D" groups=["boss_3d"]]
 billboard = 1
 alpha_cut = 1
 alpha_antialiasing_mode = 2
@@ -451,5 +451,6 @@ sprite_frames = SubResource("SpriteFrames_kdlfo")
 animation = &"pull"
 autoplay = "idle"
 
-[node name="VFX_boss_smoke" parent="." instance=ExtResource("97_hjrh2")]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0.372483, 0)
+[node name="smoke" parent="." instance=ExtResource("97_hjrh2")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.075, 0.35, 0)
+visible = false
