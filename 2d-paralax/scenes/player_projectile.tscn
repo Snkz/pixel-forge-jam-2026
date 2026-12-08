@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://dy6hc8vt7a5cr"]
+[gd_scene load_steps=13 format=3 uid="uid://dy6hc8vt7a5cr"]
 
 [ext_resource type="Texture2D" uid="uid://bf1bp8eoovq0v" path="res://assets/sprites/glow_sprite.png" id="2_joa1t"]
 [ext_resource type="Texture2D" uid="uid://b4lc2vxowpjuj" path="res://assets/lightning/lightning_1.png" id="3_3to7j"]
@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://djl40c1wrgr54" path="res://assets/lightning/lightning_4.png" id="6_wa8qg"]
 [ext_resource type="Texture2D" uid="uid://2kp8o01qquhc" path="res://assets/sprites/glow_sprite_2.png" id="7_syxlp"]
 [ext_resource type="Texture2D" uid="uid://dogkd1tehy1sj" path="res://assets/sprites/glow_sprite_3.png" id="8_rjaua"]
+[ext_resource type="PackedScene" uid="uid://cknghcdbi1hbl" path="res://scenes/vfx/vfx_lightning_flash.tscn" id="9_xdms6"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_iotik"]
 animations = [{
@@ -67,6 +68,7 @@ billboard = 1
 alpha_cut = 2
 alpha_antialiasing_mode = 1
 texture_filter = 4
+render_priority = 1
 sprite_frames = SubResource("SpriteFrames_iotik")
 animation = &"death"
 autoplay = "moving"
@@ -82,3 +84,6 @@ light_volumetric_fog_energy = 2.0
 light_size = 2.0
 omni_attenuation = 0.5
 omni_shadow_mode = 0
+
+[node name="vfx_lightning_flash" parent="." instance=ExtResource("9_xdms6")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
