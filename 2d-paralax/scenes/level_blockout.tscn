@@ -272,7 +272,7 @@ transform = Transform3D(-2.5477, 0, -5.4158, 0, 5.79597, 0, 5.31745, 0, -2.59482
 transform = Transform3D(-2.5477, 0, -5.4158, 0, 5.79597, 0, 5.31745, 0, -2.59482, 64.9327, 0.484331, -88.5115)
 
 [node name="tree_backdrop" parent="." instance=ExtResource("11_jvwm1")]
-visible = false
+transform = Transform3D(0.927771, 0, -0.37315, 0, 1, 0, 0.37315, 0, 0.927771, 0, 0, -35.1975)
 
 [node name="skybox2" parent="." instance=ExtResource("9_q3kbq")]
 
