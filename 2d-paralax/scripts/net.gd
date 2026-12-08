@@ -71,6 +71,8 @@ func _start_lifetime_timer() -> void:
 	await get_tree().create_timer(lifetime).timeout
 	if is_instance_valid(self) and not has_hit:
 		destroy_projectile()
+	elif is_instance_valid(self) and has_hit:
+		_start_lifetime_timer()
 
 func _process(delta: float) -> void:
 	var progress: float = clamp(distance_traveled / 300, 0.0, 1.0)
