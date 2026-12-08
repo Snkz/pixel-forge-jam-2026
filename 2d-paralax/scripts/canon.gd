@@ -22,7 +22,6 @@ var direction = Vector2.ZERO
 var max_distance = 1000.0
 var target_offset = Vector2.ZERO
 
-
 var visual_3d: Node3D
 var camera_3d: Camera3D
 

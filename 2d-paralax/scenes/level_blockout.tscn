@@ -1,9 +1,12 @@
-[gd_scene load_steps=30 format=3 uid="uid://cbiosbxo7t0vj"]
+[gd_scene load_steps=31 format=3 uid="uid://cbiosbxo7t0vj"]
 
 [ext_resource type="PackedScene" uid="uid://dma1kws4rvkqf" path="res://scenes/water_plane.tscn" id="2_gd2ro"]
-[ext_resource type="PackedScene" path="res://scenes/floor_plane.tscn" id="2_i537e"]
+[ext_resource type="PackedScene" uid="uid://dgmjrmyvylmq7" path="res://scenes/floor_plane.tscn" id="2_i537e"]
+[ext_resource type="PackedScene" uid="uid://b5afpvlb8goqh" path="res://assets/models/rock_a.glb" id="3_q258i"]
+[ext_resource type="PackedScene" uid="uid://bxcar560b7u4p" path="res://assets/models/rock_b.glb" id="4_aiq7o"]
 [ext_resource type="Material" uid="uid://b8gdhbo1hx2re" path="res://assets/materials/blockout_Mountain.material" id="4_edr2g"]
 [ext_resource type="Material" uid="uid://dji1rt4siuhug" path="res://assets/materials/blockout_rock.material" id="5_5ll0d"]
+[ext_resource type="PackedScene" uid="uid://bh8wta5ut8km1" path="res://assets/models/rock_c.glb" id="5_8uvlw"]
 [ext_resource type="Material" uid="uid://nhm8aoy8e807" path="res://assets/materials/blockout_grass.material" id="6_vwk5q"]
 [ext_resource type="PackedScene" uid="uid://bk7rioqsetpia" path="res://assets/models/mountains.glb" id="8_quwoo"]
 [ext_resource type="PackedScene" uid="uid://bbdi4gmk3uw7b" path="res://assets/models/skybox.glb" id="9_q3kbq"]
@@ -14,9 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://jvgko40t8b6x" path="res://assets/models/tree_variations_front.glb" id="12_cbc7j"]
 [ext_resource type="PackedScene" uid="uid://cnfkqvdbfwy67" path="res://assets/models/tree_variations_back_b.glb" id="12_m7q2q"]
 [ext_resource type="PackedScene" uid="uid://bc7rr7slrc84p" path="res://assets/models/tree_variations_back.glb" id="13_wytet"]
-[ext_resource type="PackedScene" uid="uid://b6s35c3bmpl7x" path="res://assets/models/tree_variations_palm_a.glb" id="14_jccmk"]
 [ext_resource type="ArrayMesh" uid="uid://tjhakd8qklrh" path="res://assets/models/fish/fish_group_02.mesh" id="15_40wu0"]
-[ext_resource type="PackedScene" uid="uid://dyukkbw20bbew" path="res://assets/models/tree_variations_palm_b.glb" id="16_huwqj"]
 [ext_resource type="PackedScene" uid="uid://bose2yxfrenys" path="res://assets/models/bamboo_shoot.glb" id="16_qngus"]
 [ext_resource type="PackedScene" uid="uid://b6s35c3bmpl7x" path="res://assets/models/tree_variations_palm_a.glb" id="18_ngvkq"]
 [ext_resource type="PackedScene" uid="uid://dyukkbw20bbew" path="res://assets/models/tree_variations_palm_b.glb" id="19_64u4q"]
@@ -25,7 +26,7 @@
 [ext_resource type="PackedScene" uid="uid://dvslxhbe8ffld" path="res://assets/models/lilypads/lilypad_flower.glb" id="23_i5rdo"]
 [ext_resource type="PackedScene" uid="uid://0yawuh6h777t" path="res://assets/models/lilypads/lilypad_flower_lip.glb" id="24_jn3rn"]
 [ext_resource type="PackedScene" uid="uid://4dlr22n18pl8" path="res://assets/models/lilypads/lilypad_flat_lip.glb" id="25_4kaop"]
-[ext_resource type="PackedScene" uid="uid://bstiaa3dupsys" path="res://scenes/fishing_hut.tscn" id="26_5wju7"]
+[ext_resource type="PackedScene" path="res://scenes/fishing_hut.tscn" id="26_5wju7"]
 [ext_resource type="PackedScene" uid="uid://bbwhbub4gvasn" path="res://assets/models/moai_statue.glb" id="27_hx1f0"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_olouf"]
@@ -60,6 +61,36 @@ transform = Transform3D(1.9, 0, 0, 0, 1.9, 0, 0, 0, 1.9, 0, 0.379, 0)
 
 [node name="floor_plane" parent="." instance=ExtResource("2_i537e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="Rocks" type="Node3D" parent="."]
+transform = Transform3D(-0.0891203, 0, 0.996021, 0, 1, 0, -0.996021, 0, -0.0891203, -105.492, -3.94918, -43.4451)
+
+[node name="rock_a" parent="Rocks" instance=ExtResource("3_q258i")]
+transform = Transform3D(-0.18753, 0, -2.09586, 0, 2.10423, 0, 2.09586, 0, -0.18753, 55.0025, 2.18054, 92.4383)
+
+[node name="rock_b" parent="Rocks" instance=ExtResource("4_aiq7o")]
+transform = Transform3D(1.84493, 0, -0.983866, 0, 2.09088, 0, 0.983866, 0, 1.84493, 17.344, 3.89454, 16.9683)
+
+[node name="rock_b2" parent="Rocks" instance=ExtResource("4_aiq7o")]
+transform = Transform3D(1.20581, 0, -1.70815, 0, 2.09088, 0, 1.70815, 0, 1.20581, 3.18136, 3.89454, -7.14898)
+
+[node name="rock_b3" parent="Rocks" instance=ExtResource("4_aiq7o")]
+transform = Transform3D(0.162368, 0, -1.58285, 0, 1.59116, 0, 1.58285, 0, 0.162368, 49.48, 3.77538, 69.9501)
+
+[node name="rock_b4" parent="Rocks" instance=ExtResource("4_aiq7o")]
+transform = Transform3D(-0.558512, 0, -1.48991, 0, 1.59116, 0, 1.48991, 0, -0.558512, 30.2744, 3.77538, 182.378)
+
+[node name="rock_b5" parent="Rocks" instance=ExtResource("4_aiq7o")]
+transform = Transform3D(0.956716, 0, 0.658612, 0, 1.1615, 0, -0.658612, 0, 0.956716, 3.31179, 3.77538, 189.804)
+
+[node name="rock_b6" parent="Rocks" instance=ExtResource("4_aiq7o")]
+transform = Transform3D(0.956716, 0, 0.658612, 0, 1.1615, 0, -0.658612, 0, 0.956716, -160.635, 3.77538, 60.0361)
+
+[node name="rock_c" parent="Rocks" instance=ExtResource("5_8uvlw")]
+transform = Transform3D(0.031036, -1.25861, 0.376416, 1.07734, 0.239848, 0.713144, -0.751757, 0.291763, 1.03754, -48.7097, -1.06654, -37.2384)
+
+[node name="rock_c2" parent="Rocks" instance=ExtResource("5_8uvlw")]
+transform = Transform3D(-0.474, -0.364888, 0.801362, 0.851606, 0.041353, 0.522548, -0.22381, 0.930132, 0.291139, -156.89, 2.83684, 30.758)
 
 [node name="blockout" type="Node3D" parent="."]
 
@@ -211,68 +242,71 @@ polygon = PackedVector2Array(-2.44816, -0.0410924, 0.669046, 2.71812, 2.20302, 1
 transform = Transform3D(24.353, 0, 17.5194, 0, 30, 0, -17.5194, 0, 24.353, 88.1429, -5.50018, 248.448)
 polygon = PackedVector2Array(-2.44816, -0.0410924, 1, 4, 2.20302, 1.73348, 4.24208, -0.546377)
 
-[node name="Rocks" type="CSGCombiner3D" parent="blockout"]
+[node name="Rocks_OLD" type="CSGCombiner3D" parent="blockout"]
+visible = false
 material_override = ExtResource("5_5ll0d")
 
-[node name="CSGBox3D" type="CSGBox3D" parent="blockout/Rocks"]
+[node name="CSGBox3D" type="CSGBox3D" parent="blockout/Rocks_OLD"]
 transform = Transform3D(10.4005, 0, 0, 0, 10, 0, 0, 0, 10, -89.3762, -0.809114, -51.7548)
 
-[node name="CSGBox3D15" type="CSGBox3D" parent="blockout/Rocks"]
+[node name="CSGBox3D15" type="CSGBox3D" parent="blockout/Rocks_OLD"]
 transform = Transform3D(17.8824, 0, 0, 0, 17.1937, 0, 0, 0, 17.1937, -18.8249, -0.809114, -105.159)
+visible = false
 
-[node name="CSGBox3D16" type="CSGBox3D" parent="blockout/Rocks"]
+[node name="CSGBox3D16" type="CSGBox3D" parent="blockout/Rocks_OLD"]
 transform = Transform3D(8.68546, 0, 0, 0, 8.35097, 0, 0, 0, 8.35097, -5.55943, -0.809114, -103.929)
+visible = false
 
-[node name="CSGBox3D17" type="CSGBox3D" parent="blockout/Rocks"]
+[node name="CSGBox3D17" type="CSGBox3D" parent="blockout/Rocks_OLD"]
 transform = Transform3D(6.86578, 0, 0, 0, 6.60137, 0, 0, 0, 6.60137, -32.9316, -3.56799, -98.1496)
 
-[node name="CSGBox3D7" type="CSGBox3D" parent="blockout/Rocks"]
+[node name="CSGBox3D7" type="CSGBox3D" parent="blockout/Rocks_OLD"]
 transform = Transform3D(12.8852, 0, 0, 0, 12.3889, 0, 0, 0, 12.3889, -105.072, -0.809114, -46.0094)
 
-[node name="CSGBox3D2" type="CSGBox3D" parent="blockout/Rocks"]
+[node name="CSGBox3D2" type="CSGBox3D" parent="blockout/Rocks_OLD"]
 transform = Transform3D(10.4005, 0, 0, 0, 10, 0, 0, 0, 10, -96.5814, -3.12499, -41.5513)
 
-[node name="CSGBox3D3" type="CSGBox3D" parent="blockout/Rocks"]
+[node name="CSGBox3D3" type="CSGBox3D" parent="blockout/Rocks_OLD"]
 transform = Transform3D(6.02812, 0, 0, 0, 5.79597, 0, 0, 0, 5.79597, -97.7271, -3.12499, -30.6025)
 
-[node name="CSGBox3D4" type="CSGBox3D" parent="blockout/Rocks"]
+[node name="CSGBox3D4" type="CSGBox3D" parent="blockout/Rocks_OLD"]
 transform = Transform3D(6.02812, 0, 0, 0, 5.79597, 0, 0, 0, 5.79597, -99.1697, -3.12499, -21.4477)
 
-[node name="CSGBox3D5" type="CSGBox3D" parent="blockout/Rocks"]
+[node name="CSGBox3D5" type="CSGBox3D" parent="blockout/Rocks_OLD"]
 transform = Transform3D(6.02812, 0, 0, 0, 5.79597, 0, 0, 0, 5.79597, -81.7085, -3.12499, -63.2033)
 
-[node name="CSGBox3D6" type="CSGBox3D" parent="blockout/Rocks"]
+[node name="CSGBox3D6" type="CSGBox3D" parent="blockout/Rocks_OLD"]
 transform = Transform3D(6.02812, 0, 0, 0, 5.79597, 0, 0, 0, 5.79597, -65.6668, -3.12498, -77.678)
 
-[node name="CSGBox3D8" type="CSGBox3D" parent="blockout/Rocks"]
+[node name="CSGBox3D8" type="CSGBox3D" parent="blockout/Rocks_OLD"]
 transform = Transform3D(-4.39564, 0, -9.34408, 0, 10, 0, 9.1744, 0, -4.47693, 82.063, -0.809114, -64.4039)
 
-[node name="CSGBox3D9" type="CSGBox3D" parent="blockout/Rocks"]
+[node name="CSGBox3D9" type="CSGBox3D" parent="blockout/Rocks_OLD"]
 transform = Transform3D(-5.44573, 0, -11.5763, 0, 12.3889, 0, 11.3661, 0, -5.54645, 83.4562, -0.809114, -80.4966)
 
-[node name="CSGBox3D10" type="CSGBox3D" parent="blockout/Rocks"]
+[node name="CSGBox3D10" type="CSGBox3D" parent="blockout/Rocks_OLD"]
 transform = Transform3D(-4.39564, 0, -9.34408, 0, 10, 0, 9.1744, 0, -4.47693, 75.6059, -3.12499, -75.0604)
 
-[node name="CSGBox3D11" type="CSGBox3D" parent="blockout/Rocks"]
+[node name="CSGBox3D11" type="CSGBox3D" parent="blockout/Rocks_OLD"]
 transform = Transform3D(-2.5477, 0, -5.4158, 0, 5.79597, 0, 5.31745, 0, -2.59482, 65.8315, -3.12499, -80.7846)
 
-[node name="CSGBox3D12" type="CSGBox3D" parent="blockout/Rocks"]
+[node name="CSGBox3D12" type="CSGBox3D" parent="blockout/Rocks_OLD"]
 transform = Transform3D(-2.5477, 0, -5.4158, 0, 5.79597, 0, 5.31745, 0, -2.59482, 57.868, -3.12499, -85.9912)
 
-[node name="CSGBox3D13" type="CSGBox3D" parent="blockout/Rocks"]
+[node name="CSGBox3D13" type="CSGBox3D" parent="blockout/Rocks_OLD"]
 transform = Transform3D(-2.5477, 0, -5.4158, 0, 5.79597, 0, 5.31745, 0, -2.59482, 89.4881, -3.12499, -52.8085)
 
-[node name="CSGBox3D14" type="CSGBox3D" parent="blockout/Rocks"]
+[node name="CSGBox3D14" type="CSGBox3D" parent="blockout/Rocks_OLD"]
 transform = Transform3D(-2.5477, 0, -5.4158, 0, 5.79597, 0, 5.31745, 0, -2.59482, 96.1333, -3.12498, -32.6445)
 
-[node name="CSGBox3D18" type="CSGBox3D" parent="blockout/Rocks"]
+[node name="CSGBox3D18" type="CSGBox3D" parent="blockout/Rocks_OLD"]
 transform = Transform3D(-2.5477, 0, -5.4158, 0, 5.79597, 0, 5.31745, 0, -2.59482, 96.1333, -1.68117, -45.6736)
 
-[node name="CSGBox3D19" type="CSGBox3D" parent="blockout/Rocks"]
+[node name="CSGBox3D19" type="CSGBox3D" parent="blockout/Rocks_OLD"]
 transform = Transform3D(-2.5477, 0, -5.4158, 0, 5.79597, 0, 5.31745, 0, -2.59482, 64.9327, 0.484331, -88.5115)
 
 [node name="tree_backdrop" parent="." instance=ExtResource("11_jvwm1")]
-visible = false
+transform = Transform3D(0.927771, 0, -0.37315, 0, 1, 0, 0.37315, 0, 0.927771, 0, 0, -35.1975)
 
 [node name="skybox2" parent="." instance=ExtResource("9_q3kbq")]
 
@@ -900,92 +934,152 @@ transform = Transform3D(0.5, 0, 0, 0, 0.611318, 0, 0, 0, 0.5, 2.99705, -1.09198,
 
 [node name="palm tree line east" type="Node3D" parent="."]
 
-[node name="tree_variations_palm_big_a" parent="palm tree line east" instance=ExtResource("14_jccmk")]
+[node name="tree_variations_palm_big_a" parent="palm tree line east" instance=ExtResource("18_ngvkq")]
 transform = Transform3D(2.09299, 0, 0.0572199, 0, 2.09378, 0, -0.0572199, 0, 2.09299, 79.4108, 3.80917, -156.511)
 
-[node name="tree_variations_palm_big_a2" parent="palm tree line east" instance=ExtResource("14_jccmk")]
+[node name="tree_variations_palm_big_a2" parent="palm tree line east/tree_variations_palm_big_a" instance=ExtResource("18_ngvkq")]
+transform = Transform3D(0.334182, 0, 1.02038, 0, 1.0737, 0, -1.02038, 0, 0.334182, -50.0205, 2.36738, -46.2274)
+
+[node name="tree_variations_palm_a3" parent="palm tree line east/tree_variations_palm_big_a" instance=ExtResource("18_ngvkq")]
+transform = Transform3D(0.767644, 0, -0.256389, 0, 0.809324, 0, 0.256389, 0, 0.767644, -46.7138, 0.419058, -23.8714)
+
+[node name="tree_variations_palm_a4" parent="palm tree line east/tree_variations_palm_big_a" instance=ExtResource("18_ngvkq")]
+transform = Transform3D(-0.00790796, 0, 0.702526, 0, 0.702568, 0, -0.702526, 0, -0.00790796, -71.1455, 0.419062, -46.4076)
+
+[node name="tree_variations_palm_a10" parent="palm tree line east/tree_variations_palm_big_a" instance=ExtResource("18_ngvkq")]
+transform = Transform3D(-0.297721, 0, -0.66772, 0, 0.731086, 0, 0.66772, 0, -0.297721, -59.6037, 0.419062, -27.9947)
+
+[node name="tree_variations_palm_a21" parent="palm tree line east/tree_variations_palm_big_a" instance=ExtResource("18_ngvkq")]
+transform = Transform3D(0.370462, 0, -0.298009, 0, 0.475449, 0, 0.298009, 0, 0.370462, -37.7944, 0.414001, 17.9848)
+
+[node name="tree_variations_palm_a25" parent="palm tree line east/tree_variations_palm_big_a" instance=ExtResource("18_ngvkq")]
+transform = Transform3D(0.172866, 0, 0.482795, 0, 0.512809, 0, -0.482795, 0, 0.172866, -71.9481, 0.414001, -20.5289)
+
+[node name="tree_variations_palm_a25" parent="palm tree line east/tree_variations_palm_big_a/tree_variations_palm_a25" instance=ExtResource("18_ngvkq")]
+transform = Transform3D(-0.996847, 0, 0.0793472, 0, 1, 0, -0.0793472, 0, -0.996847, -17.3584, 0.413993, 33.7137)
+
+[node name="tree_variations_palm_a28" parent="palm tree line east/tree_variations_palm_big_a/tree_variations_palm_a25" instance=ExtResource("18_ngvkq")]
+transform = Transform3D(-0.801703, 0, -0.597723, 0, 1, 0, 0.597723, 0, -0.801703, -11.0534, 0.413993, 18.6678)
+
+[node name="tree_variations_palm_a26" parent="palm tree line east/tree_variations_palm_big_a/tree_variations_palm_a25" instance=ExtResource("18_ngvkq")]
+transform = Transform3D(-0.591786, 0, -0.464758, 0, 0.855647, 0, 0.411286, 0, -0.668725, 23.121, 0.413999, 10.3895)
+
+[node name="tree_variations_palm_a25" parent="palm tree line east/tree_variations_palm_big_a/tree_variations_palm_a25/tree_variations_palm_a26" instance=ExtResource("18_ngvkq")]
+transform = Transform3D(-0.996847, 0, 0.0793472, 0, 1, 0, -0.0793472, 0, -0.996847, -17.3584, 0.413993, 33.7137)
+
+[node name="tree_variations_palm_a28" parent="palm tree line east/tree_variations_palm_big_a/tree_variations_palm_a25/tree_variations_palm_a26" instance=ExtResource("18_ngvkq")]
+transform = Transform3D(-0.801703, 0, -0.597723, 0, 1, 0, 0.597723, 0, -0.801703, -11.0534, 0.413993, 18.6678)
+
+[node name="tree_variations_palm_a28" parent="palm tree line east/tree_variations_palm_big_a" instance=ExtResource("18_ngvkq")]
+transform = Transform3D(-0.386932, 0, -0.395452, 0, 0.553262, 0, 0.395452, 0, -0.386932, -48.2397, 0.414001, 2.42989)
+
+[node name="tree_variations_palm_a29" parent="palm tree line east/tree_variations_palm_big_a" instance=ExtResource("18_ngvkq")]
+transform = Transform3D(-0.65262, 0, -0.256533, 0, 0.701229, 0, 0.256533, 0, -0.65262, -68.1486, 0.414001, 17.0918)
+
+[node name="tree_variations_palm_a39" parent="palm tree line east/tree_variations_palm_big_a" instance=ExtResource("18_ngvkq")]
+transform = Transform3D(-0.606871, 0, 0.351325, 0, 0.701229, 0, -0.351325, 0, -0.606871, -86.4788, 0.414001, 5.41179)
+
+[node name="tree_variations_palm_a40" parent="palm tree line east/tree_variations_palm_big_a" instance=ExtResource("18_ngvkq")]
+transform = Transform3D(-0.606871, 0, 0.351325, 0, 0.701229, 0, -0.351325, 0, -0.606871, -79.1048, 0.414001, -9.48323)
+
+[node name="tree_variations_palm_a30" parent="palm tree line east/tree_variations_palm_big_a" instance=ExtResource("18_ngvkq")]
+transform = Transform3D(-0.558335, 0, -0.219472, 0, 0.599921, 0, 0.219472, 0, -0.558335, -105.499, 0.413999, -6.2999)
+
+[node name="tree_variations_palm_a34" parent="palm tree line east/tree_variations_palm_big_a" instance=ExtResource("18_ngvkq")]
+transform = Transform3D(0.227531, 0, -0.299393, 0, 0.376041, 0, 0.299393, 0, 0.227531, -86.1958, -1.33968, 113.332)
+
+[node name="tree_variations_palm_a35" parent="palm tree line east/tree_variations_palm_big_a" instance=ExtResource("18_ngvkq")]
+transform = Transform3D(0.418215, 0, 0.00413098, 0, 0.418235, 0, -0.00413098, 0, 0.418215, -74.3983, -1.24354, 122.214)
+
+[node name="tree_variations_palm_a36" parent="palm tree line east/tree_variations_palm_big_a" instance=ExtResource("18_ngvkq")]
+transform = Transform3D(0.497061, 0, 0.00490979, 0, 0.497085, 0, -0.00490979, 0, 0.497061, -55.9343, -0.919227, 141.297)
+
+[node name="tree_variations_palm_a41" parent="palm tree line east/tree_variations_palm_big_a" instance=ExtResource("18_ngvkq")]
+transform = Transform3D(0.603569, 0, 0.00596184, 0, 0.603598, 0, -0.00596184, 0, 0.603569, -15.7619, 0.414002, 167.707)
+
+[node name="tree_variations_palm_a38" parent="palm tree line east/tree_variations_palm_big_a" instance=ExtResource("18_ngvkq")]
+transform = Transform3D(0.38011, 0, 0.307817, 0, 0.489116, 0, -0.307817, 0, 0.38011, -32.605, 0.414002, 137.151)
+
+[node name="tree_variations_palm_big_a2" parent="palm tree line east" instance=ExtResource("18_ngvkq")]
 transform = Transform3D(-0.739413, 0, 1.95887, 0, 2.09377, 0, -1.95887, 0, -0.739413, 32.0731, 3.80917, -166.33)
 
-[node name="tree_variations_palm_big_a3" parent="palm tree line east" instance=ExtResource("14_jccmk")]
+[node name="tree_variations_palm_big_a3" parent="palm tree line east" instance=ExtResource("18_ngvkq")]
 transform = Transform3D(-1.60876, 0, -1.34008, 0, 2.09377, 0, 1.34008, 0, -1.60876, 140.158, 3.80917, -74.3645)
 
-[node name="tree_variations_palm_big_a4" parent="palm tree line east" instance=ExtResource("14_jccmk")]
+[node name="tree_variations_palm_big_a4" parent="palm tree line east" instance=ExtResource("18_ngvkq")]
 transform = Transform3D(2.04741, 0, 0.438215, 0, 2.09377, 0, -0.438215, 0, 2.04741, 150.203, 3.80917, -10.0134)
 
-[node name="tree_variations_palm_b6" parent="palm tree line east" instance=ExtResource("16_huwqj")]
-transform = Transform3D(-0.925325, 0, -0.705037, 0, 1.16332, 0, 0.705037, 0, -0.925325, 14.6208, 3.8147e-06, 120.45)
-
-[node name="tree_variations_palm_big_a5" parent="palm tree line east" instance=ExtResource("14_jccmk")]
+[node name="tree_variations_palm_big_a5" parent="palm tree line east" instance=ExtResource("18_ngvkq")]
 transform = Transform3D(-0.783901, 0, 1.9415, 0, 2.09377, 0, -1.9415, 0, -0.783901, 133.766, 3.80917, 56.1537)
 
-[node name="tree_variations_palm_big_b" parent="palm tree line east" instance=ExtResource("16_huwqj")]
+[node name="tree_variations_palm_big_b" parent="palm tree line east" instance=ExtResource("19_64u4q")]
 transform = Transform3D(0.967418, 0, 2.21013, 0, 2.41258, 0, -2.21013, 0, 0.967418, 127.713, -4.15023, -124.134)
 
-[node name="tree_variations_palm_big_b2" parent="palm tree line east" instance=ExtResource("16_huwqj")]
-transform = Transform3D(-1.52063, 0, 0.081929, 0, 1.52283, 0, -0.081929, 0, -1.52063, 57.6768, -4.15023, 129.424)
+[node name="tree_variations_palm_big_b2" parent="palm tree line east" instance=ExtResource("19_64u4q")]
+transform = Transform3D(1.15946, 0, -0.780123, 0, 1.39747, 0, 0.780123, 0, 1.15946, 54.8798, -4.15023, 137.05)
 
-[node name="tree_variations_palm_big_b3" parent="palm tree line east" instance=ExtResource("16_huwqj")]
+[node name="tree_variations_palm_big_b3" parent="palm tree line east" instance=ExtResource("19_64u4q")]
 transform = Transform3D(-0.96531, 0, 1.56676, 0, 1.84026, 0, -1.56676, 0, -0.96531, 101.971, -4.15023, 95.8102)
 
-[node name="tree_variations_palm_a3" parent="palm tree line east" instance=ExtResource("14_jccmk")]
+[node name="tree_variations_palm_a3" parent="palm tree line east" instance=ExtResource("18_ngvkq")]
 transform = Transform3D(1.33672, 0, 0.49566, 0, 1.42565, 0, -0.49566, 0, 1.33672, 57.5177, 0.00986874, -140.2)
 
-[node name="tree_variations_palm_a4" parent="palm tree line east" instance=ExtResource("14_jccmk")]
+[node name="tree_variations_palm_a4" parent="palm tree line east" instance=ExtResource("18_ngvkq")]
 transform = Transform3D(-0.906039, 0, 1.10072, 0, 1.42565, 0, -1.10072, 0, -0.906039, 21.0141, 0.00986874, -139.665)
 
-[node name="tree_variations_palm_b7" parent="palm tree line east" instance=ExtResource("16_huwqj")]
+[node name="tree_variations_palm_b7" parent="palm tree line east" instance=ExtResource("19_64u4q")]
 transform = Transform3D(0.667421, 0, -0.82561, 0, 1.07837, 0, 0.743514, 0, 0.741116, 103.558, -3.67008e-06, -35.3949)
 
-[node name="tree_variations_palm_a6" parent="palm tree line east" instance=ExtResource("14_jccmk")]
+[node name="tree_variations_palm_a6" parent="palm tree line east" instance=ExtResource("18_ngvkq")]
 transform = Transform3D(-0.743352, 0, -1.21652, 0, 1.42565, 0, 1.21652, 0, -0.743352, 107.12, 0.00986874, -101.684)
 
-[node name="tree_variations_palm_b8" parent="palm tree line east" instance=ExtResource("16_huwqj")]
+[node name="tree_variations_palm_b8" parent="palm tree line east" instance=ExtResource("19_64u4q")]
 transform = Transform3D(-0.5775, 0, 1.30345, 0, 1.42565, 0, -1.30345, 0, -0.5775, 81.6345, 0.00986874, -129.734)
 
-[node name="tree_variations_palm_a10" parent="palm tree line east" instance=ExtResource("14_jccmk")]
+[node name="tree_variations_palm_a10" parent="palm tree line east" instance=ExtResource("18_ngvkq")]
 transform = Transform3D(0.363768, 0, -1.37846, 0, 1.42565, 0, 1.37846, 0, 0.363768, 39.7715, 0.00986874, -143.381)
 
-[node name="tree_variations_palm_b9" parent="palm tree line east" instance=ExtResource("16_huwqj")]
+[node name="tree_variations_palm_b9" parent="palm tree line east" instance=ExtResource("19_64u4q")]
 transform = Transform3D(1.30491, 0, -0.5742, 0, 1.42565, 0, 0.5742, 0, 1.30491, 123.733, 0.0098637, -25.2268)
 
-[node name="tree_variations_palm_a13" parent="palm tree line east" instance=ExtResource("14_jccmk")]
+[node name="tree_variations_palm_a13" parent="palm tree line east" instance=ExtResource("18_ngvkq")]
 transform = Transform3D(0.290225, 0, -1.3958, 0, 1.42565, 0, 1.3958, 0, 0.290225, 113.14, 0.00986874, 37.9808)
 
-[node name="tree_variations_palm_a14" parent="palm tree line east" instance=ExtResource("14_jccmk")]
+[node name="tree_variations_palm_a14" parent="palm tree line east" instance=ExtResource("18_ngvkq")]
 transform = Transform3D(1.22381, 0, 0.731277, 0, 1.42565, 0, -0.731277, 0, 1.22381, 118.775, 0.00986874, 5.74191)
 
-[node name="tree_variations_palm_b10" parent="palm tree line east" instance=ExtResource("16_huwqj")]
-transform = Transform3D(0.290225, 0, -1.3958, 0, 1.42565, 0, 1.3958, 0, 0.290225, 59.8638, 0.00986874, 109.698)
+[node name="tree_variations_palm_b10" parent="palm tree line east" instance=ExtResource("19_64u4q")]
+transform = Transform3D(0.298248, 0, -1.43439, 0, 1.46506, 0, 1.43439, 0, 0.298248, 65.4249, 0.00986874, 113.766)
 
-[node name="tree_variations_palm_a15" parent="palm tree line east" instance=ExtResource("14_jccmk")]
+[node name="tree_variations_palm_a15" parent="palm tree line east" instance=ExtResource("18_ngvkq")]
 transform = Transform3D(-1.0917, 0, 0.916888, 0, 1.42565, 0, -0.916888, 0, -1.0917, 86.057, 0.00986874, 86.969)
 
-[node name="tree_variations_palm_b11" parent="palm tree line east" instance=ExtResource("16_huwqj")]
+[node name="tree_variations_palm_b11" parent="palm tree line east" instance=ExtResource("19_64u4q")]
 transform = Transform3D(1.37514, 0, 0.376119, 0, 1.42565, 0, -0.376119, 0, 1.37514, 110.747, 0.00986874, 68.6058)
 
-[node name="tree_variations_palm_a16" parent="palm tree line east" instance=ExtResource("14_jccmk")]
+[node name="tree_variations_palm_a16" parent="palm tree line east" instance=ExtResource("18_ngvkq")]
 transform = Transform3D(-1.41736, 0, -0.153573, 0, 1.42565, 0, 0.153573, 0, -1.41736, 150.455, 0.00986874, 38.6897)
 
-[node name="tree_variations_palm_b12" parent="palm tree line east" instance=ExtResource("16_huwqj")]
-transform = Transform3D(-0.762852, 0, -1.20438, 0, 1.42565, 0, 1.20438, 0, -0.762852, 31.9638, 0.0098637, 117.454)
+[node name="tree_variations_palm_b12" parent="palm tree line east" instance=ExtResource("19_64u4q")]
+transform = Transform3D(0.68212, 0, -0.966504, 0, 1.18297, 0, 0.966504, 0, 0.68212, 35.6337, 0.0098637, 132.274)
 
-[node name="tree_variations_palm_a17" parent="palm tree line east" instance=ExtResource("14_jccmk")]
+[node name="tree_variations_palm_a17" parent="palm tree line east" instance=ExtResource("18_ngvkq")]
 transform = Transform3D(0.578336, 0, 1.30308, 0, 1.42565, 0, -1.30308, 0, 0.578336, 100.184, -4.38745, -77.7439)
 
-[node name="tree_variations_palm_a18" parent="palm tree line east" instance=ExtResource("14_jccmk")]
+[node name="tree_variations_palm_a18" parent="palm tree line east" instance=ExtResource("18_ngvkq")]
 transform = Transform3D(-1.2193, 0, -0.738783, 0, 1.42565, 0, 0.738783, 0, -1.2193, 90.2076, 0.00986391, -111.109)
 
-[node name="tree_variations_palm_a19" parent="palm tree line east" instance=ExtResource("14_jccmk")]
+[node name="tree_variations_palm_a19" parent="palm tree line east" instance=ExtResource("18_ngvkq")]
 transform = Transform3D(1.04732, 0, 0.967264, 0, 1.42565, 0, -0.967264, 0, 1.04732, 131.71, 0.00986874, -61.7743)
 
-[node name="tree_variations_palm_a20" parent="palm tree line east" instance=ExtResource("14_jccmk")]
+[node name="tree_variations_palm_a20" parent="palm tree line east" instance=ExtResource("18_ngvkq")]
 transform = Transform3D(1.04732, 0, 0.967264, 0, 1.42565, 0, -0.967264, 0, 1.04732, 119.923, 0.00986391, -76.4588)
 
 [node name="tree_variations_palm_a21" parent="palm tree line east" instance=ExtResource("18_ngvkq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57.9361, 0, -90.5627)
 
 [node name="tree_variations_palm_a22" parent="palm tree line east" instance=ExtResource("18_ngvkq")]
-transform = Transform3D(-0.327448, 0, 0.944869, 0, 1, 0, -0.944869, 0, -0.327448, 30.166, 0, -100.481)
+transform = Transform3D(-0.665545, 0, 1.92047, 0, 2.03252, 0, -1.92047, 0, -0.665545, 2.87056, 0, -175.266)
 
 [node name="tree_variations_palm_a23" parent="palm tree line east" instance=ExtResource("18_ngvkq")]
 transform = Transform3D(-0.785555, 0, -0.618792, 0, 1, 0, 0.618792, 0, -0.785555, 85.8664, 0, -50.5514)
@@ -1000,13 +1094,13 @@ transform = Transform3D(-0.327448, 0, 0.944869, 0, 1, 0, -0.944869, 0, -0.327448
 transform = Transform3D(-0.0969229, 0, -0.995292, 0, 1, 0, 0.995292, 0, -0.0969229, 45.2956, 0, -97.7115)
 
 [node name="tree_variations_palm_a29" parent="palm tree line east" instance=ExtResource("18_ngvkq")]
-transform = Transform3D(-0.149535, 0, -0.988756, 0, 1, 0, 0.988756, 0, -0.149535, 74.6461, 0, 67.9956)
+transform = Transform3D(-0.149535, 0, -0.988756, 0, 1, 0, 0.988756, 0, -0.149535, 66.0586, -0.116085, 74.9037)
 
 [node name="tree_variations_palm_a24" parent="palm tree line east" instance=ExtResource("18_ngvkq")]
 transform = Transform3D(0.983255, 0, 0.182236, 0, 1, 0, -0.182236, 0, 0.983255, 88.6048, 0, 42.0207)
 
 [node name="tree_variations_palm_a27" parent="palm tree line east" instance=ExtResource("18_ngvkq")]
-transform = Transform3D(-0.494382, 0, 0.869245, 0, 1, 0, -0.869245, 0, -0.494382, 30.9085, 0, 89.6295)
+transform = Transform3D(-0.494382, 0, 0.869245, 0, 1, 0, -0.869245, 0, -0.494382, 32.6099, 0, 107.98)
 
 [node name="tree_variations_palm_a30" parent="palm tree line east" instance=ExtResource("18_ngvkq")]
 transform = Transform3D(-0.969445, 0, 0.245307, 0, 1, 0, -0.245307, 0, -0.969445, 83.6045, 0, 56.566)
@@ -1021,10 +1115,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 93.5714, 0, -12.4627)
 transform = Transform3D(0.720442, 0, -0.693515, 0, 1, 0, 0.693515, 0, 0.720442, 93.6291, -3.8147e-06, 14.7932)
 
 [node name="tree_variations_palm_b15" parent="palm tree line east" instance=ExtResource("19_64u4q")]
-transform = Transform3D(0.98405, 0, -0.177892, 0, 1, 0, 0.177892, 0, 0.98405, 58.5951, 0, 81.3899)
-
-[node name="tree_variations_palm_b16" parent="palm tree line east" instance=ExtResource("19_64u4q")]
-transform = Transform3D(-0.149535, 0, -0.988756, 0, 1, 0, 0.988756, 0, -0.149535, 12.791, 0, 100.612)
+transform = Transform3D(0.98405, 0, -0.177892, 0, 1, 0, 0.177892, 0, 0.98405, 50.0651, 3.8147e-06, 94.5575)
 
 [node name="godray2" parent="." instance=ExtResource("19_e272j")]
 transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, -0.606324, 0)
@@ -1080,10 +1171,10 @@ transform = Transform3D(0.44325, 0, 3.03151, 0, 1.86817, 0, -1.57301, 0, 0.85423
 [node name="moai statues" type="Node3D" parent="."]
 
 [node name="moai_statue2" parent="moai statues" instance=ExtResource("27_hx1f0")]
-transform = Transform3D(-0.65656, 0.18424, 2.01438, -0.16107, 2.10635, -0.24515, -2.01637, -0.22825, -0.636331, -0.391088, 0.470516, 140.249)
+transform = Transform3D(0.924727, 0.0699371, 1.91383, -1.56462e-05, 2.12526, -0.0776551, -1.91511, 0.0337513, 0.924108, 0.542138, 1.2912, 139.92)
 
 [node name="moai_statue3" parent="moai statues" instance=ExtResource("27_hx1f0")]
-transform = Transform3D(1.43615, 0.364222, 2.18584, -0.199998, 2.61542, -0.304399, -2.20693, 0, 1.45001, -14.2114, 0.470516, 168.802)
+transform = Transform3D(1.43615, 0.364222, 2.18584, -0.199998, 2.61542, -0.304399, -2.20693, 0, 1.45001, -14.2114, 1.25268, 168.802)
 
 [node name="moai_statue4" parent="moai statues" instance=ExtResource("27_hx1f0")]
-transform = Transform3D(-0.903674, 0.218554, 2.47157, -0.199998, 2.61542, -0.304399, -2.47315, -0.291362, -0.878485, 20.3962, 0.470516, 182.745)
+transform = Transform3D(-0.136297, 0.594937, 2.56915, -0.185566, 2.56404, -0.603598, -2.63061, -0.211696, -0.0905385, 20.3962, -0.158871, 182.745)
