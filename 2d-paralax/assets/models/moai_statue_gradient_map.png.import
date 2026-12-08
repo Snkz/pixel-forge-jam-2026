@@ -2,23 +2,24 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://qrq8whotgbvk"
-path="res://.godot/imported/tree_variations_palm_a_gradient_map.png-5871144f4542a9c7ca2e1e06fa04f7b4.ctex"
+uid="uid://c1locxxshxqec"
+path.s3tc="res://.godot/imported/moai_statue_gradient_map.png-4a0c04d10f028ad52f681da6d3e50c6b.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
-"md5": "07e07d81649abab8257a0c5e86eb8a76"
+"md5": "bbd3e9602220d33f3cbb2a11387caf90"
 }
 
 [deps]
 
-source_file="res://assets/materials/tree_variations_palm_a_gradient_map.png"
-dest_files=["res://.godot/imported/tree_variations_palm_a_gradient_map.png-5871144f4542a9c7ca2e1e06fa04f7b4.ctex"]
+source_file="res://assets/models/moai_statue_gradient_map.png"
+dest_files=["res://.godot/imported/moai_statue_gradient_map.png-4a0c04d10f028ad52f681da6d3e50c6b.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

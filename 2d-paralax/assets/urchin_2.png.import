@@ -2,23 +2,21 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://npcmtcnpriw6"
-path="res://.godot/imported/tree_variations_palm_b_gradient_map.png-077ceab21747ffb5edab5a7759cad648.ctex"
+uid="uid://cs8sqhxnih062"
+path.s3tc="res://.godot/imported/urchin_2.png-451e803ab7f1adf7d3cfa2823587a272.s3tc.ctex"
 metadata={
-"vram_texture": false
-}
-generator_parameters={
-"md5": "07e07d81649abab8257a0c5e86eb8a76"
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
-source_file="res://assets/materials/tree_variations_palm_b_gradient_map.png"
-dest_files=["res://.godot/imported/tree_variations_palm_b_gradient_map.png-077ceab21747ffb5edab5a7759cad648.ctex"]
+source_file="res://assets/urchin_2.png"
+dest_files=["res://.godot/imported/urchin_2.png-451e803ab7f1adf7d3cfa2823587a272.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

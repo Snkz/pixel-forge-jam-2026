@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://uqo6vlnt4vb5"
-path.s3tc="res://.godot/imported/tree_variations_palm_b_palm_leaf_2.png-c7eb79d4d85a71709a21d41d6723fc42.s3tc.ctex"
+uid="uid://dmxj5uwyydca5"
+path.s3tc="res://.godot/imported/fishing_hut_boardwalk pixelated.png-acdcc24f6a771e8b2a94360fbd46bc80.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "4588de901a96c0c2b6db0e0dd7a2ba4c"
+"md5": "cd43b54863ecf85d1c86476c1a1b96ab"
 }
 
 [deps]
 
-source_file="res://assets/materials/tree_variations_palm_b_palm_leaf_2.png"
-dest_files=["res://.godot/imported/tree_variations_palm_b_palm_leaf_2.png-c7eb79d4d85a71709a21d41d6723fc42.s3tc.ctex"]
+source_file="res://scenes/fishing_hut_boardwalk pixelated.png"
+dest_files=["res://.godot/imported/fishing_hut_boardwalk pixelated.png-acdcc24f6a771e8b2a94360fbd46bc80.s3tc.ctex"]
 
 [params]
 

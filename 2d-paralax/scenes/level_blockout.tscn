@@ -1,4 +1,4 @@
-[gd_scene load_steps=28 format=3 uid="uid://cbiosbxo7t0vj"]
+[gd_scene load_steps=30 format=3 uid="uid://cbiosbxo7t0vj"]
 
 [ext_resource type="PackedScene" uid="uid://dma1kws4rvkqf" path="res://scenes/water_plane.tscn" id="2_gd2ro"]
 [ext_resource type="PackedScene" path="res://scenes/floor_plane.tscn" id="2_i537e"]
@@ -18,13 +18,15 @@
 [ext_resource type="ArrayMesh" uid="uid://tjhakd8qklrh" path="res://assets/models/fish/fish_group_02.mesh" id="15_40wu0"]
 [ext_resource type="PackedScene" uid="uid://dyukkbw20bbew" path="res://assets/models/tree_variations_palm_b.glb" id="16_huwqj"]
 [ext_resource type="PackedScene" uid="uid://bose2yxfrenys" path="res://assets/models/bamboo_shoot.glb" id="16_qngus"]
-[ext_resource type="PackedScene" uid="uid://dur46u0b5074q" path="res://assets/materials/tree_variations_palm_a.glb" id="18_ngvkq"]
-[ext_resource type="PackedScene" uid="uid://cq4tu088ih8u4" path="res://assets/materials/tree_variations_palm_b.glb" id="19_64u4q"]
+[ext_resource type="PackedScene" uid="uid://b6s35c3bmpl7x" path="res://assets/models/tree_variations_palm_a.glb" id="18_ngvkq"]
+[ext_resource type="PackedScene" uid="uid://dyukkbw20bbew" path="res://assets/models/tree_variations_palm_b.glb" id="19_64u4q"]
 [ext_resource type="PackedScene" uid="uid://cq8h1fnsgi6nb" path="res://assets/models/godray2.glb" id="19_e272j"]
 [ext_resource type="PackedScene" uid="uid://mo7l4dy7wcn6" path="res://assets/models/lilypads/lilypad_bowl.glb" id="22_t2uin"]
 [ext_resource type="PackedScene" uid="uid://dvslxhbe8ffld" path="res://assets/models/lilypads/lilypad_flower.glb" id="23_i5rdo"]
 [ext_resource type="PackedScene" uid="uid://0yawuh6h777t" path="res://assets/models/lilypads/lilypad_flower_lip.glb" id="24_jn3rn"]
 [ext_resource type="PackedScene" uid="uid://4dlr22n18pl8" path="res://assets/models/lilypads/lilypad_flat_lip.glb" id="25_4kaop"]
+[ext_resource type="PackedScene" uid="uid://bstiaa3dupsys" path="res://scenes/fishing_hut.tscn" id="26_5wju7"]
+[ext_resource type="PackedScene" uid="uid://bbwhbub4gvasn" path="res://assets/models/moai_statue.glb" id="27_hx1f0"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_olouf"]
 radial_segments = 12
@@ -270,6 +272,7 @@ transform = Transform3D(-2.5477, 0, -5.4158, 0, 5.79597, 0, 5.31745, 0, -2.59482
 transform = Transform3D(-2.5477, 0, -5.4158, 0, 5.79597, 0, 5.31745, 0, -2.59482, 64.9327, 0.484331, -88.5115)
 
 [node name="tree_backdrop" parent="." instance=ExtResource("11_jvwm1")]
+visible = false
 
 [node name="skybox2" parent="." instance=ExtResource("9_q3kbq")]
 
@@ -451,8 +454,7 @@ light_energy = 0.353
 shadow_enabled = true
 
 [node name="Tree line West" type="Node3D" parent="."]
-transform = Transform3D(0.451688, 0, 0.892176, 0, 1, 0, 0.892176, 0, -0.451688, 0, 0, 0)
-visible = false
+transform = Transform3D(0.999851, 0, 0.0172599, 0, 1, 0, 0.0172599, 0, -0.999851, -141.649, 5.82201, 63.8671)
 
 [node name="tree_example" parent="Tree line West" instance=ExtResource("11_agitd")]
 transform = Transform3D(0.537914, 0, 4.97098, 0, 5, 0, -4.97098, 0, 0.537914, -118.946, 2.7755, 29.659)
@@ -575,8 +577,7 @@ transform = Transform3D(-1.15562, -0.000924486, 0.153078, -0.0012179, 1.42283, -
 transform = Transform3D(-1.37731, -0.00191947, -0.0990269, -0.00144526, 1.5024, -0.00483372, 0.0954459, -0.00494881, -1.42906, -148.157, -1.89492e-06, 37.2518)
 
 [node name="Tree line East" type="Node3D" parent="."]
-transform = Transform3D(-0.327449, 0, -0.944869, 0, 1, 0, 0.944869, 0, -0.327449, 0, 0, 0)
-visible = false
+transform = Transform3D(0.419832, 0, -0.907602, 0, 1, 0, 0.907602, 0, 0.419832, 71.6591, 0, -140.033)
 
 [node name="tree_example" parent="Tree line East" instance=ExtResource("11_agitd")]
 transform = Transform3D(0.537914, 0, 4.97098, 0, 5, 0, -4.97098, 0, 0.537914, -118.946, 2.7755, 29.659)
@@ -660,7 +661,7 @@ transform = Transform3D(0.189028, 0, 1.00761, 0, 0.859402, 0, -1.33621, 0, 0.142
 transform = Transform3D(-1.16236, 0, 0.360254, 0, 1.20288, 0, -0.3098, 0, -1.35166, -112.15, 3.8147e-06, -49.9942)
 
 [node name="tree_variations_back7" parent="Tree line East" instance=ExtResource("13_wytet")]
-transform = Transform3D(-1.37003, 0, -0.337252, 0, 1.28752, 0, 0.477789, 0, -1.62629, -128.042, 1.14441e-05, 42.5958)
+transform = Transform3D(-0.841746, 0, 0.546389, 0, 0.81608, 0, -0.370484, 0, -0.899842, -130.656, 1.14441e-05, 42.8458)
 
 [node name="tree_variations_front9" parent="Tree line East" instance=ExtResource("12_cbc7j")]
 transform = Transform3D(-0.75713, -0.000115009, 0.0306828, -0.00011967, 0.757752, -0.000112669, -0.0306828, -0.000117423, -0.75713, -119.225, 2.43809, 31.3631)
@@ -696,11 +697,10 @@ transform = Transform3D(-1.16326, -0.000469679, 0.222748, -0.00124353, 1.37617, 
 transform = Transform3D(-1.15562, -0.000924486, 0.153078, -0.0012179, 1.42283, -0.00446849, -0.134483, -0.00494114, -1.31537, -153.605, 1.24242e-08, 13.1461)
 
 [node name="tree_variations_back_b9" parent="Tree line East" instance=ExtResource("12_m7q2q")]
-transform = Transform3D(-1.37731, -0.00191947, -0.0990269, -0.00144526, 1.5024, -0.00483372, 0.0954459, -0.00494881, -1.42906, -148.157, -1.89492e-06, 37.2518)
+transform = Transform3D(-1.31661, 2.57979e-05, 0.431091, -0.00144526, 1.5024, -0.00483372, -0.415476, -0.00530796, -1.36608, -153.798, -6.07081, 14.2452)
 
 [node name="Tree line South" type="Node3D" parent="."]
-transform = Transform3D(-0.993016, 0, 0.117988, 0, 1, 0, -0.117988, 0, -0.993016, 0, 0, 0)
-visible = false
+transform = Transform3D(-0.811514, 0, 0.584335, 0, 1, 0, -0.584335, 0, -0.811514, 0, 0, 114.056)
 
 [node name="tree_example" parent="Tree line South" instance=ExtResource("11_agitd")]
 transform = Transform3D(0.537914, 0, 4.97098, 0, 5, 0, -4.97098, 0, 0.537914, -118.946, 2.7755, 29.659)
@@ -836,67 +836,67 @@ draw_pass_1 = ExtResource("15_40wu0")
 [node name="Bamboo Group" type="Node3D" parent="."]
 
 [node name="bamboo_shoot" parent="Bamboo Group" instance=ExtResource("16_qngus")]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -3.69047, -0.674706, 2.6972)
+transform = Transform3D(0.5, 0, 0, 0, 0.662627, 0, 0, 0, 0.5, -3.69047, -1.43461, 2.6972)
 
 [node name="bamboo_shoot2" parent="Bamboo Group" instance=ExtResource("16_qngus")]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -3.84917, -0.834969, 2.89163)
+transform = Transform3D(0.5, 0, 0, 0, 0.662627, 0, 0, 0, 0.5, -3.84917, -1.647, 2.89163)
 
 [node name="bamboo_shoot3" parent="Bamboo Group" instance=ExtResource("16_qngus")]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -3.58394, -0.626778, 3.06825)
+transform = Transform3D(0.5, 0, 0, 0, 0.662627, 0, 0, 0, 0.5, -3.58394, -1.3711, 3.06825)
 
 [node name="bamboo_shoot7" parent="Bamboo Group" instance=ExtResource("16_qngus")]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.436782, -0.674706, -6.13543)
+transform = Transform3D(0.5, 0, 0, 0, 0.662627, 0, 0, 0, 0.5, 0.436782, -1.43461, -6.13543)
 
 [node name="bamboo_shoot8" parent="Bamboo Group" instance=ExtResource("16_qngus")]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.278082, -0.834969, -5.941)
+transform = Transform3D(0.5, 0, 0, 0, 0.662627, 0, 0, 0, 0.5, 0.278082, -1.647, -5.941)
 
 [node name="bamboo_shoot9" parent="Bamboo Group" instance=ExtResource("16_qngus")]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.543312, -0.626778, -5.76438)
+transform = Transform3D(0.5, 0, 0, 0, 0.662627, 0, 0, 0, 0.5, 0.543312, -1.3711, -5.76438)
 
 [node name="bamboo_shoot10" parent="Bamboo Group" instance=ExtResource("16_qngus")]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 6.36052, -0.674706, -8.95508)
+transform = Transform3D(0.5, 0, 0, 0, 0.662627, 0, 0, 0, 0.5, 6.36052, -1.43461, -8.95508)
 
 [node name="bamboo_shoot11" parent="Bamboo Group" instance=ExtResource("16_qngus")]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 6.20182, -0.834969, -8.76065)
+transform = Transform3D(0.5, 0, 0, 0, 0.662627, 0, 0, 0, 0.5, 6.20182, -1.647, -8.76065)
 
 [node name="bamboo_shoot12" parent="Bamboo Group" instance=ExtResource("16_qngus")]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 6.46705, -0.626778, -8.58403)
+transform = Transform3D(0.5, 0, 0, 0, 0.662627, 0, 0, 0, 0.5, 6.46705, -1.3711, -8.58403)
 
 [node name="bamboo_shoot13" parent="Bamboo Group" instance=ExtResource("16_qngus")]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -4.13123, -0.674706, 12.0049)
+transform = Transform3D(0.5, 0, 0, 0, 0.662627, 0, 0, 0, 0.5, -4.13123, -1.43461, 12.0049)
 
 [node name="bamboo_shoot14" parent="Bamboo Group" instance=ExtResource("16_qngus")]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -4.28993, -0.834969, 12.1993)
+transform = Transform3D(0.5, 0, 0, 0, 0.662627, 0, 0, 0, 0.5, -4.28993, -1.647, 12.1993)
 
 [node name="bamboo_shoot15" parent="Bamboo Group" instance=ExtResource("16_qngus")]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -4.0247, -0.626778, 12.3759)
+transform = Transform3D(0.5, 0, 0, 0, 0.662627, 0, 0, 0, 0.5, -4.0247, -1.3711, 12.3759)
 
 [node name="bamboo_shoot16" parent="Bamboo Group" instance=ExtResource("16_qngus")]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -17.115, -0.674706, 1.53126)
+transform = Transform3D(0.5, 0, 0, 0, 0.662627, 0, 0, 0, 0.5, -17.115, -1.43461, 1.53126)
 
 [node name="bamboo_shoot17" parent="Bamboo Group" instance=ExtResource("16_qngus")]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -17.2737, -0.834969, 1.7257)
+transform = Transform3D(0.5, 0, 0, 0, 0.662627, 0, 0, 0, 0.5, -17.2737, -1.647, 1.7257)
 
 [node name="bamboo_shoot18" parent="Bamboo Group" instance=ExtResource("16_qngus")]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -17.0085, -0.626778, 1.90231)
+transform = Transform3D(0.5, 0, 0, 0, 0.662627, 0, 0, 0, 0.5, -17.0085, -1.3711, 1.90231)
 
 [node name="bamboo_shoot19" parent="Bamboo Group" instance=ExtResource("16_qngus")]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 13.3266, -0.674706, 4.82292)
+transform = Transform3D(0.5, 0, 0, 0, 0.662627, 0, 0, 0, 0.5, 13.3266, -1.43461, 4.82292)
 
 [node name="bamboo_shoot20" parent="Bamboo Group" instance=ExtResource("16_qngus")]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 13.1679, -0.834969, 5.01735)
+transform = Transform3D(0.5, 0, 0, 0, 0.662627, 0, 0, 0, 0.5, 13.1679, -1.647, 5.01735)
 
 [node name="bamboo_shoot21" parent="Bamboo Group" instance=ExtResource("16_qngus")]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 13.4332, -0.626778, 5.19397)
+transform = Transform3D(0.5, 0, 0, 0, 0.662627, 0, 0, 0, 0.5, 13.4332, -1.3711, 5.19397)
 
 [node name="bamboo_shoot4" parent="Bamboo Group" instance=ExtResource("16_qngus")]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 2.89053, -0.674706, 3.72236)
+transform = Transform3D(0.5, 0, 0, 0, 0.63451, 0, 0, 0, 0.5, 2.89053, -1.10828, 3.72236)
 
 [node name="bamboo_shoot5" parent="Bamboo Group" instance=ExtResource("16_qngus")]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 2.73182, -0.834969, 3.91679)
+transform = Transform3D(0.5, 0, 0, 0, 0.539492, 0, 0, 0, 0.5, 2.73182, -1.06411, 3.91679)
 
 [node name="bamboo_shoot6" parent="Bamboo Group" instance=ExtResource("16_qngus")]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 2.99705, -0.626778, 4.0934)
+transform = Transform3D(0.5, 0, 0, 0, 0.611318, 0, 0, 0, 0.5, 2.99705, -1.09198, 4.0934)
 
 [node name="palm tree line east" type="Node3D" parent="."]
 
@@ -1033,10 +1033,10 @@ transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, -0.606324, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.53143, 0)
 
 [node name="lilypad_bowl2" parent="Lilypads" instance=ExtResource("22_t2uin")]
-transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, -1.78915, 0, -0.0763378)
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, -2.84942, 0, -0.131351)
 
 [node name="lilypad_bowl4" parent="Lilypads" instance=ExtResource("22_t2uin")]
-transform = Transform3D(0.311205, 0, 0, 0, 0.311205, 0, 0, 0, 0.311205, -2.55392, 0, 1.51241)
+transform = Transform3D(0.311205, 0, 0, 0, 0.311205, 0, 0, 0, 0.311205, -2.71801, 0, 1.36868)
 
 [node name="lilypad_bowl3" parent="Lilypads" instance=ExtResource("22_t2uin")]
 transform = Transform3D(-0.052549, 0, -0.192973, 0, 0.2, 0, 0.192973, 0, -0.052549, 3.86937, 0, -1.20667)
@@ -1047,20 +1047,23 @@ transform = Transform3D(0.253011, 0, -0.133488, 0, 0.286066, 0, 0.133488, 0, 0.2
 [node name="lilypad_flower2" parent="Lilypads" instance=ExtResource("23_i5rdo")]
 transform = Transform3D(0.175154, 0, -0.192148, 0, 0.26, 0, 0.192148, 0, 0.175154, 3.4697, 0, 3.00244)
 
+[node name="lilypad_flower3" parent="Lilypads" instance=ExtResource("23_i5rdo")]
+transform = Transform3D(0.175154, 0, -0.192148, 0, 0.26, 0, 0.192148, 0, 0.175154, -3.43006, 0, -0.135779)
+
 [node name="lilypad_flower_lip2" parent="Lilypads" instance=ExtResource("24_jn3rn")]
 transform = Transform3D(0.0963475, 0, 0.284108, 0, 0.3, 0, -0.284108, 0, 0.0963475, 1.10855, 0, -4.09528)
 
 [node name="lilypad_flat_lip2" parent="Lilypads" instance=ExtResource("25_4kaop")]
-transform = Transform3D(-0.257382, 0, -0.154125, 0, 0.3, 0, 0.154125, 0, -0.257382, -1.85074, 0, 1.23272)
+transform = Transform3D(-0.257382, 0, -0.154125, 0, 0.3, 0, 0.154125, 0, -0.257382, -3.30272, 0, 0.919595)
 
 [node name="lilypad_flat_lip3" parent="Lilypads" instance=ExtResource("25_4kaop")]
-transform = Transform3D(-0.19647, 0, -0.226715, 0, 0.3, 0, 0.226715, 0, -0.19647, -2.6805, 0, 0.598818)
+transform = Transform3D(-0.299671, 0, 0.0140432, 0, 0.3, 0, -0.0140432, 0, -0.299671, -2.92364, 0, 0.478305)
 
 [node name="lilypad_flat_lip4" parent="Lilypads" instance=ExtResource("25_4kaop")]
-transform = Transform3D(0.227112, 0, -0.19601, 0, 0.3, 0, 0.19601, 0, 0.227112, 4.10423, 0, -0.519474)
+transform = Transform3D(-0.162503, 0, -0.252175, 0, 0.3, 0, 0.252175, 0, -0.162503, 4.10423, 0, -0.519474)
 
 [node name="lilypad_flat_lip5" parent="Lilypads" instance=ExtResource("25_4kaop")]
-transform = Transform3D(-0.0229739, 0, 0.299119, 0, 0.3, 0, -0.299119, 0, -0.0229739, 1.88033, 0, -3.94666)
+transform = Transform3D(0.10618, 0, -0.280581, 0, 0.3, 0, 0.280581, 0, 0.10618, 1.88033, 0, -3.94666)
 
 [node name="lilypad_flat_lip6" parent="Lilypads" instance=ExtResource("25_4kaop")]
 transform = Transform3D(-0.0229739, 0, 0.299119, 0, 0.3, 0, -0.299119, 0, -0.0229739, 0.452971, 2.38419e-07, -3.6647)
@@ -1070,3 +1073,17 @@ transform = Transform3D(0.182199, 0, 0.104816, 0, 0.210197, 0, -0.104816, 0, 0.1
 
 [node name="lilypad_flat_lip8" parent="Lilypads" instance=ExtResource("25_4kaop")]
 transform = Transform3D(-0.0157787, 0, -0.209604, 0, 0.210197, 0, 0.209604, 0, -0.0157787, 2.88188, 4.76837e-07, 3.32666)
+
+[node name="fishing_hut" parent="." instance=ExtResource("26_5wju7")]
+transform = Transform3D(0.44325, 0, 3.03151, 0, 1.86817, 0, -1.57301, 0, 0.854232, -29.5286, 0.951006, -44.8204)
+
+[node name="moai statues" type="Node3D" parent="."]
+
+[node name="moai_statue2" parent="moai statues" instance=ExtResource("27_hx1f0")]
+transform = Transform3D(-0.65656, 0.18424, 2.01438, -0.16107, 2.10635, -0.24515, -2.01637, -0.22825, -0.636331, -0.391088, 0.470516, 140.249)
+
+[node name="moai_statue3" parent="moai statues" instance=ExtResource("27_hx1f0")]
+transform = Transform3D(1.43615, 0.364222, 2.18584, -0.199998, 2.61542, -0.304399, -2.20693, 0, 1.45001, -14.2114, 0.470516, 168.802)
+
+[node name="moai_statue4" parent="moai statues" instance=ExtResource("27_hx1f0")]
+transform = Transform3D(-0.903674, 0.218554, 2.47157, -0.199998, 2.61542, -0.304399, -2.47315, -0.291362, -0.878485, 20.3962, 0.470516, 182.745)

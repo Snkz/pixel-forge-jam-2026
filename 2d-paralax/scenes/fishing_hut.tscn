@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://bstiaa3dupsys"]
+
+[ext_resource type="PackedScene" uid="uid://dl2w2twextsqq" path="res://assets/models/fishing_hut.glb" id="1_41o4d"]
+
+[node name="fishing_hut" type="Node3D"]
+
+[node name="fishing_hut" parent="." instance=ExtResource("1_41o4d")]
