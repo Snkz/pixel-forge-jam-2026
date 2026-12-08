@@ -1,4 +1,4 @@
-[gd_scene load_steps=28 format=3 uid="uid://cbiosbxo7t0vj"]
+[gd_scene load_steps=29 format=3 uid="uid://cbiosbxo7t0vj"]
 
 [ext_resource type="PackedScene" uid="uid://dma1kws4rvkqf" path="res://scenes/water_plane.tscn" id="2_gd2ro"]
 [ext_resource type="PackedScene" uid="uid://dgmjrmyvylmq7" path="res://scenes/floor_plane.tscn" id="2_i537e"]
@@ -25,6 +25,7 @@
 [ext_resource type="PackedScene" uid="uid://dvslxhbe8ffld" path="res://assets/models/lilypads/lilypad_flower.glb" id="23_i5rdo"]
 [ext_resource type="PackedScene" uid="uid://0yawuh6h777t" path="res://assets/models/lilypads/lilypad_flower_lip.glb" id="24_jn3rn"]
 [ext_resource type="PackedScene" uid="uid://4dlr22n18pl8" path="res://assets/models/lilypads/lilypad_flat_lip.glb" id="25_4kaop"]
+[ext_resource type="PackedScene" uid="uid://bstiaa3dupsys" path="res://scenes/fishing_hut.tscn" id="26_5wju7"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_olouf"]
 radial_segments = 12
@@ -1073,3 +1074,6 @@ transform = Transform3D(0.182199, 0, 0.104816, 0, 0.210197, 0, -0.104816, 0, 0.1
 
 [node name="lilypad_flat_lip8" parent="Lilypads" instance=ExtResource("25_4kaop")]
 transform = Transform3D(-0.0157787, 0, -0.209604, 0, 0.210197, 0, 0.209604, 0, -0.0157787, 2.88188, 4.76837e-07, 3.32666)
+
+[node name="fishing_hut" parent="." instance=ExtResource("26_5wju7")]
+transform = Transform3D(0.44325, 0, 3.03151, 0, 1.86817, 0, -1.57301, 0, 0.854232, -29.5286, 0.951006, -44.8204)
