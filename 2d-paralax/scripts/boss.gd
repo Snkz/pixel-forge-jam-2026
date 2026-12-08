@@ -235,9 +235,7 @@ func hit_boss():
 	boss_3d.play("hurt")
 	audio.get_node("Lightning").play()
 	
-	var target_hit_count = 10 + 10 * level
-	target_hit_count = 2
-	
+	var target_hit_count = 10 + 10 * level	
 	if (hit_count >= target_hit_count - 3 + level):
 		boss_3d.get_node("smoke").visible = true
 
