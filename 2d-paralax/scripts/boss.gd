@@ -144,6 +144,7 @@ func spawn_urchin(player: Node2D) -> void:
 		urchin.setup_attack(reentry_markerB.global_position, player, camera_3d, urchin_3d)
 		boss_3d.play("urchin_left")
 
+	get_parent().get_node("Ready").stats.urchin += 1
 	audio.get_node("Bin").play()
 
 
@@ -213,6 +214,7 @@ func spawn_canon(shot_type: ShotType, player: Node2D) -> void:
 		else:	
 			offset = Vector2(1.0, 0.0) * movement_axis * 2;
 
+	get_parent().get_node("Ready").stats.canon += 1
 	audio.get_node("Canon").play()
 	canon.launch(shot_state, canon_marker.global_position, target_position, player, camera_3d, projectile_3d, offset)
 

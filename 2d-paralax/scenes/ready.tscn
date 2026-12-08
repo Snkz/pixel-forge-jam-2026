@@ -445,8 +445,9 @@ text = "Attempts: 3"
 label_settings = SubResource("LabelSettings_1w27w")
 
 [node name="Time" type="Label" parent="Win"]
+offset_left = 200.0
 offset_top = -600.0
-offset_right = 2500.0
+offset_right = 2700.0
 offset_bottom = -300.0
 theme_override_fonts/font = ExtResource("43_oqpkn")
 theme_override_font_sizes/font_size = 300

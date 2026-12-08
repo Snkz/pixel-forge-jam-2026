@@ -63,7 +63,7 @@ func _ready() -> void:
 	stats.canon = 0
 	stats.web = 0
 	stats.urchin = 0
-	stats.attempt = 1
+	stats.attempt = 0
 
 func _on_timer_timeout():
 	gamestart.emit()
@@ -172,7 +172,7 @@ func bossdied():
 
 	visible_ratio = 0.0
 	$Win/Web.visible = true;
-	$Win/Web.text = "Nets evaded: " + String.num(stats.web, 0)
+	$Win/Web.text = "Nets caught in: " + String.num(stats.web, 0)
 	await get_tree().create_timer(0.5).timeout
 
 	visible_ratio = 0.0
