@@ -10,8 +10,37 @@ signal fishfight(wait)
 var game_started = true
 var start_tick = -1
 var level = 0
+var visible_ratio = 0
+
+@export var duration_seconds: float = 0.4
+
+func _process(delta: float) -> void:
+	if visible_ratio < 1.0:
+		visible_ratio += delta / duration_seconds
+	
+	var wt = $Win/Time.visible and $Win/Time.visible_ratio < 1.0
+	var wa = $Win/Attempts.visible and $Win/Attempts.visible_ratio < 1.0
+	var wc = $Win/Canon.visible and $Win/Canon.visible_ratio < 1.0
+	var wu = $Win/Urchin.visible and $Win/Urchin.visible_ratio < 1.0
+	var ws = $Win/Strikes.visible and $Win/Strikes.visible_ratio < 1.0
+	var ww = $Win/Web.visible and $Win/Web.visible_ratio < 1.0
+
+
+	if (ws):
+		$Win/Strikes.visible_ratio = visible_ratio
+	if (wc):
+		$Win/Canon.visible_ratio = visible_ratio
+	if (ww):
+		$Win/Web.visible_ratio = visible_ratio
+	if (wu):
+		$Win/Urchin.visible_ratio = visible_ratio
+	if (wa):
+		$Win/Attempts.visible_ratio = visible_ratio
+	if (wt):
+		$Win/Time.visible_ratio = visible_ratio
 
 func _ready() -> void:
+	visible_ratio = 0.0
 	$Intro.visible = true
 	$Game.visible = false
 	$Win.visible = false
@@ -77,7 +106,6 @@ func _on_bosswins():
 	$Game.visible = false
 	$Win.visible = false
 	
-	
 	$Lose/Flash.play(&"default")
 	audio.get_node("Flash").play()
 	await get_tree().create_timer(0.1).timeout
@@ -92,6 +120,20 @@ func bossdied():
 	if not game_started:
 		return
 
+	$Win/Strikes.visible_ratio = 0;
+	$Win/Canon.visible_ratio = 0;
+	$Win/Web.visible_ratio = 0;
+	$Win/Urchin.visible_ratio = 0;
+	$Win/Attempts.visible_ratio = 0;
+	$Win/Time.visible_ratio = 0;
+	
+	$Win/Strikes.visible = false;
+	$Win/Canon.visible = false;
+	$Win/Web.visible = false;
+	$Win/Urchin.visible = false;
+	$Win/Attempts.visible = false;
+	$Win/Time.visible = false;
+
 	var duration = 4
 	gameover.emit(true, duration)
 	await get_tree().create_timer(duration).timeout
@@ -101,6 +143,31 @@ func bossdied():
 	$Win.visible = true
 	$Lose.visible = false
 	await get_tree().create_timer(0.25).timeout
+	
+	visible_ratio = 0.0
+	$Win/Strikes.visible = true;
+	await get_tree().create_timer(0.5).timeout
+
+	visible_ratio = 0.0
+	$Win/Canon.visible = true;
+	await get_tree().create_timer(0.5).timeout
+
+	visible_ratio = 0.0
+	$Win/Web.visible = true;
+	await get_tree().create_timer(0.5).timeout
+
+	visible_ratio = 0.0
+	$Win/Urchin.visible = true;
+	await get_tree().create_timer(0.5).timeout
+	
+	visible_ratio = 0.0
+	$Win/Attempts.visible = true;
+	await get_tree().create_timer(0.5).timeout
+
+	visible_ratio = 0.0
+	$Win/Time.visible = true;
+	await get_tree().create_timer(0.5).timeout
+
 	game_started = false
 	
 func startgame():
