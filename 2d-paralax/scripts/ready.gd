@@ -83,7 +83,7 @@ func _on_bosswins():
 	await get_tree().create_timer(0.1).timeout
 	$Lose/Flash.visible = false
 
-	await get_tree().create_timer(duration).timeout
+	await get_tree().create_timer(1).timeout
 	$Lose/Button.visible = true
 
 	game_started = false

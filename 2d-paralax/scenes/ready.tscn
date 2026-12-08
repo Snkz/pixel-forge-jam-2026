@@ -1,4 +1,4 @@
-[gd_scene load_steps=55 format=3 uid="uid://d332nekns1lcg"]
+[gd_scene load_steps=58 format=3 uid="uid://d332nekns1lcg"]
 
 [ext_resource type="Script" path="res://scripts/ready.gd" id="2_pd2do"]
 [ext_resource type="Texture2D" uid="uid://c1qsnl1mblbeq" path="res://assets/start screen/text_box.png" id="3_g55s6"]
@@ -44,6 +44,7 @@
 [ext_resource type="Texture2D" uid="uid://4bkmxnci05yy" path="res://assets/catch of the day pic.png" id="42_qa4l8"]
 [ext_resource type="Texture2D" uid="uid://d0p7usm0iiise" path="res://assets/winscreen_frame.png" id="42_steow"]
 [ext_resource type="Texture2D" uid="uid://bf1bp8eoovq0v" path="res://assets/sprites/glow_sprite.png" id="43_6uvdw"]
+[ext_resource type="FontFile" uid="uid://cxxhaway01yl8" path="res://assets/Pixelify_Sans/static/PixelifySans-Bold.ttf" id="43_oqpkn"]
 [ext_resource type="Texture2D" uid="uid://d3eu1j0fgk4ml" path="res://assets/sprites/glow_sprite_1.png" id="44_p2tfj"]
 [ext_resource type="Texture2D" uid="uid://2kp8o01qquhc" path="res://assets/sprites/glow_sprite_2.png" id="45_ud5o2"]
 [ext_resource type="Texture2D" uid="uid://dogkd1tehy1sj" path="res://assets/sprites/glow_sprite_3.png" id="46_2lm7g"]
@@ -247,6 +248,19 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="LabelSettings" id="LabelSettings_50lcs"]
+font = ExtResource("6_tsfyj")
+font_size = 500
+shadow_size = 4
+shadow_color = Color(0.12325, 0.0771757, 0.17857, 0.988235)
+shadow_offset = Vector2(10, 10)
+
+[sub_resource type="LabelSettings" id="LabelSettings_1w27w"]
+font = ExtResource("43_oqpkn")
+font_size = 250
+shadow_color = Color(0.12325, 0.0771757, 0.17857, 0.988235)
+shadow_offset = Vector2(10, 10)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_yl0c3"]
 animations = [{
 "frames": [{
@@ -366,11 +380,41 @@ texture = ExtResource("13_xs7hi")
 
 [node name="Sprite2D" type="Sprite2D" parent="Win"]
 texture_filter = 1
-position = Vector2(0, -1500)
-scale = Vector2(50, 50)
+position = Vector2(0, -1800)
+scale = Vector2(60, 45)
 texture = ExtResource("42_steow")
 
+[node name="Label" type="Label" parent="Win"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -905.0
+offset_top = -3300.0
+offset_right = 905.0
+offset_bottom = -2640.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("6_tsfyj")
+theme_override_font_sizes/font_size = 550
+text = "Winner"
+label_settings = SubResource("LabelSettings_50lcs")
+
+[node name="Label2" type="Label" parent="Win"]
+offset_left = -2350.0
+offset_top = -2400.0
+offset_right = 2350.0
+offset_bottom = -588.0
+theme_override_fonts/font = ExtResource("43_oqpkn")
+theme_override_font_sizes/font_size = 300
+text = "-Lightning Strikes: 12334
+-Canon Shots Dodged: 12343432
+-Webs Evaded: 1232
+-Urchins Jumped: fdfd
+-Game Time: 21434.001212"
+label_settings = SubResource("LabelSettings_1w27w")
+
 [node name="Lose" type="Node2D" parent="."]
+visible = false
 
 [node name="Catch" type="AnimatedSprite2D" parent="Lose"]
 position = Vector2(-1220, -2120)
@@ -405,6 +449,7 @@ autoplay = "default"
 frame_progress = 0.228073
 
 [node name="Flash" type="AnimatedSprite2D" parent="Lose"]
+visible = false
 position = Vector2(-1200, -2200)
 scale = Vector2(140, 140)
 sprite_frames = SubResource("SpriteFrames_jsp3b")
