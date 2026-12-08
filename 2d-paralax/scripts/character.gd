@@ -277,4 +277,4 @@ func handle_jump_input(delta, actionable) -> void:
 		is_grounded = true
 
 	position.y = center_position.y - y_height
-	shadow.position.y = shadow_position.y + (((center_position.y - position.y) + y_height)/ shadow.scale.x)
+	shadow.position.y = shadow_position.y + y_height * 11.0

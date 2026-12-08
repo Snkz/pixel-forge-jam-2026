@@ -323,9 +323,10 @@ shape = SubResource("CapsuleShape2D_fkfav")
 position = Vector2(0, -500)
 
 [node name="Shadow" type="Sprite2D" parent="Character"]
+modulate = Color(1, 1, 1, 0.556863)
 z_index = -1
-position = Vector2(30, 710)
-scale = Vector2(0.25, 0.25)
+position = Vector2(0, 800)
+scale = Vector2(15, 15)
 texture = ExtResource("13_g8xhi")
 
 [node name="Boss" type="CharacterBody2D" parent="."]
