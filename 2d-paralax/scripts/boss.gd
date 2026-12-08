@@ -53,6 +53,7 @@ func _ready() -> void:
 	
 func levelstart(v):
 	boss_3d.play("idle")
+	boss_3d.get_node("smoke").visible = false
 	is_trapped = false
 	hit_count = 0
 	level = v
@@ -95,11 +96,12 @@ func _on_gamestart():
 	levelstart(0)
 	
 func _on_gameover(win, duration):
+	clear_boss()
+
 	if (win):
 		target_position -= Vector3(0, 10, 0)
-	
-	clear_boss()
-	
+		boss_3d.get_node("smoke").visible = true
+
 	if (not win):
 		boss_3d.play("start")
 
@@ -114,7 +116,7 @@ func _process(delta: float) -> void:
 
 func clear_boss():
 	is_trapped = true
-
+	boss_3d.get_node("smoke").visible = false
 	boss_3d.play("rage")
 	if (is_instance_valid(web)):
 		web.queue_free()
@@ -230,9 +232,15 @@ func hit_boss():
 	var boss_3d = get_tree().get_first_node_in_group("boss_3d")
 	boss_3d.play("hurt")
 	audio.get_node("Lightning").play()
+	
+	var target_hit_count = 10 + 10 * level
+	#target_hit_count = 2
+	
+	if (hit_count >= target_hit_count - 3 + level):
+		boss_3d.get_node("smoke").visible = true
 
-	#if (hit_count == 10 + 10 * level):
-	if (hit_count == 1):
+
+	if (hit_count == target_hit_count):
 		await get_tree().create_timer(0.25).timeout
 		clear_boss()
 		bossnextstage.emit()
