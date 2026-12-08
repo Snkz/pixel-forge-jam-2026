@@ -92,7 +92,7 @@ adjustment_color_correction = ExtResource("2_s15vb")
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3c0y3"]
 shader = ExtResource("9_dr0ga")
 shader_parameter/vignette_color = Color(0.314165, 0.169771, 0.15851, 1)
-shader_parameter/intensity = 0.718
+shader_parameter/intensity = 0.4
 shader_parameter/radius = 5.577
 shader_parameter/softness = 0.711
 shader_parameter/chroma_offset = 5.899
