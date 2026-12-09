@@ -1,7 +1,7 @@
 [gd_scene load_steps=31 format=3 uid="uid://cbiosbxo7t0vj"]
 
 [ext_resource type="PackedScene" uid="uid://dma1kws4rvkqf" path="res://scenes/water_plane.tscn" id="2_gd2ro"]
-[ext_resource type="PackedScene" path="res://scenes/floor_plane.tscn" id="2_i537e"]
+[ext_resource type="PackedScene" uid="uid://dgmjrmyvylmq7" path="res://scenes/floor_plane.tscn" id="2_i537e"]
 [ext_resource type="PackedScene" uid="uid://b5afpvlb8goqh" path="res://assets/models/rock_a.glb" id="3_q258i"]
 [ext_resource type="PackedScene" uid="uid://bxcar560b7u4p" path="res://assets/models/rock_b.glb" id="4_aiq7o"]
 [ext_resource type="Material" uid="uid://b8gdhbo1hx2re" path="res://assets/materials/blockout_Mountain.material" id="4_edr2g"]
@@ -26,7 +26,7 @@
 [ext_resource type="PackedScene" uid="uid://dvslxhbe8ffld" path="res://assets/models/lilypads/lilypad_flower.glb" id="23_i5rdo"]
 [ext_resource type="PackedScene" uid="uid://0yawuh6h777t" path="res://assets/models/lilypads/lilypad_flower_lip.glb" id="24_jn3rn"]
 [ext_resource type="PackedScene" uid="uid://4dlr22n18pl8" path="res://assets/models/lilypads/lilypad_flat_lip.glb" id="25_4kaop"]
-[ext_resource type="PackedScene" uid="uid://bstiaa3dupsys" path="res://scenes/fishing_hut.tscn" id="26_5wju7"]
+[ext_resource type="PackedScene" path="res://scenes/fishing_hut.tscn" id="26_5wju7"]
 [ext_resource type="PackedScene" uid="uid://bbwhbub4gvasn" path="res://assets/models/moai_statue.glb" id="27_hx1f0"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_olouf"]
@@ -489,6 +489,7 @@ shadow_enabled = true
 
 [node name="Tree line West" type="Node3D" parent="."]
 transform = Transform3D(0.999851, 0, 0.0172599, 0, 1, 0, 0.0172599, 0, -0.999851, -141.649, 5.82201, 63.8671)
+visible = false
 
 [node name="tree_example" parent="Tree line West" instance=ExtResource("11_agitd")]
 transform = Transform3D(0.537914, 0, 4.97098, 0, 5, 0, -4.97098, 0, 0.537914, -118.946, 2.7755, 29.659)
