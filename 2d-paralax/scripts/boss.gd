@@ -115,6 +115,7 @@ func _process(delta: float) -> void:
 
 
 func clear_boss():
+	boss_3d.modulate = Color(1.0, 1.0, 1.0)
 	is_trapped = true
 	boss_3d.get_node("smoke").visible = false
 	boss_3d.play("rage")

@@ -237,6 +237,6 @@ func _unhandled_input(event):
 	if $Intro.visible == true or $Lose.visible == true:
 		return
 
-	if event is InputEventKey or event is InputEventMouseButton:
+	if event is InputEventKey or event is InputEventMouseButton or event is InputEventScreenTouch:
 		if not game_started and event.pressed and not (event is InputEventKey and event.keycode == KEY_ESCAPE):
 			startgame()
