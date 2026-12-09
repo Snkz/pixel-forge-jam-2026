@@ -15,16 +15,16 @@ varying float displacement;
 void vertex() {
 	vec3 pos = VERTEX;
     displacement = sin((pos.x + pos.z) * wave_scale * TIME * 2.0f * PI * wave_speed) * wave_height;
-	
+
 	pos.y += displacement;
-	
+
 	VERTEX = pos;
 }
 
 void fragment() {
-		
+
 	vec4 gradient_texture = texture(gradient_image, UV);
-		
+
 	ALBEDO = gradient_texture.rgb;
 	ALPHA = gradient_texture.a;
 }

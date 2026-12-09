@@ -180,15 +180,12 @@ func handle_movement_input(delta, actionable) -> void:
 		audio.get_node("Running").stop()
 
 	
-func _process(delta: float) -> void:
-	# Should this be blocked while jumping
-	handle_shoot_input(delta)
-	
+func _process(delta: float) -> void:	
 	var decay_speed = 10
 	if (is_fishing and not is_automoving):
 		position = position.lerp(target_position, 1.0 - exp(-decay_speed * delta))
 
-func handle_shoot_input(delta: float) -> void:
+func handle_shoot_input() -> void:
 	if Input.is_action_just_pressed("shoot") and not is_trapped and not is_shooting and not is_caught:
 		fire_at_mouse()
 		get_parent().get_node("Ready").stats.strikes += 1
@@ -244,10 +241,8 @@ func apply_spawn_hit(spawn_duration):
 
 func _physics_process(delta: float) -> void:
 	var is_actionable = not is_trapped and not is_shooting
-
 	handle_movement_input(delta, is_actionable)
 	handle_jump_input(delta, is_actionable)
-
 	move_and_slide()
 
 func handle_jump_input(delta, actionable) -> void:
@@ -277,4 +272,8 @@ func handle_jump_input(delta, actionable) -> void:
 		is_grounded = true
 
 	position.y = center_position.y - y_height
-	shadow.position.y = shadow_position.y + (((center_position.y - position.y) + y_height)/ shadow.scale.x)
+	shadow.position.y = shadow_position.y + y_height * 11.0
+	
+func _unhandled_input(event: InputEvent) -> void:
+	if (event.is_pressed() and not event.device == InputEvent.DEVICE_ID_EMULATION and not event is InputEventScreenTouch):
+		handle_shoot_input()

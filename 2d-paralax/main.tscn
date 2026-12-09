@@ -1,4 +1,4 @@
-[gd_scene load_steps=72 format=3 uid="uid://drmd7uhajtg3d"]
+[gd_scene load_steps=75 format=3 uid="uid://drmd7uhajtg3d"]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_wdrl1"]
 [ext_resource type="CompressedTexture3D" uid="uid://cau1f5etmdrbm" path="res://assets/texture/LUT_test3.png" id="2_s15vb"]
@@ -65,6 +65,7 @@
 [ext_resource type="AudioStream" uid="uid://5hveab17orhm" path="res://sounds/horn.mp3" id="60_f5k76"]
 [ext_resource type="AudioStream" uid="uid://bobh7vkw6losl" path="res://sounds/goop.mp3" id="63_tteys"]
 [ext_resource type="AudioStream" uid="uid://bv4xjxcdgmf2i" path="res://sounds/camera.mp3" id="65_e3tcw"]
+[ext_resource type="Script" path="res://scripts/touchbutton.gd" id="66_rl3fl"]
 
 [sub_resource type="Environment" id="Environment_w1gc4"]
 ambient_light_source = 2
@@ -213,6 +214,12 @@ height = 1020.0
 radius = 324.0
 height = 952.0
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cs8gv"]
+size = Vector2(450, 720)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ccu7q"]
+size = Vector2(375, 720)
+
 [node name="Main" type="Node2D"]
 y_sort_enabled = true
 script = ExtResource("1_wdrl1")
@@ -311,7 +318,7 @@ fish_position = Vector2(640, 680)
 fish_launch_position = Vector2(640, -600)
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="Character"]
-texture_filter = 5
+texture_filter = 1
 scale = Vector2(40, 40)
 sprite_frames = SubResource("SpriteFrames_myjvr")
 animation = &"attack"
@@ -323,9 +330,10 @@ shape = SubResource("CapsuleShape2D_fkfav")
 position = Vector2(0, -500)
 
 [node name="Shadow" type="Sprite2D" parent="Character"]
+modulate = Color(1, 1, 1, 0.556863)
 z_index = -1
-position = Vector2(30, 710)
-scale = Vector2(0.25, 0.25)
+position = Vector2(0, 800)
+scale = Vector2(15, 15)
 texture = ExtResource("13_g8xhi")
 
 [node name="Boss" type="CharacterBody2D" parent="."]
@@ -447,3 +455,24 @@ pitch_scale = 2.0
 [node name="Flash" type="AudioStreamPlayer2D" parent="Audio"]
 stream = ExtResource("65_e3tcw")
 volume_db = 1.0
+
+[node name="LeftButton" type="TouchScreenButton" parent="."]
+position = Vector2(225, 360)
+shape = SubResource("RectangleShape2D_cs8gv")
+script = ExtResource("66_rl3fl")
+input_action = &"left"
+input_double_action = &"jump"
+
+[node name="CenterButton" type="TouchScreenButton" parent="."]
+position = Vector2(640, 360)
+shape = SubResource("RectangleShape2D_ccu7q")
+script = ExtResource("66_rl3fl")
+input_action = &"shoot"
+input_double_action = &"jump"
+
+[node name="RightButton" type="TouchScreenButton" parent="."]
+position = Vector2(1055, 360)
+shape = SubResource("RectangleShape2D_cs8gv")
+script = ExtResource("66_rl3fl")
+input_action = &"right"
+input_double_action = &"jump"

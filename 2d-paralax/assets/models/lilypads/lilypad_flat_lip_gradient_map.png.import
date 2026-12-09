@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://d24u45rh7rb4f"
 path.s3tc="res://.godot/imported/lilypad_flat_lip_gradient_map.png-718ea87ecf2930786feb951179e27365.s3tc.ctex"
+path.etc2="res://.godot/imported/lilypad_flat_lip_gradient_map.png-718ea87ecf2930786feb951179e27365.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/lilypads/lilypad_flat_lip_gradient_map.png"
-dest_files=["res://.godot/imported/lilypad_flat_lip_gradient_map.png-718ea87ecf2930786feb951179e27365.s3tc.ctex"]
+dest_files=["res://.godot/imported/lilypad_flat_lip_gradient_map.png-718ea87ecf2930786feb951179e27365.s3tc.ctex", "res://.godot/imported/lilypad_flat_lip_gradient_map.png-718ea87ecf2930786feb951179e27365.etc2.ctex"]
 
 [params]
 

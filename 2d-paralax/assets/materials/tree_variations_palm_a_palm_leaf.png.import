@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dgfka720g6ulu"
 path.s3tc="res://.godot/imported/tree_variations_palm_a_palm_leaf.png-83118c3cfa00b05ecc773d3b78252876.s3tc.ctex"
+path.etc2="res://.godot/imported/tree_variations_palm_a_palm_leaf.png-83118c3cfa00b05ecc773d3b78252876.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/materials/tree_variations_palm_a_palm_leaf.png"
-dest_files=["res://.godot/imported/tree_variations_palm_a_palm_leaf.png-83118c3cfa00b05ecc773d3b78252876.s3tc.ctex"]
+dest_files=["res://.godot/imported/tree_variations_palm_a_palm_leaf.png-83118c3cfa00b05ecc773d3b78252876.s3tc.ctex", "res://.godot/imported/tree_variations_palm_a_palm_leaf.png-83118c3cfa00b05ecc773d3b78252876.etc2.ctex"]
 
 [params]
 

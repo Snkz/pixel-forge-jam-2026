@@ -14,10 +14,10 @@ void fragment() {
 	vec2 displacement_uv = UV * uv_scale;
 	vec2 scroll_uv = UV + direction * scroll_speed * TIME;
 	vec4 texture_scroll = texture(texture_image, scroll_uv);
-	
 
-	
-		
+
+
+
 	ALBEDO = texture_scroll.rgb * base_color.rgb;
 	ALPHA = texture_scroll.a * base_color.a;
 }

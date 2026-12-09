@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cs8sqhxnih062"
 path.s3tc="res://.godot/imported/urchin_2.png-451e803ab7f1adf7d3cfa2823587a272.s3tc.ctex"
+path.etc2="res://.godot/imported/urchin_2.png-451e803ab7f1adf7d3cfa2823587a272.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/urchin_2.png"
-dest_files=["res://.godot/imported/urchin_2.png-451e803ab7f1adf7d3cfa2823587a272.s3tc.ctex"]
+dest_files=["res://.godot/imported/urchin_2.png-451e803ab7f1adf7d3cfa2823587a272.s3tc.ctex", "res://.godot/imported/urchin_2.png-451e803ab7f1adf7d3cfa2823587a272.etc2.ctex"]
 
 [params]
 

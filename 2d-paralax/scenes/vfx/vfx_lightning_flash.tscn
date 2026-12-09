@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://cknghcdbi1hbl"]
+[gd_scene load_steps=7 format=3 uid="uid://dl1vdwg557ejw"]
 
 [ext_resource type="Texture2D" uid="uid://cwj4yk80e0ir1" path="res://assets/texture/test_lightning_glow.png" id="1_jspue"]
 
@@ -31,6 +31,7 @@ particles_anim_loop = false
 
 [sub_resource type="QuadMesh" id="QuadMesh_8km6a"]
 material = SubResource("StandardMaterial3D_xay8b")
+size = Vector2(1.5, 1.5)
 
 [node name="vfx_lightning_flash" type="GPUParticles3D"]
 amount = 1

@@ -54,6 +54,12 @@ func _ready() -> void:
 	$Lose.visible = false
 	get_parent().get_node("Boss").connect("bossnextstage", _on_bossnextstage)
 	get_parent().get_node("Character").connect("bosswins", _on_bosswins)
+	
+	$Lose/Button.pressed.connect(_on_button_pressed)
+	$Intro/Button.pressed.connect(_on_button_pressed)
+	var timer = get_node("Timer")
+	timer.timeout.connect(_on_timer_timeout)
+
 
 	await get_tree().create_timer(1.5).timeout
 	game_started = false
@@ -187,7 +193,7 @@ func bossdied():
 
 	visible_ratio = 0.0
 	$Win/Time.visible = true;
-	$Win/Time.text = "Time: " + String.num(Time.get_ticks_msec() - stats.time, 2)
+	$Win/Time.text = "Time: " + String.num((Time.get_ticks_msec() - stats.time)/1000.0, 2) + " s"
 
 	await get_tree().create_timer(0.5).timeout
 
@@ -213,7 +219,6 @@ func startgame():
 	await get_tree().create_timer(wait).timeout
 	fishstart.emit(wait)
 	var timer = get_node("Timer")
-	timer.timeout.connect(_on_timer_timeout)
 	timer.wait_time = wait
 	timer.start()
 	level = 0
@@ -224,7 +229,14 @@ func startgame():
 	await get_tree().create_timer(2).timeout
 	$Game.visible = true
 
+func _on_button_pressed():
+	if not game_started:
+		startgame()
+	
 func _unhandled_input(event):
-	if event is InputEventKey or event is InputEventMouseButton:
+	if $Intro.visible == true or $Lose.visible == true:
+		return
+
+	if event is InputEventKey or event is InputEventMouseButton or event is InputEventScreenTouch:
 		if not game_started and event.pressed and not (event is InputEventKey and event.keycode == KEY_ESCAPE):
 			startgame()

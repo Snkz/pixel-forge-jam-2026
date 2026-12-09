@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://djl40c1wrgr54" path="res://assets/lightning/lightning_4.png" id="6_wa8qg"]
 [ext_resource type="Texture2D" uid="uid://2kp8o01qquhc" path="res://assets/sprites/glow_sprite_2.png" id="7_syxlp"]
 [ext_resource type="Texture2D" uid="uid://dogkd1tehy1sj" path="res://assets/sprites/glow_sprite_3.png" id="8_rjaua"]
-[ext_resource type="PackedScene" path="res://scenes/vfx/vfx_lightning_flash.tscn" id="9_xdms6"]
+[ext_resource type="PackedScene" uid="uid://dl1vdwg557ejw" path="res://scenes/vfx/vfx_lightning_flash.tscn" id="9_xdms6"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_iotik"]
 animations = [{
@@ -86,4 +86,3 @@ omni_attenuation = 0.5
 omni_shadow_mode = 0
 
 [node name="vfx_lightning_flash" parent="." instance=ExtResource("9_xdms6")]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)

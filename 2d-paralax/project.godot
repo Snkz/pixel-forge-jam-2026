@@ -21,7 +21,9 @@ config/icon="res://assets/small_icon.png"
 
 window/size/viewport_width=1280
 window/size/viewport_height=720
+window/size/mode=3
 window/stretch/mode="viewport"
+window/handheld/orientation=4
 
 [global_group]
 
@@ -61,4 +63,5 @@ right={
 [rendering]
 
 renderer/rendering_method="gl_compatibility"
-renderer/rendering_method.mobile="gl_compatibility"
+renderer/rendering_method.mobile="forward_plus"
+textures/vram_compression/import_etc2_astc=true
