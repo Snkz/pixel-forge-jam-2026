@@ -17,12 +17,12 @@ const mat4 dither = mat4(
 );
 
 void vertex() {
-	
+
 }
 
 void fragment() {
 	vec4 texture_albedo = texture(texture_image, UV);
-	
+
 	ALBEDO = texture_albedo.rgb * base_color.rgb;
 	ALPHA = base_color.a;
 }

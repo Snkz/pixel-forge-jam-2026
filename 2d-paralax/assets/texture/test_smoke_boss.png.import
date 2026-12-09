@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://boje0u5icys8b"
 path.s3tc="res://.godot/imported/test_smoke_boss.png-771f9c2ea09ad3971de3c0e50d78ea50.s3tc.ctex"
+path.etc2="res://.godot/imported/test_smoke_boss.png-771f9c2ea09ad3971de3c0e50d78ea50.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/texture/test_smoke_boss.png"
-dest_files=["res://.godot/imported/test_smoke_boss.png-771f9c2ea09ad3971de3c0e50d78ea50.s3tc.ctex"]
+dest_files=["res://.godot/imported/test_smoke_boss.png-771f9c2ea09ad3971de3c0e50d78ea50.s3tc.ctex", "res://.godot/imported/test_smoke_boss.png-771f9c2ea09ad3971de3c0e50d78ea50.etc2.ctex"]
 
 [params]
 

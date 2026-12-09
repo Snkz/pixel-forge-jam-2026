@@ -1,4 +1,4 @@
-[gd_scene load_steps=72 format=3 uid="uid://drmd7uhajtg3d"]
+[gd_scene load_steps=75 format=3 uid="uid://drmd7uhajtg3d"]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_wdrl1"]
 [ext_resource type="CompressedTexture3D" uid="uid://cau1f5etmdrbm" path="res://assets/texture/LUT_test3.png" id="2_s15vb"]
@@ -65,6 +65,13 @@
 [ext_resource type="AudioStream" uid="uid://5hveab17orhm" path="res://sounds/horn.mp3" id="60_f5k76"]
 [ext_resource type="AudioStream" uid="uid://bobh7vkw6losl" path="res://sounds/goop.mp3" id="63_tteys"]
 [ext_resource type="AudioStream" uid="uid://bv4xjxcdgmf2i" path="res://sounds/camera.mp3" id="65_e3tcw"]
+[ext_resource type="Script" path="res://scripts/touchbutton.gd" id="66_rl3fl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cs8gv"]
+size = Vector2(450, 720)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ccu7q"]
+size = Vector2(375, 720)
 
 [sub_resource type="Environment" id="Environment_w1gc4"]
 ambient_light_source = 2
@@ -217,6 +224,27 @@ height = 952.0
 y_sort_enabled = true
 script = ExtResource("1_wdrl1")
 start_height = 1.25
+
+[node name="LeftButton" type="TouchScreenButton" parent="."]
+position = Vector2(225, 360)
+shape = SubResource("RectangleShape2D_cs8gv")
+script = ExtResource("66_rl3fl")
+input_action = &"left"
+input_double_action = &"jump"
+
+[node name="CenterButton" type="TouchScreenButton" parent="."]
+position = Vector2(640, 360)
+shape = SubResource("RectangleShape2D_ccu7q")
+script = ExtResource("66_rl3fl")
+input_action = &"shoot"
+input_double_action = &"jump"
+
+[node name="RightButton" type="TouchScreenButton" parent="."]
+position = Vector2(1055, 360)
+shape = SubResource("RectangleShape2D_cs8gv")
+script = ExtResource("66_rl3fl")
+input_action = &"right"
+input_double_action = &"jump"
 
 [node name="Background" type="CanvasLayer" parent="."]
 layer = -1

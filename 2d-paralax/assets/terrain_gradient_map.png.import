@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://60x0tctps51y"
 path.s3tc="res://.godot/imported/terrain_gradient_map.png-8bf9304f59b28ff48e05797c43fe841f.s3tc.ctex"
+path.etc2="res://.godot/imported/terrain_gradient_map.png-8bf9304f59b28ff48e05797c43fe841f.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/terrain_gradient_map.png"
-dest_files=["res://.godot/imported/terrain_gradient_map.png-8bf9304f59b28ff48e05797c43fe841f.s3tc.ctex"]
+dest_files=["res://.godot/imported/terrain_gradient_map.png-8bf9304f59b28ff48e05797c43fe841f.s3tc.ctex", "res://.godot/imported/terrain_gradient_map.png-8bf9304f59b28ff48e05797c43fe841f.etc2.ctex"]
 
 [params]
 

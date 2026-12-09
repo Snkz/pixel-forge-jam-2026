@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://eprjxu8w6fg7"
 path.s3tc="res://.godot/imported/tree_variations_back_b_leaf_patch_grayscale.png-29c1e8f70f9443d268e2fc3d93de1fdd.s3tc.ctex"
+path.etc2="res://.godot/imported/tree_variations_back_b_leaf_patch_grayscale.png-29c1e8f70f9443d268e2fc3d93de1fdd.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/tree_variations_back_b_leaf_patch_grayscale.png"
-dest_files=["res://.godot/imported/tree_variations_back_b_leaf_patch_grayscale.png-29c1e8f70f9443d268e2fc3d93de1fdd.s3tc.ctex"]
+dest_files=["res://.godot/imported/tree_variations_back_b_leaf_patch_grayscale.png-29c1e8f70f9443d268e2fc3d93de1fdd.s3tc.ctex", "res://.godot/imported/tree_variations_back_b_leaf_patch_grayscale.png-29c1e8f70f9443d268e2fc3d93de1fdd.etc2.ctex"]
 
 [params]
 

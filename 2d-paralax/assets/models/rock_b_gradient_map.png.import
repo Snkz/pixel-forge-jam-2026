@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dron7ogq5ppoq"
 path.s3tc="res://.godot/imported/rock_b_gradient_map.png-661ab653e704d6b237b21029f352d2ca.s3tc.ctex"
+path.etc2="res://.godot/imported/rock_b_gradient_map.png-661ab653e704d6b237b21029f352d2ca.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/rock_b_gradient_map.png"
-dest_files=["res://.godot/imported/rock_b_gradient_map.png-661ab653e704d6b237b21029f352d2ca.s3tc.ctex"]
+dest_files=["res://.godot/imported/rock_b_gradient_map.png-661ab653e704d6b237b21029f352d2ca.s3tc.ctex", "res://.godot/imported/rock_b_gradient_map.png-661ab653e704d6b237b21029f352d2ca.etc2.ctex"]
 
 [params]
 

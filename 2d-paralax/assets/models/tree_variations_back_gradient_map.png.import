@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://botru1mg5si76"
 path.s3tc="res://.godot/imported/tree_variations_back_gradient_map.png-3bb9af4cb0b0765c0ed44b3a9d68a04f.s3tc.ctex"
+path.etc2="res://.godot/imported/tree_variations_back_gradient_map.png-3bb9af4cb0b0765c0ed44b3a9d68a04f.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/tree_variations_back_gradient_map.png"
-dest_files=["res://.godot/imported/tree_variations_back_gradient_map.png-3bb9af4cb0b0765c0ed44b3a9d68a04f.s3tc.ctex"]
+dest_files=["res://.godot/imported/tree_variations_back_gradient_map.png-3bb9af4cb0b0765c0ed44b3a9d68a04f.s3tc.ctex", "res://.godot/imported/tree_variations_back_gradient_map.png-3bb9af4cb0b0765c0ed44b3a9d68a04f.etc2.ctex"]
 
 [params]
 

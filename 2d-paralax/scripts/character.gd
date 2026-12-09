@@ -181,7 +181,6 @@ func handle_movement_input(delta, actionable) -> void:
 
 	
 func _process(delta: float) -> void:
-	# Should this be blocked while jumping
 	handle_shoot_input(delta)
 	
 	var decay_speed = 10

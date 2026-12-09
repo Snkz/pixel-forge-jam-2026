@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c1locxxshxqec"
 path.s3tc="res://.godot/imported/moai_statue_gradient_map.png-4a0c04d10f028ad52f681da6d3e50c6b.s3tc.ctex"
+path.etc2="res://.godot/imported/moai_statue_gradient_map.png-4a0c04d10f028ad52f681da6d3e50c6b.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/moai_statue_gradient_map.png"
-dest_files=["res://.godot/imported/moai_statue_gradient_map.png-4a0c04d10f028ad52f681da6d3e50c6b.s3tc.ctex"]
+dest_files=["res://.godot/imported/moai_statue_gradient_map.png-4a0c04d10f028ad52f681da6d3e50c6b.s3tc.ctex", "res://.godot/imported/moai_statue_gradient_map.png-4a0c04d10f028ad52f681da6d3e50c6b.etc2.ctex"]
 
 [params]
 

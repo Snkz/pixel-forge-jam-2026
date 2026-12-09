@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bawn5s5q7kayw"
 path.s3tc="res://.godot/imported/boardwalk_segmented_a_boardwalk pixelated.png-1234c59c91b79b08995bfea646ecdd45.s3tc.ctex"
+path.etc2="res://.godot/imported/boardwalk_segmented_a_boardwalk pixelated.png-1234c59c91b79b08995bfea646ecdd45.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/boardwalk_segmented_a_boardwalk pixelated.png"
-dest_files=["res://.godot/imported/boardwalk_segmented_a_boardwalk pixelated.png-1234c59c91b79b08995bfea646ecdd45.s3tc.ctex"]
+dest_files=["res://.godot/imported/boardwalk_segmented_a_boardwalk pixelated.png-1234c59c91b79b08995bfea646ecdd45.s3tc.ctex", "res://.godot/imported/boardwalk_segmented_a_boardwalk pixelated.png-1234c59c91b79b08995bfea646ecdd45.etc2.ctex"]
 
 [params]
 

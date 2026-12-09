@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bx36ooq1kvbow"
 path.s3tc="res://.godot/imported/fish_group_01_gradient_map.png-00e5503cc824fc000a5b7eaa483da495.s3tc.ctex"
+path.etc2="res://.godot/imported/fish_group_01_gradient_map.png-00e5503cc824fc000a5b7eaa483da495.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/fish/fish_group_01_gradient_map.png"
-dest_files=["res://.godot/imported/fish_group_01_gradient_map.png-00e5503cc824fc000a5b7eaa483da495.s3tc.ctex"]
+dest_files=["res://.godot/imported/fish_group_01_gradient_map.png-00e5503cc824fc000a5b7eaa483da495.s3tc.ctex", "res://.godot/imported/fish_group_01_gradient_map.png-00e5503cc824fc000a5b7eaa483da495.etc2.ctex"]
 
 [params]
 
