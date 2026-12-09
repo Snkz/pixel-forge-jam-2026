@@ -2,6 +2,7 @@ extends TouchScreenButton
 
 @export var input_action: StringName = ""
 @export var input_double_action: StringName = ""
+@onready var hack_character = get_parent().get_node("Character")
 var min_tap_time = 0.2
 
 var tap_timer = null
@@ -40,5 +41,7 @@ func _on_tap_timer_timeout() -> void:
 
 func do_action(name) -> void:
 	Input.action_press(name)
+	if (name == "shoot"):
+		hack_character.handle_shoot_input()
 	action_sent = name
 			
