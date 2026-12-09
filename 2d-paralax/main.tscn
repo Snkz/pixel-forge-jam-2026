@@ -67,12 +67,6 @@
 [ext_resource type="AudioStream" uid="uid://bv4xjxcdgmf2i" path="res://sounds/camera.mp3" id="65_e3tcw"]
 [ext_resource type="Script" path="res://scripts/touchbutton.gd" id="66_rl3fl"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_cs8gv"]
-size = Vector2(450, 720)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ccu7q"]
-size = Vector2(375, 720)
-
 [sub_resource type="Environment" id="Environment_w1gc4"]
 ambient_light_source = 2
 ambient_light_color = Color(0.546978, 0.536238, 0.700327, 1)
@@ -220,31 +214,16 @@ height = 1020.0
 radius = 324.0
 height = 952.0
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cs8gv"]
+size = Vector2(450, 720)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ccu7q"]
+size = Vector2(375, 720)
+
 [node name="Main" type="Node2D"]
 y_sort_enabled = true
 script = ExtResource("1_wdrl1")
 start_height = 1.25
-
-[node name="LeftButton" type="TouchScreenButton" parent="."]
-position = Vector2(225, 360)
-shape = SubResource("RectangleShape2D_cs8gv")
-script = ExtResource("66_rl3fl")
-input_action = &"left"
-input_double_action = &"jump"
-
-[node name="CenterButton" type="TouchScreenButton" parent="."]
-position = Vector2(640, 360)
-shape = SubResource("RectangleShape2D_ccu7q")
-script = ExtResource("66_rl3fl")
-input_action = &"shoot"
-input_double_action = &"jump"
-
-[node name="RightButton" type="TouchScreenButton" parent="."]
-position = Vector2(1055, 360)
-shape = SubResource("RectangleShape2D_cs8gv")
-script = ExtResource("66_rl3fl")
-input_action = &"right"
-input_double_action = &"jump"
 
 [node name="Background" type="CanvasLayer" parent="."]
 layer = -1
@@ -476,3 +455,24 @@ pitch_scale = 2.0
 [node name="Flash" type="AudioStreamPlayer2D" parent="Audio"]
 stream = ExtResource("65_e3tcw")
 volume_db = 1.0
+
+[node name="LeftButton" type="TouchScreenButton" parent="."]
+position = Vector2(225, 360)
+shape = SubResource("RectangleShape2D_cs8gv")
+script = ExtResource("66_rl3fl")
+input_action = &"left"
+input_double_action = &"jump"
+
+[node name="CenterButton" type="TouchScreenButton" parent="."]
+position = Vector2(640, 360)
+shape = SubResource("RectangleShape2D_ccu7q")
+script = ExtResource("66_rl3fl")
+input_action = &"shoot"
+input_double_action = &"jump"
+
+[node name="RightButton" type="TouchScreenButton" parent="."]
+position = Vector2(1055, 360)
+shape = SubResource("RectangleShape2D_cs8gv")
+script = ExtResource("66_rl3fl")
+input_action = &"right"
+input_double_action = &"jump"

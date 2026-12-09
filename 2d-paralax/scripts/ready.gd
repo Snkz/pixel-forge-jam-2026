@@ -57,6 +57,8 @@ func _ready() -> void:
 	
 	$Lose/Button.pressed.connect(_on_button_pressed)
 	$Intro/Button.pressed.connect(_on_button_pressed)
+	var timer = get_node("Timer")
+	timer.timeout.connect(_on_timer_timeout)
 
 
 	await get_tree().create_timer(1.5).timeout
@@ -217,7 +219,6 @@ func startgame():
 	await get_tree().create_timer(wait).timeout
 	fishstart.emit(wait)
 	var timer = get_node("Timer")
-	timer.timeout.connect(_on_timer_timeout)
 	timer.wait_time = wait
 	timer.start()
 	level = 0

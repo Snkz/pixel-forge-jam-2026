@@ -14,19 +14,17 @@ func _ready() -> void:
 
 	pressed.connect(_on_button_pressed)
 	released.connect(_on_button_released)
-	
-func _input(event: InputEvent) -> void:
-	if event is InputEventScreenTouch and event.pressed:
-		if is_pressed():
-			get_viewport().set_input_as_handled()
 
+var seen_release_no_button = false
 var action_sent = null
 func _on_button_released() -> void:
 	if (action_sent != null):
-		print("DONE: ", action_sent)
-
 		Input.action_release(action_sent)
+		tap_timer.stop()
 		action_sent = null
+		seen_release_no_button = false
+	else:
+		seen_release_no_button = true
 
 func _on_button_pressed() -> void:
 	if tap_timer.is_stopped():
@@ -37,8 +35,10 @@ func _on_button_pressed() -> void:
 
 func _on_tap_timer_timeout() -> void:
 	do_action(input_action)
+	if (seen_release_no_button):
+		_on_button_released()
 
 func do_action(name) -> void:
 	Input.action_press(name)
-	print("DID: ", name)
 	action_sent = name
+			
