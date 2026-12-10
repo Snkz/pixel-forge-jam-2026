@@ -48,21 +48,23 @@ func _process(delta: float) -> void:
 
 func _ready() -> void:
 	visible_ratio = 0.0
+	get_tree().get_first_node_in_group("vfx_warmer").visible = false
 	$Intro.visible = true
 	$Game.visible = false
 	$Win.visible = false
 	$Lose.visible = false
 	get_parent().get_node("Boss").connect("bossnextstage", _on_bossnextstage)
 	get_parent().get_node("Character").connect("bosswins", _on_bosswins)
-	
+	$Intro/Button.visible = false
 	$Lose/Button.pressed.connect(_on_button_pressed)
 	$Intro/Button.pressed.connect(_on_button_pressed)
 	var timer = get_node("Timer")
 	timer.timeout.connect(_on_timer_timeout)
-
-
 	await get_tree().create_timer(1.5).timeout
+	
 	game_started = false
+	$Intro/Button.visible = true
+
 	
 	stats.time = 0
 	stats.strikes = 0
@@ -133,6 +135,8 @@ func _on_bosswins():
 	$Lose/Flash.visible = false
 
 	await get_tree().create_timer(1).timeout
+	$Lose/Button/Sprite2D.modulate = Color(1.0, 1.0, 1.0)
+	$Intro/Button/Sprite2D.modulate = Color(1.0, 1.0, 1.0)
 	$Lose/Button.visible = true
 
 	stats.attempt = stats.attempt + 1
@@ -217,6 +221,7 @@ func startgame():
 	var wait = 1
 	fishfight.emit(wait)
 	await get_tree().create_timer(wait).timeout
+
 	fishstart.emit(wait)
 	var timer = get_node("Timer")
 	timer.wait_time = wait
@@ -231,6 +236,8 @@ func startgame():
 
 func _on_button_pressed():
 	if not game_started:
+		$Lose/Button/Sprite2D.modulate = Color(0.5, 0.5, 0.5)
+		$Intro/Button/Sprite2D.modulate = Color(0.5, 0.5, 0.5)
 		startgame()
 	
 func _unhandled_input(event):

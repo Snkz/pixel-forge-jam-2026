@@ -1,4 +1,4 @@
-[gd_scene load_steps=57 format=3 uid="uid://d332nekns1lcg"]
+[gd_scene load_steps=62 format=3 uid="uid://d332nekns1lcg"]
 
 [ext_resource type="Script" path="res://scripts/ready.gd" id="2_pd2do"]
 [ext_resource type="Texture2D" uid="uid://c1qsnl1mblbeq" path="res://assets/start screen/text_box.png" id="3_g55s6"]
@@ -139,6 +139,11 @@ animations = [{
 "speed": 10.0
 }]
 
+[sub_resource type="Theme" id="Theme_rva3t"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_joxec"]
+bg_color = Color(0.403922, 0.533333, 0.552941, 1)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_vp0qk"]
 animations = [{
 "frames": [{
@@ -271,6 +276,13 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="Theme" id="Theme_6vsg4"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_srbo0"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oas36"]
+bg_color = Color(0.403922, 0.533333, 0.552941, 1)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_jsp3b"]
 animations = [{
 "frames": [{
@@ -301,7 +313,6 @@ script = ExtResource("2_pd2do")
 one_shot = true
 
 [node name="Intro" type="Node2D" parent="."]
-visible = false
 
 [node name="Bobber" type="AnimatedSprite2D" parent="Intro"]
 texture_filter = 1
@@ -332,8 +343,10 @@ offset_top = 470.0
 offset_right = 1860.0
 offset_bottom = 1400.0
 scale = Vector2(0.8, 0.8)
+theme = SubResource("Theme_rva3t")
 theme_override_fonts/font = ExtResource("6_tsfyj")
 theme_override_font_sizes/font_size = 400
+theme_override_styles/pressed = SubResource("StyleBoxFlat_joxec")
 text = "Reel it in!"
 flat = true
 
@@ -456,6 +469,7 @@ text = "Game Time: 120"
 label_settings = SubResource("LabelSettings_1w27w")
 
 [node name="Lose" type="Node2D" parent="."]
+visible = false
 
 [node name="Catch" type="AnimatedSprite2D" parent="Lose"]
 position = Vector2(-1400, -2000)
@@ -469,8 +483,11 @@ offset_top = 470.0
 offset_right = 1860.0
 offset_bottom = 1400.0
 scale = Vector2(0.8, 0.8)
+theme = SubResource("Theme_6vsg4")
 theme_override_fonts/font = ExtResource("6_tsfyj")
 theme_override_font_sizes/font_size = 400
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_srbo0")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_oas36")
 text = "Reel again?"
 flat = true
 

@@ -303,6 +303,8 @@ visible = false
 transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 1.2, 0)
 animation = &"idle"
 
+[node name="player_projectile" parent="Background/SubViewportContainer/SubViewport/Background3D" groups=["vfx_warmer"] instance=ExtResource("11_csn3q")]
+
 [node name="TextureRect" type="TextureRect" parent="Background/SubViewportContainer"]
 material = SubResource("ShaderMaterial_3c0y3")
 layout_mode = 2
