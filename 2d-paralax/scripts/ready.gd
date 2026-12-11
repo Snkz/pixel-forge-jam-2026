@@ -48,7 +48,6 @@ func _process(delta: float) -> void:
 
 func _ready() -> void:
 	visible_ratio = 0.0
-	get_tree().get_first_node_in_group("vfx_warmer").visible = false
 	$Intro.visible = true
 	$Game.visible = false
 	$Win.visible = false
@@ -58,9 +57,14 @@ func _ready() -> void:
 	$Intro/Button.visible = false
 	$Lose/Button.pressed.connect(_on_button_pressed)
 	$Intro/Button.pressed.connect(_on_button_pressed)
+	await get_tree().create_timer(0.25).timeout
+
+	get_tree().get_first_node_in_group("vfx_warmer").visible = false
+
 	var timer = get_node("Timer")
 	timer.timeout.connect(_on_timer_timeout)
-	await get_tree().create_timer(1.5).timeout
+	await get_tree().create_timer(1).timeout
+
 	
 	game_started = false
 	$Intro/Button.visible = true
